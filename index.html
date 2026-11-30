@@ -16,16 +16,29 @@
     font-style: normal;
   }
 
+  @font-face {
+    font-family: "Skyfont";
+    src: url("fonts/Skyfont-NonCommercial.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+  }
+
   :root {
     --bg: #f4f4f0;
     --fg: #111111;
-    --accent: rgb(0, 136, 131);
+    --teal: rgb(0, 136, 131);
     --sans: "Stack Sans Text", sans-serif;
     --mono: "Departure Mono", monospace;
+    --sky: "Skyfont", "Stack Sans Text", sans-serif;
   }
 
   * {
     box-sizing: border-box;
+  }
+
+  ::selection {
+    background-color: var(--teal);
+    color: #f4f4f0;
   }
 
   body {
@@ -36,7 +49,6 @@
     letter-spacing: -0.03em;
     font-size: 0.95rem;
     line-height: 1.6;
-    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   h1, h2, h3 {
@@ -48,6 +60,8 @@
   }
 
   h1 {
+    font-family: var(--sky);
+    font-weight: normal;
     font-size: 3.5rem;
   }
 
@@ -60,7 +74,7 @@
     font-size: 1.25rem;
     margin-bottom: 1rem;
     text-transform: uppercase;
-    border-bottom: 2px solid var(--accent);
+    border-bottom: 2px solid var(--fg);
     padding-bottom: 0.5rem;
   }
 
@@ -68,9 +82,9 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 1.5rem;
     padding: 2rem 3rem;
     border-bottom: 2px solid var(--fg);
+    gap: 2rem;
   }
 
   .top-bar-left {
@@ -85,60 +99,47 @@
     display: block;
   }
 
-  body.night .top-bar img {
-    filter: none;
-  }
-
   .top-bar-right {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 2rem;
     flex-wrap: wrap;
   }
 
   .clocks {
     display: flex;
-    gap: 0.5rem;
+    align-items: flex-end;
+    gap: 1.5rem;
   }
 
-  .clock-btn {
+  .clock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
     font-family: var(--mono);
-    font-size: 0.8rem;
-    color: var(--fg);
-    background: transparent;
-    border: 2px solid var(--fg);
-    padding: 6px 12px;
-    cursor: pointer;
-    text-align: left;
-  }
-
-  .clock-btn:hover,
-  .clock-btn.active {
-    border-color: var(--accent);
-    background-color: var(--accent);
-    color: #f4f4f0;
-  }
-
-  .clock-btn span {
-    display: block;
-    font-size: 0.7rem;
-    opacity: 0.8;
+    font-size: 0.75rem;
     text-transform: uppercase;
   }
 
-  .btn {
-    display: inline-block;
+  .clock svg {
+    width: 68px;
+    height: 68px;
+    display: block;
+  }
+
+  .about-btn {
     font-family: var(--mono);
     font-size: 0.9rem;
     color: var(--fg);
     text-decoration: none;
-    padding: 10px 20px;
+    padding: 8px 16px;
     border: 2px solid var(--fg);
   }
 
-  .btn:hover {
-    background-color: var(--accent);
-    border-color: var(--accent);
+  .about-btn:hover {
+    background-color: var(--teal);
+    border-color: var(--teal);
     color: #f4f4f0;
   }
 
@@ -153,9 +154,9 @@
     padding-left: 3rem;
     padding-right: 3rem;
     background-image:
-      linear-gradient(to right, var(--accent) 2px, transparent 2px),
-      repeating-linear-gradient(to bottom, var(--accent) 0px, var(--accent) 2px, transparent 2px, transparent 24px);
-    background-position: left top;
+      linear-gradient(to right, var(--teal) 2px, transparent 2px),
+      repeating-linear-gradient(to bottom, var(--teal) 0px, var(--teal) 2px, transparent 2px, transparent 24px);
+    background-position: left top, 0px 12px;
     background-size: 2px 100%, 16px 24px;
     background-repeat: no-repeat, repeat-y;
   }
@@ -183,29 +184,25 @@
     font-size: 0.85rem;
     font-weight: normal;
     display: inline-block;
-    background-color: var(--accent);
+    background-color: var(--teal);
     color: #f4f4f0;
     padding: 4px 10px;
   }
 
-  /* Simple creative timeline cut-off after Dec 18 */
   .entry.cutoff {
     border-bottom: none;
     padding-bottom: 2rem;
   }
 
-  .timeline-break {
+  .semester-cut {
     margin-left: -3rem;
-    padding: 1.25rem 1.5rem;
+    padding: 0.75rem 0 0.75rem 3rem;
+    border-top: 2px solid var(--teal);
+    border-bottom: 2px solid var(--teal);
     background-color: var(--bg);
-    border-top: 2px solid var(--accent);
-    border-bottom: 2px dashed var(--accent);
-    color: var(--accent);
+    color: var(--teal);
     font-size: 0.8rem;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    display: flex;
-    justify-content: space-between;
   }
 
   .pdf {
@@ -241,6 +238,7 @@
   .sidebar {
     border-left: 2px solid var(--fg);
     padding: 3.5rem 2.5rem;
+    background-color: var(--bg);
   }
 
   .sidebar-section {
@@ -259,18 +257,18 @@
   }
 
   .sidebar li::marker {
-    color: var(--accent);
+    color: var(--teal);
   }
 
   .sidebar a {
     color: var(--fg);
     text-decoration: underline;
-    text-decoration-color: var(--accent);
+    text-decoration-color: var(--teal);
     text-underline-offset: 4px;
   }
 
   .sidebar a:hover {
-    background-color: var(--accent);
+    background-color: var(--teal);
     color: #f4f4f0;
     text-decoration: none;
   }
@@ -280,6 +278,7 @@
       padding: 1.5rem;
       flex-direction: column;
       align-items: flex-start;
+      gap: 1rem;
     }
     .roll-layout {
       grid-template-columns: 1fr;
@@ -289,8 +288,9 @@
       padding-left: 2rem;
       padding-right: 1.5rem;
     }
-    .timeline-break {
+    .semester-cut {
       margin-left: -2rem;
+      padding-left: 2rem;
     }
     .sidebar {
       border-left: none;
@@ -310,21 +310,68 @@
 
   <div class="top-bar-right">
     <div class="clocks">
-      <button class="clock-btn" onclick="setCityTheme('Asia/Kolkata', this)">
+      <div class="clock">
+        <svg viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="37" fill="#ffffff" stroke="#111111" stroke-width="2.5"/>
+          <circle cx="40" cy="40" r="33" fill="none" stroke="#111111" stroke-width="0.75"/>
+          <text x="40" y="15" text-anchor="middle" font-size="8" font-family="Departure Mono, monospace" fill="#111111">12</text>
+          <text x="66" y="43" text-anchor="middle" font-size="8" font-family="Departure Mono, monospace" fill="#111111">3</text>
+          <text x="40" y="69" text-anchor="middle" font-size="8" font-family="Departure Mono, monospace" fill="#111111">6</text>
+          <text x="14" y="43" text-anchor="middle" font-size="8" font-family="Departure Mono, monospace" fill="#111111">9</text>
+          <line x1="40" y1="7" x2="40" y2="10" stroke="#111111" stroke-width="1.5"/>
+          <line x1="73" y1="40" x2="70" y2="40" stroke="#111111" stroke-width="1.5"/>
+          <line x1="40" y1="73" x2="40" y2="70" stroke="#111111" stroke-width="1.5"/>
+          <line x1="7" y1="40" x2="10" y2="40" stroke="#111111" stroke-width="1.5"/>
+          <line x1="40" y1="40" x2="58" y2="40" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+          <line x1="40" y1="40" x2="40" y2="14" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+          <line x1="40" y1="45" x2="22" y2="22" stroke="rgb(0,136,131)" stroke-width="1.2"/>
+          <circle cx="40" cy="40" r="3" fill="rgb(0,136,131)"/>
+        </svg>
         <span>Bhopal</span>
-        <strong id="clock-bhopal">--:--</strong>
-      </button>
-      <button class="clock-btn" onclick="setCityTheme('Asia/Dubai', this)">
+      </div>
+
+      <div class="clock">
+        <svg viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="37" fill="#ffffff" stroke="#111111" stroke-width="2.5"/>
+          <circle cx="40" cy="40" r="33" fill="none" stroke="#111111" stroke-width="0.75"/>
+          <text x="40" y="15" text-anchor="middle" font-size="8" font-family="Departure Mono, monospace" fill="#111111">12</text>
+          <text x="66" y="43" text-anchor="middle" font-size="8" font-family="Departure Mono, monospace" fill="#111111">3</text>
+          <text x="40" y="69" text-anchor="middle" font-size="8" font-family="Departure Mono, monospace" fill="#111111">6</text>
+          <text x="14" y="43" text-anchor="middle" font-size="8" font-family="Departure Mono, monospace" fill="#111111">9</text>
+          <line x1="40" y1="7" x2="40" y2="10" stroke="#111111" stroke-width="1.5"/>
+          <line x1="73" y1="40" x2="70" y2="40" stroke="#111111" stroke-width="1.5"/>
+          <line x1="40" y1="73" x2="40" y2="70" stroke="#111111" stroke-width="1.5"/>
+          <line x1="7" y1="40" x2="10" y2="40" stroke="#111111" stroke-width="1.5"/>
+          <line x1="40" y1="40" x2="52" y2="24" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+          <line x1="40" y1="40" x2="64" y2="40" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+          <line x1="40" y1="45" x2="25" y2="56" stroke="rgb(0,136,131)" stroke-width="1.2"/>
+          <circle cx="40" cy="40" r="3" fill="rgb(0,136,131)"/>
+        </svg>
         <span>Dubai</span>
-        <strong id="clock-dubai">--:--</strong>
-      </button>
-      <button class="clock-btn" onclick="setCityTheme('America/Toronto', this)">
+      </div>
+
+      <div class="clock">
+        <svg viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="37" fill="#ffffff" stroke="#111111" stroke-width="2.5"/>
+          <circle cx="40" cy="40" r="33" fill="none" stroke="#111111" stroke-width="0.75"/>
+          <text x="40" y="15" text-anchor="middle" font-size="8" font-family="Departure Mono, monospace" fill="#111111">12</text>
+          <text x="66" y="43" text-anchor="middle" font-size="8" font-family="Departure Mono, monospace" fill="#111111">3</text>
+          <text x="40" y="69" text-anchor="middle" font-size="8" font-family="Departure Mono, monospace" fill="#111111">6</text>
+          <text x="14" y="43" text-anchor="middle" font-size="8" font-family="Departure Mono, monospace" fill="#111111">9</text>
+          <line x1="40" y1="7" x2="40" y2="10" stroke="#111111" stroke-width="1.5"/>
+          <line x1="73" y1="40" x2="70" y2="40" stroke="#111111" stroke-width="1.5"/>
+          <line x1="40" y1="73" x2="40" y2="70" stroke="#111111" stroke-width="1.5"/>
+          <line x1="7" y1="40" x2="10" y2="40" stroke="#111111" stroke-width="1.5"/>
+          <line x1="40" y1="40" x2="29" y2="23" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+          <line x1="40" y1="40" x2="40" y2="14" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+          <line x1="40" y1="45" x2="57" y2="24" stroke="rgb(0,136,131)" stroke-width="1.2"/>
+          <circle cx="40" cy="40" r="3" fill="rgb(0,136,131)"/>
+        </svg>
         <span>Toronto</span>
-        <strong id="clock-toronto">--:--</strong>
-      </button>
+      </div>
     </div>
 
-    <a href="about.html" class="btn">About</a>
+    <a class="about-btn" href="about.html">About</a>
   </div>
 </div>
 
@@ -451,10 +498,7 @@
       <p>coming soon</p>
     </div>
 
-    <div class="timeline-break">
-      <span>&#9472;&#9472; End of Workshop 1</span>
-      <span>Workshop 2 &darr;</span>
-    </div>
+    <div class="semester-cut">End of Workshop 1</div>
 
     <div class="entry">
       <p><b>11th January 2027</b></p>
@@ -537,61 +581,76 @@
 
   <div class="sidebar">
     <div class="sidebar-section">
-      <h3>Key Points</h3>
-      <ul>
-        <li>I gathered some of these examples from my own experiences, I was surprised there was this unlikely thing.</li>
-        <li>As humans we understand the world through default assumptions and categories.</li>
-        <li>We're indoctrinated to see certain things as separate, but everything is more interconnected than traditional framing suggests.</li>
-        <li>Bridging seemingly distinct concepts shifts audience perception and assumptions.</li>
-        <li>These insights offer a novel framework rather than simple trivia.</li>
-      </ul>
-    </div>
-
-    <div class="sidebar-section">
-      <h3>Example Sources</h3>
-      <ul>
-        <li><a href="https://d23.com/this-day/the-first-newman-laugh-o-gram-premieres-at-newman-theater-in-kansas-city/" target="_blank">Laugh-O-Gram Premiere - D23</a></li>
-        <li><a href="https://www.britannica.com/place/Ottoman-Empire" target="_blank">Ottoman Empire - Britannica</a></li>
-        <li><a href="https://www.science.org/doi/10.1126/science.aaf1703" target="_blank">Science Journal Publication</a></li>
-        <li>Ripley's Believe It or Not Oddities</li>
-        <li><a href="https://en.wikipedia.org/wiki/List_of_generic_and_genericized_trademarks" target="_blank">Generic Trademarks - Wikipedia</a></li>
-      </ul>
-    </div>
-
-    <div class="sidebar-section">
       <h3>Research Sources</h3>
       <ul>
+        <li><a href="https://en.wikipedia.org/wiki/List_of_generic_and_genericized_trademarks" target="_blank">Generic and Genericized Trademarks - Wikipedia</a></li>
         <li><a href="https://www.washingtonpost.com/entertainment/books/cabinets-of-curiosities-delves-into-the-history-of-collectors-and-their-stunning-strange-acquisitions/2019/10/23/bfc15246-f0f5-11e9-8693-f487e46784aa_story.html" target="_blank">Cabinets of Curiosities - Washington Post</a></li>
         <li><a href="https://www.goodreads.com/book/show/1114823.Heritage_of_Our_Times" target="_blank">Heritage of Our Times - Goodreads</a></li>
-        <li><a href="https://www.penguinrandomhouse.ca/books/408970/cabinets-of-curiosities-by-patrick-mauries/9780500515945" target="_blank">Cabinets of Curiosities - Penguin</a></li>
-        <li><a href="https://books.google.ca/books/about/Unexplained_Happenings.html?id=isUwvgAACAAJ&source=kp_book_description&redir_esc=y" target="_blank">Unexplained Happenings - Google Books</a></li>
+        <li><a href="https://www.penguinrandomhouse.ca/books/408970/cabinets-of-curiosities-by-patrick-mauries/9780500515945" target="_blank">Cabinets of Curiosities - Penguin Random House</a></li>
+        <li><a href="https://books.google.ca/books/about/Unexplained_Happenings.html?id=isUwvgAACAAJ&amp;source=kp_book_description&amp;redir_esc=y" target="_blank">Unexplained Happenings - Google Books</a></li>
         <li><a href="https://cus.ubt-uni.net/wp-content/uploads/2024/11/Kevin-Lynch-The-Image-of-the-City.pdf" target="_blank">Kevin Lynch: The Image of the City</a></li>
         <li><a href="https://en.wikipedia.org/wiki/The_Scout_Mindset" target="_blank">Julia Galef: The Scout Mindset</a></li>
-        <li><a href="https://www.instagram.com/reels/DdX4sZ_P35G/" target="_blank">Instagram Reference Reel</a></li>
+        <li><a href="https://upload.wikimedia.org/wikipedia/commons/1/1f/Cosmic_Calendar_%28extended_by_%22The_Final_Second%22%29.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=original" target="_blank">Cosmic Calendar Extended by The Final Second</a></li>
+        <li>Constructed Photography</li>
+        <li>Richard Koenig</li>
+        <li><a href="https://en.wikipedia.org/wiki/Third_culture_kid" target="_blank">Third Culture Kid - Wikipedia</a></li>
+        <li><a href="https://www.behance.net/gallery/32885307/Home-Is-Where?tracking_source=search_projects%7Cthird+culture+kid&amp;l=0" target="_blank">Home Is Where - Behance</a></li>
+        <li><a href="https://www.britannica.com/place/Ottoman-Empire" target="_blank">Ottoman Empire - Britannica</a></li>
+        <li><a href="https://www.science.org/doi/10.1126/science.aaf170" target="_blank">Science Journal Publication</a></li>
       </ul>
     </div>
 
     <div class="sidebar-section">
-      <h3>Visual Inspiration</h3>
+      <h3>Inspiration</h3>
       <ul>
+        <li>Ripley's Believe It or Not Oddities</li>
         <li><a href="https://monitor-the-situation.com/eastern-europe" target="_blank">Monitor the Situation: Eastern Europe</a></li>
         <li><a href="https://www.thegitcity.com/" target="_blank">The Git City</a></li>
         <li><a href="https://globe.gl/example/world-population/" target="_blank">Globe.gl: World Population</a></li>
-        <li><a href="https://stuffin-space.vader.zone/?intldes=1976-008G" target="_blank">Stuff in Space</a></li>
         <li><a href="https://globe.gl/example/satellites/" target="_blank">Globe.gl: Satellites</a></li>
-        <li><a href="https://thetruesize.com/#?borders=1~!MTM3OTA3Mzk.Mzc1NDkyNA*MzIyNjg5OTk(NzEzMjI4MA~!CONTIGUOUS_US*MTAwMjQwNzU.MjUwMjM1MTc(MTc1)MQ~!IN*NTI2NDA1MQ.Nzg2MzQyMQ)Mg~!CN*OTkyMTY5Nw.NzMxNDcwNQ(MjI1)Mw" target="_blank">The True Size Of ...</a></li>
+        <li><a href="https://globe.gl/example/airline-routes/us-international-outbound.html" target="_blank">Globe.gl: Airline Routes</a></li>
+        <li><a href="https://stuffin-space.vader.zone/?intldes=1976-008G" target="_blank">Stuff in Space</a></li>
+        <li><a href="https://thetruesize.com/" target="_blank">The True Size Of ...</a></li>
         <li><a href="https://2050.earth/" target="_blank">Earth 2050</a></li>
         <li><a href="https://basetoolbox.com/geojson-globe-viewer/" target="_blank">GeoJSON Globe Viewer</a></li>
-        <li><a href="https://globe.gl/example/airline-routes/us-international-outbound.html" target="_blank">Globe.gl: Airline Routes</a></li>
         <li><a href="https://wplace.live/" target="_blank">wplace.live</a></li>
-        <li><a href="https://globe.gl/" target="_blank">Globe.gl Home</a></li>
         <li><a href="https://journey.world/" target="_blank">Journey World</a></li>
         <li><a href="https://pgavdestinations.com/" target="_blank">PGAV Destinations</a></li>
         <li><a href="https://www.indepthcine.com/videos/ozu" target="_blank">In Depth Cine: Yasujiro Ozu</a></li>
-        <li><a href="https://www.newyorker.com/books/page-turner/here-then-and-now-richard-mcguire" target="_blank">The New Yorker: 'Here'</a></li>
-        <li><a href="https://www.theguardian.com/books/2014/dec/17/chris-ware-here-richard-mcguire-review-graphic-novel" target="_blank">The Guardian: 'Here' Review</a></li>
+        <li><a href="https://www.newyorker.com/books/page-turner/here-then-and-now-richard-mcguire" target="_blank">The New Yorker: Richard McGuire's 'Here'</a></li>
+        <li><a href="https://www.theguardian.com/books/2014/dec/17/chris-ware-here-richard-mcguire-review-graphic-novel" target="_blank">The Guardian: 'Here' Graphic Novel Review</a></li>
         <li><a href="https://www.youtube.com/watch?v=I_id-SkGU2k" target="_blank">YouTube: 'Here' Adaptation Preview</a></li>
-        <li>SimCity BuildIt</li>
+        <li><a href="https://www.ea.com/games/simcity/simcity-buildit" target="_blank">SimCity BuildIt</a></li>
+        <li>Cities: Skylines</li>
+        <li><a href="https://www.instagram.com/reels/DX88LnVoWZe/" target="_blank">Instagram Reel (DX88LnVoWZe)</a></li>
+        <li>The Life of Chuck Carl Sagan Cosmic Calendar</li>
+        <li><a href="https://youtu.be/P--GUXoDCHQ" target="_blank">YouTube Video (P--GUXoDCHQ)</a></li>
+        <li><a href="https://www.instagram.com/reel/DeuMDi0S8p7/?mdxt=Zmt6ZHg5eDU3enVu" target="_blank">Instagram Reel (DeuMDi0S8p7)</a></li>
+        <li>John Stezaker photography</li>
+        <li>Jerry Uelsmann photography</li>
+        <li>Matthias Jung</li>
+        <li><a href="https://the-brandidentity.com/project/the-edit-five-projects-including-sthuthi-rameshs-modular-identity-for-the-south-asia-gallery" target="_blank">Multicultural Brand Identity</a></li>
+        <li><a href="https://www.architecturebyari.com/diaspora-digest?currency=CAD" target="_blank">Diaspora Digest</a></li>
+        <li><a href="https://www.instagram.com/reels/DYmp8f3tCpk/" target="_blank">Instagram Reel (DYmp8f3tCpk)</a></li>
+        <li><a href="https://www.instagram.com/reels/DXFcAL4AZH3/" target="_blank">Instagram Reel (DXFcAL4AZH3)</a></li>
+        <li><a href="https://www.instagram.com/reels/DUq0dUqjSgl/" target="_blank">Instagram Reel (DUq0dUqjSgl)</a></li>
+        <li><a href="https://www.instagram.com/reel/DfSHdoAAcel/" target="_blank">Instagram Reel (DfSHdoAAcel)</a></li>
+        <li><a href="https://www.behance.net/gallery/32885307/Home-Is-Where" target="_blank">Home Is Where - Behance</a></li>
+        <li><a href="https://www.instagram.com/p/De1tHvRxThl/" target="_blank">Instagram Post (De1tHvRxThl)</a></li>
+        <li><a href="https://www.instagram.com/p/DcQPeSANR3w/" target="_blank">Instagram Post (DcQPeSANR3w)</a></li>
+        <li><a href="https://www.youtube.com/@0wnerpeace" target="_blank">YouTube (@0wnerpeace)</a></li>
+        <li><a href="https://x.com/haritaseviyoruz/status/2113691932949877059?s=46" target="_blank">X Post (haritaseviyoruz)</a></li>
+        <li><a href="https://youtube.com/shorts/sVk0djkz7_w?si=xITOjK6ABKsBb1w2" target="_blank">YouTube Short (sVk0djkz7_w)</a></li>
+        <li><a href="https://vt.tiktok.com/ZSg9MCFm5/" target="_blank">TikTok (ZSg9MCFm5)</a></li>
+        <li><a href="https://www.instagram.com/reel/DfKzIENuzTr/?exln=YXNmbm9jb2pucTQx" target="_blank">Instagram Reel (DfKzIENuzTr)</a></li>
+        <li>Intro Sequence to Tulsa King S1</li>
+        <li>John Cage Mycology of Mushrooms</li>
+        <li><a href="https://eyecannndy.com/technique/photography" target="_blank">EyeCandy Photography Technique</a></li>
+        <li><a href="https://www.behance.net/gallery/32885307/Home-Is-Where?tracking_source=search_projects|third+culture+kid&amp;l=0" target="_blank">Home Is Where (Third Culture Kid)</a></li>
+        <li><a href="https://www.behance.net/search/projects/third%20culture%20kid" target="_blank">Behance: Third Culture Kid Projects</a></li>
+        <li><a href="https://www.christinerasmussenart.com/portfolio" target="_blank">Christine Rasmussen Portfolio</a></li>
+        <li><a href="https://www.instagram.com/reels/DdX4sZ_P35G/" target="_blank">Instagram Reference Reel</a></li>
+        <li><a href="https://www.instagram.com/reels/DX88LnVoWZe/" target="_blank">Instagram Reel (DX88LnVoWZe)</a></li>
       </ul>
     </div>
 
@@ -601,48 +660,147 @@
         <li>Marcel Proust: In Search of Lost Time</li>
         <li>Georges Perec: Species of Spaces and Other Pieces</li>
         <li>Gaston Bachelard: The Poetics of Space</li>
+        <li>John Wilson documentaries on vimeo</li>
+        <li>All We Imagine is light - movie</li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Notes &amp; Ideas</h3>
+      <ul>
+        <li>Personal experience highlights surprising and unexpected connections.</li>
+        <li>Humans understand the world through default assumptions and categories.</li>
+        <li>Everything is more interconnected than traditional framing suggests.</li>
+        <li>Bridging seemingly distinct concepts shifts audience perception.</li>
+        <li>These insights offer a novel framework rather than simple trivia.</li>
+        <li>Shifting thesis from illustrating facts to building rule-based visual machines.</li>
+        <li>Translate incomprehensible data into strict, mundane graphic design constraints (grids, calendars, basic web UI) until the format breaks, forcing the viewer to physically experience the perceptual glitch.</li>
+        <li>System Test 01 (The Cosmic Calendar) maps the 13.8-billion-year history of the universe onto a standard 365-day wall calendar. Refusing to alter the mathematical ratio leaves months empty and compresses human history into the final hours of December 31st.</li>
+        <li>Scale: Force incomprehensible physical distances into rigid design units, such as 1 pixel strictly equaling 1,000 miles so scrolling to the moon translates the distance physically.</li>
+        <li>The Unlikely: Translate abstract probabilities (like 1 in 10 million) into physical mass, such as millions of identical 1mm black dots with one inverted to white.</li>
+        <li>Time: Step away from sequential timelines and look at concurrent pacing, such as a stopwatch UI tracking continental drift or a cosmic orbit.</li>
+        <li>Carl Sagan Cosmic Calendar: 1 month = 1.15 billion years, 1 week = 265 million years, 1 day = 37.8 million years, 1 hour = 1.58 million years, 1 min = 26300 years, 1 second = 438 years, 1ms = 160 days.</li>
+        <li>Great Pyramids occurred 11 seconds before New Years, Moon landing occurred 0.13 seconds before New Years.</li>
+        <li>Finite Grids Project ends on Feb 20th on the Cosmic Calendar.</li>
+        <li>Doomsday Clock started 1991, already jumped 85 seconds to doomsday.</li>
+        <li>Montreal Expo Disney connection alongside the Expo Dubai Disney+ event.</li>
+        <li>Kabul Farms Back to the Future Parkinson's medal.</li>
+        <li>The Ghan train in Australia named after Afghan camel drivers and workers who built the tracks in the early 1900s.</li>
+        <li>Pool near Lake Ontario.</li>
+        <li>Outdoor elevator at the Well.</li>
+        <li>PSP in lecture hall.</li>
+        <li>Personal bizarre, tricultural perspective, more grounded.</li>
+        <li>Cartoony objects, milk bags, buildings.</li>
+        <li>Photographs with annotative drawings reflecting the perspective of other countries.</li>
+        <li>Project 1 peer inspiration: Lightbox for typeface design, Iranian patterns have meanings, discomfort layered paper binding, image one side and text other side, collecting business cards, rubber band binding, beach stones with accordion book inside, video capturing personal experience, placing object and seeing public reaction, stool in park.</li>
+        <li>Project 1 feedback: Anemoia vs nostalgia, blueprints and maps, underlying comparisons, small folded piece is distracting, more relevant forms like photo albums, spylogy book style without being cheesy, refined typography, materials thought out, passport form and texture, cm and inch measurements, paper material, video choice.</li>
+        <li>Fisheye lens.</li>
+        <li>Color grading contrast.</li>
+        <li>Black and white with colour.</li>
+        <li>Diaspora.</li>
+        <li>Pixel stretching.</li>
+        <li>Spyology book.</li>
+        <li>Anemoia.</li>
+        <li>Words derived across languages, such as Japanese ocha and Indian chai, or Indian pear and English pear.</li>
+        <li>Dubai street signs.</li>
+        <li>Elevator buttons ground floor.</li>
+        <li>High school, middle, and elementary school differences.</li>
+        <li>Supernormal items examples.</li>
+        <li>Poem written called Theme for English B fitting the narrative.</li>
+        <li>Windows into different worlds.</li>
+        <li>Smaller scale comparisons, packaging, organizing, daily light objects, domestic objects, house items.</li>
+        <li>Cartoon items to reality, time, childish feeling embedded.</li>
+        <li>Dubai vs Toronto item installation in public places, fire hydrant in scale side by side, bus stop.</li>
+        <li>Audience experiencing Dubai, a Dubai resident seeing parts of Dubai in Toronto.</li>
+        <li>Audience experiencing nostalgia visually, leaving white borders on large printouts.</li>
+        <li>Sound and music, low quality old videos, nostalgia, cartoon music, match cuts.</li>
+        <li>Richard Koenig After Effects masking.</li>
+        <li>Physical air, pages cut, fan blowing.</li>
+        <li>Real scale old photography in Toronto.</li>
+        <li>French fold with wide laser.</li>
+        <li>Creamsoda.co.</li>
+        <li>Documentary of living like Dubai in Toronto, finding comparisons, changing street signs.</li>
+        <li>Subversion of scale.</li>
+        <li>Cartoonish things: Door knobs, fireplace, grandfather clock, public statues, house with triangle roof, mailbox, American plugs without buttons, bank vault door, thermostat with heating.</li>
+        <li>Don't always show myself in videos.</li>
+        <li>Thoughts and reasoning behind shots.</li>
+        <li>More of my perspective.</li>
+        <li>Burj Khalifa compared to dodgeballs.</li>
+        <li>Weird comparisons and morse code in flashing window lights.</li>
+        <li>Everyday Toronto things in my way.</li>
+        <li>Editing technique, strange twist.</li>
+        <li>Mini CN Tower, physical items, projected on.</li>
+        <li>Interview others about their multicultural experiences.</li>
+        <li>3 videos for 3 countries, overlap projections, overlap for similarities, separate for differences.</li>
+        <li>Window projections, look into the countries.</li>
+        <li>Learn projection mapping.</li>
+        <li>Mess with scale device, dodgeballs.</li>
+        <li>Viewmaster, two lens view.</li>
+        <li>Poem separate installation.</li>
+        <li>Different materials to project on.</li>
+        <li>Shots always focused on something, through a window.</li>
+        <li>White box projection mapping different angles.</li>
+        <li>Photo studio is darker for presentation 2.</li>
+        <li>Building models.</li>
+        <li>Exterior changes = object changing.</li>
+        <li>Compare process documents to scale.</li>
+        <li>Code on the back of process print.</li>
+        <li>Accordion folded or rolled.</li>
+        <li>Video audio says the year.</li>
+        <li>Events that occur elsewhere.</li>
+        <li>Including outside-window things.</li>
+        <li>Objects, paint objects white.</li>
+        <li>Home Depot wooden frames.</li>
+        <li>3 windows is better, simple is better.</li>
+        <li>Visual language, font choices should match, tone of voice.</li>
+        <li>Three world clock, light mode and dark mode based on time.</li>
+        <li>Process timeline measurements.</li>
+        <li>About page, subdomain: citizenofearth.ayaanahmed.org.</li>
+        <li>Different frames for different countries.</li>
+        <li>Bright sunlight in one, rain in other, snow in other.</li>
+        <li>Birth, cycling, language, vendors.</li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Projection Mapping</h3>
+      <ul>
+        <li><a href="https://www.instagram.com/reel/DSIpom3iGDv/?avpt=NTc4MTIwNjQ2YQ==" target="_blank">Instagram Reel (DSIpom3iGDv)</a></li>
+        <li><a href="https://github.com/vitalyu/ProjectorVideoMappingWeb" target="_blank">ProjectorVideoMappingWeb - GitHub</a></li>
+        <li><a href="https://map.club/" target="_blank">map.club</a></li>
+        <li><a href="https://mapmapteam.github.io/en/" target="_blank">MapMap</a></li>
+        <li><a href="https://www.heavym.net/free-projection-mapping-software/" target="_blank">HeavyM Free Projection Mapping Software</a></li>
+        <li><a href="https://lm3x.com/blog/free-projection-mapping-software/" target="_blank">LM3X Free Projection Mapping Software</a></li>
+        <li><a href="https://ossia.io/projection-mapping.html" target="_blank">ossia score Projection Mapping</a></li>
+        <li><a href="https://4mapper.com/blog/post/best-free-projection-mapping-software" target="_blank">4Mapper Best Free Projection Mapping Software</a></li>
+        <li><a href="https://www.digitalprojection.com/en/news/digital-projection-releases-free-projector-simulator-software/" target="_blank">Digital Projection Simulator Software</a></li>
+        <li><a href="https://projectionmapping.app/blog/free-projection-mapping-software.html" target="_blank">ProjectionMapping.app Free Software</a></li>
+        <li><a href="https://4mapper.com/browser-based-projection-mapping/" target="_blank">4Mapper Browser-Based Projection Mapping</a></li>
+        <li><a href="https://beautifulengine.com/phosphene/projection-mapping/" target="_blank">Phosphene Projection Mapping</a></li>
+        <li><a href="https://www.heavym.net/?pp=env" target="_blank">HeavyM</a></li>
+        <li><a href="https://projectionwizard.org/" target="_blank">Projection Wizard</a></li>
+        <li><a href="https://www.getvjstudio.com/use-cases/video-mapping" target="_blank">VJStudio Video Mapping</a></li>
+        <li><a href="https://phosphorfx.com/free-projection-mapping-software/" target="_blank">PhosphorFX Free Projection Mapping Software</a></li>
+        <li><a href="https://pixelmaponline.com/apps/project/" target="_blank">PixelMap Online</a></li>
+        <li><a href="https://www.lumabox.com/" target="_blank">LumaBox</a></li>
+        <li><a href="https://phosphorfx.com/guides/projection-mapping/" target="_blank">PhosphorFX Projection Mapping Guide</a></li>
+        <li><a href="https://freemapper.app/" target="_blank">FreeMapper</a></li>
+        <li><a href="https://projectorshow.com/guides/free-projection-mapping-software/" target="_blank">ProjectorShow Free Projection Mapping Software</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Proposal &amp; Project 1 Sources</h3>
+      <ul>
+        <li><a href="https://d23.com/this-day/the-first-newman-laugh-o-gram-premieres-at-newman-theater-in-kansas-city/" target="_blank">Laugh-O-Gram Premiere - D23</a></li>
+        <li><a href="https://www.rta.ae/wps/portal/rta/ae/public-transport/Nol-Home" target="_blank">RTA Nol Card</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Presto_Card.svg" target="_blank">Presto Card - Wikimedia Commons</a></li>
+        <li><a href="https://corporate.etihadrail.ae/en/media-centre/brand-assets" target="_blank">Etihad Rail Brand Assets</a></li>
       </ul>
     </div>
   </div>
 
 </div>
-
-<script>
-  function updateClocks() {
-    const now = new Date();
-    const fmt = (tz) => now.toLocaleTimeString('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit' });
-    document.getElementById('clock-bhopal').textContent = fmt('Asia/Kolkata');
-    document.getElementById('clock-dubai').textContent = fmt('Asia/Dubai');
-    document.getElementById('clock-toronto').textContent = fmt('America/Toronto');
-  }
-
-  function setCityTheme(tz, btn) {
-    document.querySelectorAll('.clock-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-
-    const hour = Number(new Date().toLocaleTimeString('en-GB', { timeZone: tz, hour: '2-digit', hour12: false }));
-    const root = document.documentElement.style;
-    document.body.classList.remove('night');
-
-    if (hour >= 6 && hour < 12) {
-      root.setProperty('--bg', '#f3ede2'); // morning
-      root.setProperty('--fg', '#111111');
-    } else if (hour >= 12 && hour < 17) {
-      root.setProperty('--bg', '#f4f4f0'); // afternoon
-      root.setProperty('--fg', '#111111');
-    } else if (hour >= 17 && hour < 20) {
-      root.setProperty('--bg', '#e6dcd2'); // evening
-      root.setProperty('--fg', '#111111');
-    } else {
-      root.setProperty('--bg', '#16191a'); // night
-      root.setProperty('--fg', '#f4f4f0');
-      document.body.classList.add('night');
-    }
-  }
-
-  updateClocks();
-  setInterval(updateClocks, 10000);
-</script>
 
 </body>
 </html>
