@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Process Book — Ayaan Ahmed</title>
+<title>Citizen of Earth — Ayaan Ahmed</title>
 <link rel="icon" type="image/svg+xml" href="globe-favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,6 +19,7 @@
   :root {
     --bg: #f4f4f0;
     --fg: #111111;
+    --accent: rgb(0, 136, 131);
     --sans: "Stack Sans Text", sans-serif;
     --mono: "Departure Mono", monospace;
   }
@@ -35,6 +36,7 @@
     letter-spacing: -0.03em;
     font-size: 0.95rem;
     line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   h1, h2, h3 {
@@ -58,7 +60,7 @@
     font-size: 1.25rem;
     margin-bottom: 1rem;
     text-transform: uppercase;
-    border-bottom: 2px solid var(--fg);
+    border-bottom: 2px solid var(--accent);
     padding-bottom: 0.5rem;
   }
 
@@ -66,6 +68,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 1.5rem;
     padding: 2rem 3rem;
     border-bottom: 2px solid var(--fg);
   }
@@ -82,11 +85,61 @@
     display: block;
   }
 
-  .wip {
-    font-size: 0.85rem;
-    color: #666;
+  body.night .top-bar img {
+    filter: none;
+  }
+
+  .top-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .clocks {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .clock-btn {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--fg);
+    background: transparent;
+    border: 2px solid var(--fg);
+    padding: 6px 12px;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .clock-btn:hover,
+  .clock-btn.active {
+    border-color: var(--accent);
+    background-color: var(--accent);
+    color: #f4f4f0;
+  }
+
+  .clock-btn span {
+    display: block;
+    font-size: 0.7rem;
+    opacity: 0.8;
     text-transform: uppercase;
-    margin: 0;
+  }
+
+  .btn {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    color: var(--fg);
+    text-decoration: none;
+    padding: 10px 20px;
+    border: 2px solid var(--fg);
+  }
+
+  .btn:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #f4f4f0;
   }
 
   .roll-layout {
@@ -100,8 +153,8 @@
     padding-left: 3rem;
     padding-right: 3rem;
     background-image:
-      linear-gradient(to right, var(--fg) 2px, transparent 2px),
-      repeating-linear-gradient(to bottom, var(--fg) 0px, var(--fg) 2px, transparent 2px, transparent 24px);
+      linear-gradient(to right, var(--accent) 2px, transparent 2px),
+      repeating-linear-gradient(to bottom, var(--accent) 0px, var(--accent) 2px, transparent 2px, transparent 24px);
     background-position: left top;
     background-size: 2px 100%, 16px 24px;
     background-repeat: no-repeat, repeat-y;
@@ -130,9 +183,29 @@
     font-size: 0.85rem;
     font-weight: normal;
     display: inline-block;
-    background-color: var(--fg);
-    color: var(--bg);
+    background-color: var(--accent);
+    color: #f4f4f0;
     padding: 4px 10px;
+  }
+
+  /* Simple creative timeline cut-off after Dec 18 */
+  .entry.cutoff {
+    border-bottom: none;
+    padding-bottom: 2rem;
+  }
+
+  .timeline-break {
+    margin-left: -3rem;
+    padding: 1.25rem 1.5rem;
+    background-color: var(--bg);
+    border-top: 2px solid var(--accent);
+    border-bottom: 2px dashed var(--accent);
+    color: var(--accent);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: flex;
+    justify-content: space-between;
   }
 
   .pdf {
@@ -168,7 +241,6 @@
   .sidebar {
     border-left: 2px solid var(--fg);
     padding: 3.5rem 2.5rem;
-    background-color: var(--bg);
   }
 
   .sidebar-section {
@@ -186,15 +258,20 @@
     margin-bottom: 0.75rem;
   }
 
+  .sidebar li::marker {
+    color: var(--accent);
+  }
+
   .sidebar a {
     color: var(--fg);
     text-decoration: underline;
+    text-decoration-color: var(--accent);
     text-underline-offset: 4px;
   }
 
   .sidebar a:hover {
-    background-color: var(--fg);
-    color: var(--bg);
+    background-color: var(--accent);
+    color: #f4f4f0;
     text-decoration: none;
   }
 
@@ -203,7 +280,6 @@
       padding: 1.5rem;
       flex-direction: column;
       align-items: flex-start;
-      gap: 1rem;
     }
     .roll-layout {
       grid-template-columns: 1fr;
@@ -212,6 +288,9 @@
       margin-left: 1.5rem;
       padding-left: 2rem;
       padding-right: 1.5rem;
+    }
+    .timeline-break {
+      margin-left: -2rem;
     }
     .sidebar {
       border-left: none;
@@ -226,9 +305,27 @@
 <div class="top-bar">
   <div class="top-bar-left">
     <img src="https://res.cloudinary.com/ayaanahmed/image/upload/v1769144180/ayaan-ahmed-logo_pqauyp.svg" alt="Ayaan Ahmed">
-    <h1>Process Book</h1>
+    <h1>Citizen of Earth</h1>
   </div>
-  <p class="wip">[work in progress]</p>
+
+  <div class="top-bar-right">
+    <div class="clocks">
+      <button class="clock-btn" onclick="setCityTheme('Asia/Kolkata', this)">
+        <span>Bhopal</span>
+        <strong id="clock-bhopal">--:--</strong>
+      </button>
+      <button class="clock-btn" onclick="setCityTheme('Asia/Dubai', this)">
+        <span>Dubai</span>
+        <strong id="clock-dubai">--:--</strong>
+      </button>
+      <button class="clock-btn" onclick="setCityTheme('America/Toronto', this)">
+        <span>Toronto</span>
+        <strong id="clock-toronto">--:--</strong>
+      </button>
+    </div>
+
+    <a href="about.html" class="btn">About</a>
+  </div>
 </div>
 
 <div class="roll-layout">
@@ -348,10 +445,15 @@
       <p>coming soon</p>
     </div>
 
-    <div class="entry">
+    <div class="entry cutoff">
       <p><b>18th December 2026</b></p>
       <h2>Project 2 Due</h2>
       <p>coming soon</p>
+    </div>
+
+    <div class="timeline-break">
+      <span>&#9472;&#9472; End of Workshop 1</span>
+      <span>Workshop 2 &darr;</span>
     </div>
 
     <div class="entry">
@@ -504,6 +606,43 @@
   </div>
 
 </div>
+
+<script>
+  function updateClocks() {
+    const now = new Date();
+    const fmt = (tz) => now.toLocaleTimeString('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit' });
+    document.getElementById('clock-bhopal').textContent = fmt('Asia/Kolkata');
+    document.getElementById('clock-dubai').textContent = fmt('Asia/Dubai');
+    document.getElementById('clock-toronto').textContent = fmt('America/Toronto');
+  }
+
+  function setCityTheme(tz, btn) {
+    document.querySelectorAll('.clock-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const hour = Number(new Date().toLocaleTimeString('en-GB', { timeZone: tz, hour: '2-digit', hour12: false }));
+    const root = document.documentElement.style;
+    document.body.classList.remove('night');
+
+    if (hour >= 6 && hour < 12) {
+      root.setProperty('--bg', '#f3ede2'); // morning
+      root.setProperty('--fg', '#111111');
+    } else if (hour >= 12 && hour < 17) {
+      root.setProperty('--bg', '#f4f4f0'); // afternoon
+      root.setProperty('--fg', '#111111');
+    } else if (hour >= 17 && hour < 20) {
+      root.setProperty('--bg', '#e6dcd2'); // evening
+      root.setProperty('--fg', '#111111');
+    } else {
+      root.setProperty('--bg', '#16191a'); // night
+      root.setProperty('--fg', '#f4f4f0');
+      document.body.classList.add('night');
+    }
+  }
+
+  updateClocks();
+  setInterval(updateClocks, 10000);
+</script>
 
 </body>
 </html>
