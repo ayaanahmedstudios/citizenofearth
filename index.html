@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About — Citizen of Earth</title>
+<title>Citizen of Earth</title>
 <link rel="icon" type="image/svg+xml" href="globe-favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Text:wght@400..700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/SplitText.min.js"></script>
 
 <style>
   @font-face {
@@ -18,9 +20,11 @@
   }
 
   :root {
+    --bg: #f4f4f0;
+    --fg: #111111;
+    --board-bg: #151718;
+    --board-fg: #f4f4f0;
     --teal: rgb(0, 136, 131);
-    --fg: #f4f4f0;
-    --dark: #111111;
     --sans: "Stack Sans Text", sans-serif;
     --mono: "Departure Mono", monospace;
   }
@@ -30,132 +34,1214 @@
   }
 
   ::selection {
-    background-color: var(--dark);
-    color: var(--fg);
+    background-color: var(--teal);
+    color: #f4f4f0;
   }
 
-  body {
+  html, body {
     margin: 0;
-    background-color: var(--teal);
+    padding: 0;
+    min-height: 100%;
+    background-color: var(--bg);
     color: var(--fg);
     font-family: var(--sans);
-    font-size: 1rem;
+    font-size: 0.98rem;
     line-height: 1.65;
-    padding: 3rem 2.5rem;
+    transition: background-color 0.35s ease, color 0.35s ease;
   }
 
-  main {
-    max-width: 720px;
+  #globe-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: var(--board-bg);
+    color: var(--board-fg);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    transition: opacity 0.45s ease, visibility 0.45s ease;
   }
 
-  .header-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 3rem;
+  #globe-intro.is-leaving {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
   }
 
-  .logo {
-    height: 30px;
+  #globe-canvas {
+    width: min(94vmin, 1020px);
+    height: min(94vmin, 1020px);
     display: block;
+    opacity: 0.72;
   }
 
-  .back-link {
+  .intro-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .intro-prefix {
     font-family: var(--mono);
-    font-size: 0.82rem;
-    letter-spacing: -0.03em;
-    color: var(--fg);
-    text-decoration: none;
-    padding: 6px 14px;
-    border: 2px solid var(--fg);
+    font-size: clamp(0.95rem, 1.8vw, 1.25rem);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(244, 244, 240, 0.85);
+    background: rgba(21, 23, 24, 0.75);
+    padding: 4px 12px;
+    pointer-events: none;
+  }
+
+  .roll-tube {
+    position: relative;
+    width: 100%;
+    height: clamp(4.2rem, 11vw, 7.8rem);
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .roll-line {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: clamp(2.4rem, 7.2vw, 5.2rem);
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--board-fg);
+    visibility: hidden;
+  }
+
+  .roll-line.is-earth {
+    color: #ffffff;
+    font-size: clamp(2.8rem, 8.2vw, 6rem);
+  }
+
+  .roll-line .char {
+    display: inline-block;
+    position: relative;
+    background: #1d2022;
+    border: 1px solid rgba(244, 244, 240, 0.22);
+    border-radius: 4px;
+    padding: 0.12em 0.14em;
+    margin: 0 2px;
+    backface-visibility: hidden;
+  }
+
+  .roll-line.is-earth .char {
+    background: var(--teal);
+    border-color: rgba(244, 244, 240, 0.45);
+  }
+
+  .roll-line .char::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1.5px;
+    background: rgba(0, 0, 0, 0.7);
+    pointer-events: none;
+  }
+
+  .enter-link {
+    margin-top: 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--board-fg);
+    background: var(--board-bg);
+    border: 1.5px solid var(--teal);
+    padding: 0.5rem 1.4rem;
+    cursor: pointer;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
   }
 
-  .back-link:hover {
-    background-color: var(--fg);
+  .enter-link:hover {
+    background: var(--teal);
+    color: #f4f4f0;
+  }
+
+  #clock-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: var(--bg);
+    color: var(--fg);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    padding: 2rem;
+  }
+
+  #clock-screen.is-visible {
+    display: flex;
+  }
+
+  .clock-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3rem;
+  }
+
+  .clock-choice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: var(--fg);
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .clock-choice canvas {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    display: block;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .clock-choice:hover canvas {
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 3px var(--teal);
+  }
+
+  .clock-choice:hover .clock-name {
     color: var(--teal);
   }
 
-  h1, h2 {
+  .clock-name {
+    letter-spacing: -0.03em;
+  }
+
+  .col-toggle {
+    display: none;
+  }
+
+  h1, h2, h3 {
     font-family: var(--mono);
     letter-spacing: -0.04em;
     font-weight: normal;
     margin: 0;
+    line-height: 1.15;
   }
 
   h1 {
-    font-size: 2rem;
+    font-size: 1.35rem;
     text-transform: uppercase;
-    margin-bottom: 1.25rem;
-  }
-
-  p {
-    max-width: 58ch;
-    margin: 0 0 2.5rem 0;
   }
 
   h2 {
-    font-size: 0.95rem;
-    text-transform: uppercase;
+    font-size: 1.45rem;
+    margin-bottom: 0.7rem;
+  }
+
+  h3 {
+    font-size: 1rem;
     margin-bottom: 1rem;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--fg);
+    padding-bottom: 0.5rem;
   }
 
-  .code-links {
+  .top-bar {
     display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.15rem 2.5rem;
+    border-bottom: 2px solid var(--fg);
+    gap: 1.5rem;
     flex-wrap: wrap;
-    gap: 0.65rem;
   }
 
-  .code-btn {
+  .top-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+  }
+
+  .top-bar img {
+    height: 26px;
+    filter: invert(1);
+    display: block;
+  }
+
+  body.night .top-bar img {
+    filter: none;
+  }
+
+  .top-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+
+  .toggle-btn,
+  .about-btn {
     font-family: var(--mono);
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     letter-spacing: -0.03em;
     color: var(--fg);
     text-decoration: none;
-    padding: 8px 14px;
+    padding: 6px 12px;
     border: 2px solid var(--fg);
+    cursor: pointer;
+    user-select: none;
     display: inline-block;
   }
 
-  .code-btn:hover {
-    background-color: var(--fg);
+  .toggle-btn:hover,
+  .about-btn:hover {
+    background-color: var(--teal);
+    border-color: var(--teal);
+    color: #f4f4f0;
+  }
+
+  #toggle-sources:not(:checked) ~ .top-bar label[for="toggle-sources"],
+  #toggle-reels:not(:checked) ~ .top-bar label[for="toggle-reels"] {
+    opacity: 0.45;
+    text-decoration: line-through;
+  }
+
+  #toggle-sources:not(:checked) ~ .roll-layout .sidebar {
+    display: none;
+  }
+
+  #toggle-reels:not(:checked) ~ .roll-layout .media-column {
+    display: none;
+  }
+
+  .roll-layout {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .log {
+    flex: 1;
+    min-width: 0;
+    margin-left: 2.5rem;
+    padding-left: 2.5rem;
+    padding-right: 2rem;
+    background-image:
+      linear-gradient(to right, var(--teal) 2px, transparent 2px),
+      repeating-linear-gradient(to bottom, var(--teal) 0px, var(--teal) 2px, transparent 2px, transparent 24px);
+    background-position: left top, 0px 16px;
+    background-size: 2px 100%, 16px 24px;
+    background-repeat: no-repeat, repeat-y;
+  }
+
+  .entry {
+    padding: 2.5rem 0;
+  }
+
+  .entry p {
+    max-width: 60ch;
+    margin: 0;
+  }
+
+  .entry p:first-child {
+    margin-bottom: 0.85rem;
+  }
+
+  .entry p:first-child b {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: -0.03em;
+    font-weight: normal;
+    display: inline-block;
+    background-color: var(--teal);
+    color: #f4f4f0;
+    padding: 3px 9px;
+  }
+
+  .entry.cutoff {
+    padding-bottom: 2rem;
+  }
+
+  .semester-cut {
+    margin-left: -2.5rem;
+    padding: 0.75rem 0 0.75rem 2.5rem;
+    border-top: 2px solid var(--teal);
+    border-bottom: 2px solid var(--teal);
+    background-color: var(--bg);
+    color: var(--teal);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+
+  .pdf {
+    width: 100%;
+    max-width: 540px;
+    aspect-ratio: 16 / 11;
+    border: 2px solid var(--fg);
+    background-color: var(--bg);
+    margin-top: 1.25rem;
+  }
+
+  .pdf iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  .image-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .image-row img {
+    height: 220px;
+    max-width: 100%;
+    width: auto;
+    display: block;
+    border: 2px solid var(--fg);
+  }
+
+  .sidebar {
+    width: 330px;
+    flex-shrink: 0;
+    border-left: 2px solid var(--fg);
+    padding: 2.5rem 1.75rem;
+    background-color: var(--bg);
+  }
+
+  .sidebar-section {
+    margin-bottom: 2.75rem;
+  }
+
+  .sidebar ul {
+    list-style-type: square;
+    padding-left: 1.2rem;
+    margin: 0;
+  }
+
+  .sidebar li {
+    font-size: 0.86rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .sidebar li::marker {
     color: var(--teal);
   }
 
-  @media (max-width: 600px) {
-    body {
-      padding: 1.75rem 1.25rem;
+  .sidebar a {
+    color: var(--fg);
+    text-decoration: underline;
+    text-decoration-color: var(--teal);
+    text-underline-offset: 4px;
+  }
+
+  .sidebar a:hover {
+    background-color: var(--teal);
+    color: #f4f4f0;
+    text-decoration: none;
+  }
+
+  .media-column {
+    width: 300px;
+    flex-shrink: 0;
+    border-left: 2px solid var(--fg);
+    padding: 2.5rem 1.25rem;
+    background-color: var(--bg);
+  }
+
+  .embed-card {
+    margin-bottom: 1.75rem;
+    border: 2px solid var(--fg);
+    background: #000;
+  }
+
+  .embed-card iframe {
+    display: block;
+    width: 100%;
+    height: 420px;
+    border: none;
+  }
+
+  .embed-label {
+    display: block;
+    padding: 6px 8px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: -0.03em;
+    color: var(--fg);
+    background: var(--bg);
+    border-top: 2px solid var(--fg);
+    text-decoration: none;
+  }
+
+  .embed-label:hover {
+    background: var(--teal);
+    color: #f4f4f0;
+  }
+
+  @media (max-width: 1100px) {
+    .roll-layout {
+      flex-direction: column;
+    }
+    .log {
+      width: auto;
+      margin-left: 1.25rem;
+      padding-left: 1.75rem;
+      padding-right: 1.25rem;
+    }
+    .semester-cut {
+      margin-left: -1.75rem;
+      padding-left: 1.75rem;
+    }
+    .sidebar,
+    .media-column {
+      width: 100%;
+      border-left: none;
+      border-top: 2px solid var(--fg);
+      padding: 2rem 1.25rem;
+    }
+    .top-bar {
+      padding: 1rem 1.25rem;
     }
   }
 </style>
 </head>
 <body>
 
-<main>
-  <div class="header-row">
-    <img class="logo" src="https://res.cloudinary.com/ayaanahmed/image/upload/v1769144180/ayaan-ahmed-logo_pqauyp.svg" alt="Ayaan Ahmed">
-    <a class="back-link" href="index.html">Back</a>
+<div id="globe-intro" role="dialog" aria-label="Citizen of Earth">
+  <canvas id="globe-canvas" width="1200" height="1200"></canvas>
+
+  <div class="intro-stage">
+    <div class="intro-prefix">Citizen of</div>
+    <div class="roll-tube">
+      <div class="roll-line">Bhopal</div>
+      <div class="roll-line">Dubai</div>
+      <div class="roll-line">Toronto</div>
+      <div class="roll-line is-earth">Earth</div>
+    </div>
+    <button type="button" class="enter-link" id="enter-site-btn">Enter</button>
+  </div>
+</div>
+
+<div id="clock-screen" role="dialog" aria-label="Choose a clock">
+  <div class="clock-row">
+    <button type="button" class="clock-choice" onclick="pickClock('Asia/Kolkata')">
+      <canvas id="clock-bhopal" width="300" height="300"></canvas>
+      <span class="clock-name">Bhopal</span>
+    </button>
+
+    <button type="button" class="clock-choice" onclick="pickClock('Asia/Dubai')">
+      <canvas id="clock-dubai" width="300" height="300"></canvas>
+      <span class="clock-name">Dubai</span>
+    </button>
+
+    <button type="button" class="clock-choice" onclick="pickClock('America/Toronto')">
+      <canvas id="clock-toronto" width="300" height="300"></canvas>
+      <span class="clock-name">Toronto</span>
+    </button>
+  </div>
+</div>
+
+<input type="checkbox" id="toggle-sources" class="col-toggle" checked>
+<input type="checkbox" id="toggle-reels" class="col-toggle" checked>
+
+<div class="top-bar">
+  <div class="top-bar-left">
+    <img src="https://res.cloudinary.com/ayaanahmed/image/upload/v1769144180/ayaan-ahmed-logo_pqauyp.svg" alt="Ayaan Ahmed">
+    <h1>Citizen of Earth</h1>
   </div>
 
-  <h1>About</h1>
-
-  <p>Citizen of Earth is the Workshop 1 process site for my Bachelor of Design thesis at OCAD University. It documents research, proposals, experiments, and references spanning Bhopal, Dubai, and Toronto—built directly with plain HTML, CSS, and lightweight JavaScript.</p>
-
-  <h2>Built With</h2>
-
-  <div class="code-links">
-    <a class="code-btn" href="https://gsap.com/docs/v3/Plugins/SplitText/" target="_blank">GSAP SplitText (Split-Flap Display)</a>
-    <a class="code-btn" href="https://codepen.io/petebarr/pen/oJvVpw" target="_blank">3D Rolling Text Preset</a>
-    <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API" target="_blank">HTML5 Canvas (3D Grid Globe)</a>
-    <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat" target="_blank">Intl.DateTimeFormat (World Clocks)</a>
-    <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties" target="_blank">CSS Custom Properties (Time-of-Day Theme)</a>
-    <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/:checked" target="_blank">CSS :checked (Collapsible Columns)</a>
-    <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/::selection" target="_blank">CSS ::selection (Highlight Colour)</a>
-    <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face" target="_blank">@font-face (Departure Mono)</a>
-    <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/gradient/repeating-linear-gradient" target="_blank">Repeating Linear Gradient (Timeline Ruler)</a>
-    <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe" target="_blank">HTML iframe (PDF, Reels, Shorts &amp; TikTok)</a>
+  <div class="top-bar-right">
+    <label for="toggle-sources" class="toggle-btn">Sources</label>
+    <label for="toggle-reels" class="toggle-btn">Reels</label>
+    <a class="about-btn" href="about.html">About</a>
   </div>
-</main>
+</div>
+
+<div class="roll-layout">
+
+  <div class="log">
+    <div class="entry">
+      <p><b>14th September 2026</b></p>
+      <h2>Introduction Presentation</h2>
+      <p>First day of Workshop 1, gave my intro presentation which I created over the last few days. The introduction made me think about what ideas I had been listing down and thinking about over the last few months and what really interested me- tangibly in a designed form, which made it interesting, it also gave me an opportunity to show some of my photography :P</p>
+      <div class="pdf">
+        <iframe src="media/Introduction_Ayaan%20Ahmed.pdf" title="Introduction - Ayaan Ahmed"></iframe>
+      </div>
+    </div>
+
+    <div class="entry">
+      <p><b>21st September 2026</b></p>
+      <h2>Collective Research Proposal v1</h2>
+      <p>v1 of the research proposal, I used numerous of ideas I had dotted down over the months to compress them into three main ideas I felt captured the same themes I felt. In v1 I created one primary element that my peers &amp; profs said they liked: the icons. The icons came from me asking my mom and sister what those words feel like in symbols and they really worked out in a sort of system.</p>
+      <div class="image-row">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1791168412/V1_1.jpg" alt="proposal image">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1791168243/V1_2.jpg" alt="proposal image">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1791168414/V1_3.jpg" alt="proposal image">
+      </div>
+    </div>
+
+    <div class="entry">
+      <p><b>24th September 2026</b></p>
+      <h2>Collective Research Proposal v2</h2>
+      <p>v2 of the proposal, prof Eric said that my layouts needed more variety so I created these varying columns and messed around with my existing elements. I was told that the cover would have a half-page flap so I wrote the theme names sideways on half of the cover, and then to not repeat it on the back, I turned the three terms into a short phrase.</p>
+      <div class="image-row">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1791168981/V2_1.jpg" alt="proposal image">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1791168981/V2_2.jpg" alt="proposal image">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1791168981/V2_3.jpg" alt="proposal image">
+      </div>
+    </div>
+
+    <div class="entry">
+      <p><b>24th September 2026</b></p>
+      <h2>Office Hrs with prof Christine</h2>
+      <p>I had a virtual meeting with prof Christine where she gave me some insight on v2, and gave me some ideas moving forward. The meeting pushed me to gather more images from my examples, use the existing elements with more purpose, and fix some formatting errors.</p>
+    </div>
+
+    <div class="entry">
+      <p><b>28th September 2026</b></p>
+      <h2>Collective Research Proposal v3 + Print Day</h2>
+      <p>v3, the final version came together out of various ideas and variation, the cover came from an idea prof Christine gave me in office hours, I used the "timeline" lines I had with more purpose, Used my icon system with more function, and added more images in very random places. I had been told till the very end that my idea was very "all over the place" but my design style/philosophy is really organized, opposites attract :P<br>(also printed out pages 1 &amp; 3 on the risograph machine, cost like 30$)</p>
+      <div class="image-row">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1791169052/V3_1.jpg" alt="proposal image">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1791169052/V3_2.jpg" alt="proposal image">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1791169053/V3_3.jpg" alt="proposal image">
+      </div>
+    </div>
+
+    <div class="entry">
+      <p><b>5th October 2026</b></p>
+      <h2>Proposal Binding + Project 1 + This Process Site</h2>
+      <p>I created this process site with the help of some online sources, embedding the pdf for the first entry (intro) was kind of hard because I thought I could just link it to a Cloudinary link like I am for the rest of the images on the site.</p>
+    </div>
+
+    <div class="entry">
+      <p><b>12th October 2026</b></p>
+      <h2>Reading Week</h2>
+      <p>coming soon</p>
+    </div>
+
+    <div class="entry">
+      <p><b>19th October 2026</b></p>
+      <h2>tbd</h2>
+      <p>coming soon</p>
+    </div>
+
+    <div class="entry">
+      <p><b>26th October 2026</b></p>
+      <h2>tbd</h2>
+      <p>coming soon</p>
+    </div>
+
+    <div class="entry">
+      <p><b>2nd November 2026</b></p>
+      <h2>Project 1 Due</h2>
+      <p>coming soon</p>
+    </div>
+
+    <div class="entry">
+      <p><b>9th November 2026</b></p>
+      <h2>tbd</h2>
+      <p>coming soon</p>
+    </div>
+
+    <div class="entry">
+      <p><b>16th November 2026</b></p>
+      <h2>tbd</h2>
+      <p>coming soon</p>
+    </div>
+
+    <div class="entry">
+      <p><b>23rd November 2026</b></p>
+      <h2>tbd</h2>
+      <p>coming soon</p>
+    </div>
+
+    <div class="entry">
+      <p><b>30th November 2026</b></p>
+      <h2>tbd</h2>
+      <p>coming soon</p>
+    </div>
+
+    <div class="entry">
+      <p><b>7th December 2026</b></p>
+      <h2>tbd</h2>
+      <p>coming soon</p>
+    </div>
+
+    <div class="entry">
+      <p><b>14th December 2026</b></p>
+      <h2>Process Documentation Due</h2>
+      <p>coming soon</p>
+    </div>
+
+    <div class="entry cutoff">
+      <p><b>18th December 2026</b></p>
+      <h2>Project 2 Due</h2>
+      <p>coming soon</p>
+    </div>
+
+    <div class="semester-cut">End of Workshop 1</div>
+  </div>
+
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <h3>Research Sources</h3>
+      <ul>
+        <li><a href="https://en.wikipedia.org/wiki/List_of_generic_and_genericized_trademarks" target="_blank">Generic and Genericized Trademarks - Wikipedia</a></li>
+        <li><a href="https://www.washingtonpost.com/entertainment/books/cabinets-of-curiosities-delves-into-the-history-of-collectors-and-their-stunning-strange-acquisitions/2019/10/23/bfc15246-f0f5-11e9-8693-f487e46784aa_story.html" target="_blank">Cabinets of Curiosities - Washington Post</a></li>
+        <li><a href="https://www.goodreads.com/book/show/1114823.Heritage_of_Our_Times" target="_blank">Heritage of Our Times - Goodreads</a></li>
+        <li><a href="https://www.penguinrandomhouse.ca/books/408970/cabinets-of-curiosities-by-patrick-mauries/9780500515945" target="_blank">Cabinets of Curiosities - Penguin Random House</a></li>
+        <li><a href="https://books.google.ca/books/about/Unexplained_Happenings.html?id=isUwvgAACAAJ&amp;source=kp_book_description&amp;redir_esc=y" target="_blank">Unexplained Happenings - Google Books</a></li>
+        <li><a href="https://cus.ubt-uni.net/wp-content/uploads/2024/11/Kevin-Lynch-The-Image-of-the-City.pdf" target="_blank">Kevin Lynch: The Image of the City</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/The_Scout_Mindset" target="_blank">Julia Galef: The Scout Mindset</a></li>
+        <li><a href="https://upload.wikimedia.org/wikipedia/commons/1/1f/Cosmic_Calendar_%28extended_by_%22The_Final_Second%22%29.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=original" target="_blank">Cosmic Calendar Extended by The Final Second</a></li>
+        <li>Constructed Photography</li>
+        <li>Richard Koenig</li>
+        <li><a href="https://en.wikipedia.org/wiki/Third_culture_kid" target="_blank">Third Culture Kid - Wikipedia</a></li>
+        <li><a href="https://www.behance.net/gallery/32885307/Home-Is-Where?tracking_source=search_projects%7Cthird+culture+kid&amp;l=0" target="_blank">Home Is Where - Behance</a></li>
+        <li><a href="https://www.britannica.com/place/Ottoman-Empire" target="_blank">Ottoman Empire - Britannica</a></li>
+        <li><a href="https://www.science.org/doi/10.1126/science.aaf170" target="_blank">Science Journal Publication</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Inspiration</h3>
+      <ul>
+        <li>Ripley's Believe It or Not Oddities</li>
+        <li><a href="https://monitor-the-situation.com/eastern-europe" target="_blank">Monitor the Situation: Eastern Europe</a></li>
+        <li><a href="https://www.thegitcity.com/" target="_blank">The Git City</a></li>
+        <li><a href="https://globe.gl/example/world-population/" target="_blank">Globe.gl: World Population</a></li>
+        <li><a href="https://globe.gl/example/satellites/" target="_blank">Globe.gl: Satellites</a></li>
+        <li><a href="https://globe.gl/example/airline-routes/us-international-outbound.html" target="_blank">Globe.gl: Airline Routes</a></li>
+        <li><a href="https://stuffin-space.vader.zone/?intldes=1976-008G" target="_blank">Stuff in Space</a></li>
+        <li><a href="https://thetruesize.com/" target="_blank">The True Size Of ...</a></li>
+        <li><a href="https://2050.earth/" target="_blank">Earth 2050</a></li>
+        <li><a href="https://basetoolbox.com/geojson-globe-viewer/" target="_blank">GeoJSON Globe Viewer</a></li>
+        <li><a href="https://wplace.live/" target="_blank">wplace.live</a></li>
+        <li><a href="https://journey.world/" target="_blank">Journey World</a></li>
+        <li><a href="https://pgavdestinations.com/" target="_blank">PGAV Destinations</a></li>
+        <li><a href="https://www.indepthcine.com/videos/ozu" target="_blank">In Depth Cine: Yasujiro Ozu</a></li>
+        <li><a href="https://www.newyorker.com/books/page-turner/here-then-and-now-richard-mcguire" target="_blank">The New Yorker: Richard McGuire's 'Here'</a></li>
+        <li><a href="https://www.theguardian.com/books/2014/dec/17/chris-ware-here-richard-mcguire-review-graphic-novel" target="_blank">The Guardian: 'Here' Graphic Novel Review</a></li>
+        <li><a href="https://www.youtube.com/watch?v=I_id-SkGU2k" target="_blank">YouTube: 'Here' Adaptation Preview</a></li>
+        <li><a href="https://www.ea.com/games/simcity/simcity-buildit" target="_blank">SimCity BuildIt</a></li>
+        <li>Cities: Skylines</li>
+        <li>The Life of Chuck Carl Sagan Cosmic Calendar</li>
+        <li><a href="https://youtu.be/P--GUXoDCHQ" target="_blank">YouTube Video (P--GUXoDCHQ)</a></li>
+        <li>John Stezaker photography</li>
+        <li>Jerry Uelsmann photography</li>
+        <li>Matthias Jung</li>
+        <li><a href="https://the-brandidentity.com/project/the-edit-five-projects-including-sthuthi-rameshs-modular-identity-for-the-south-asia-gallery" target="_blank">Multicultural Brand Identity</a></li>
+        <li><a href="https://www.architecturebyari.com/diaspora-digest?currency=CAD" target="_blank">Diaspora Digest</a></li>
+        <li><a href="https://www.behance.net/gallery/32885307/Home-Is-Where" target="_blank">Home Is Where - Behance</a></li>
+        <li><a href="https://www.instagram.com/p/De1tHvRxThl/" target="_blank">Instagram Post (De1tHvRxThl)</a></li>
+        <li><a href="https://www.instagram.com/p/DcQPeSANR3w/" target="_blank">Instagram Post (DcQPeSANR3w)</a></li>
+        <li><a href="https://www.youtube.com/@0wnerpeace" target="_blank">YouTube (@0wnerpeace)</a></li>
+        <li><a href="https://x.com/haritaseviyoruz/status/2113691932949877059?s=46" target="_blank">X Post (haritaseviyoruz)</a></li>
+        <li>Intro Sequence to Tulsa King S1</li>
+        <li>John Cage Mycology of Mushrooms</li>
+        <li><a href="https://eyecannndy.com/technique/photography" target="_blank">EyeCandy Photography Technique</a></li>
+        <li><a href="https://www.behance.net/search/projects/third%20culture%20kid" target="_blank">Behance: Third Culture Kid Projects</a></li>
+        <li><a href="https://www.christinerasmussenart.com/portfolio" target="_blank">Christine Rasmussen Portfolio</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Professor Sources</h3>
+      <ul>
+        <li>Marcel Proust: In Search of Lost Time</li>
+        <li>Georges Perec: Species of Spaces and Other Pieces</li>
+        <li>Gaston Bachelard: The Poetics of Space</li>
+        <li>John Wilson documentaries on vimeo</li>
+        <li>All We Imagine is light - movie</li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Notes &amp; Ideas</h3>
+      <ul>
+        <li>Personal experience highlights surprising and unexpected connections.</li>
+        <li>Humans understand the world through default assumptions and categories.</li>
+        <li>Everything is more interconnected than traditional framing suggests.</li>
+        <li>Bridging seemingly distinct concepts shifts audience perception.</li>
+        <li>These insights offer a novel framework rather than simple trivia.</li>
+        <li>Shifting thesis from illustrating facts to building rule-based visual machines.</li>
+        <li>Translate incomprehensible data into strict, mundane graphic design constraints (grids, calendars, basic web UI) until the format breaks, forcing the viewer to physically experience the perceptual glitch.</li>
+        <li>System Test 01 (The Cosmic Calendar) maps the 13.8-billion-year history of the universe onto a standard 365-day wall calendar. Refusing to alter the mathematical ratio leaves months empty and compresses human history into the final hours of December 31st.</li>
+        <li>Scale: Force incomprehensible physical distances into rigid design units, such as 1 pixel strictly equaling 1,000 miles so scrolling to the moon translates the distance physically.</li>
+        <li>The Unlikely: Translate abstract probabilities (like 1 in 10 million) into physical mass, such as millions of identical 1mm black dots with one inverted to white.</li>
+        <li>Time: Step away from sequential timelines and look at concurrent pacing, such as a stopwatch UI tracking continental drift or a cosmic orbit.</li>
+        <li>Carl Sagan Cosmic Calendar: 1 month = 1.15 billion years, 1 week = 265 million years, 1 day = 37.8 million years, 1 hour = 1.58 million years, 1 min = 26300 years, 1 second = 438 years, 1ms = 160 days.</li>
+        <li>Great Pyramids occurred 11 seconds before New Years, Moon landing occurred 0.13 seconds before New Years.</li>
+        <li>Finite Grids Project ends on Feb 20th on the Cosmic Calendar.</li>
+        <li>Doomsday Clock started 1991, already jumped 85 seconds to doomsday.</li>
+        <li>Montreal Expo Disney connection alongside the Expo Dubai Disney+ event.</li>
+        <li>Kabul Farms Back to the Future Parkinson's medal.</li>
+        <li>The Ghan train in Australia named after Afghan camel drivers and workers who built the tracks in the early 1900s.</li>
+        <li>Pool near Lake Ontario.</li>
+        <li>Outdoor elevator at the Well.</li>
+        <li>PSP in lecture hall.</li>
+        <li>Personal bizarre, tricultural perspective, more grounded.</li>
+        <li>Cartoony objects, milk bags, buildings.</li>
+        <li>Photographs with annotative drawings reflecting the perspective of other countries.</li>
+        <li>Project 1 peer inspiration: Lightbox for typeface design, Iranian patterns have meanings, discomfort layered paper binding, image one side and text other side, collecting business cards, rubber band binding, beach stones with accordion book inside, video capturing personal experience, placing object and seeing public reaction, stool in park.</li>
+        <li>Project 1 feedback: Anemoia vs nostalgia, blueprints and maps, underlying comparisons, small folded piece is distracting, more relevant forms like photo albums, spylogy book style without being cheesy, refined typography, materials thought out, passport form and texture, cm and inch measurements, paper material, video choice.</li>
+        <li>Fisheye lens.</li>
+        <li>Color grading contrast.</li>
+        <li>Black and white with colour.</li>
+        <li>Diaspora.</li>
+        <li>Pixel stretching.</li>
+        <li>Spyology book.</li>
+        <li>Anemoia.</li>
+        <li>Words derived across languages, such as Japanese ocha and Indian chai, or Indian pear and English pear.</li>
+        <li>Dubai street signs.</li>
+        <li>Elevator buttons ground floor.</li>
+        <li>High school, middle, and elementary school differences.</li>
+        <li>Supernormal items examples.</li>
+        <li>Poem written called Theme for English B fitting the narrative.</li>
+        <li>Windows into different worlds.</li>
+        <li>Smaller scale comparisons, packaging, organizing, daily light objects, domestic objects, house items.</li>
+        <li>Cartoon items to reality, time, childish feeling embedded.</li>
+        <li>Dubai vs Toronto item installation in public places, fire hydrant in scale side by side, bus stop.</li>
+        <li>Audience experiencing Dubai, a Dubai resident seeing parts of Dubai in Toronto.</li>
+        <li>Audience experiencing nostalgia visually, leaving white borders on large printouts.</li>
+        <li>Sound and music, low quality old videos, nostalgia, cartoon music, match cuts.</li>
+        <li>Richard Koenig After Effects masking.</li>
+        <li>Physical air, pages cut, fan blowing.</li>
+        <li>Real scale old photography in Toronto.</li>
+        <li>French fold with wide laser.</li>
+        <li>Creamsoda.co.</li>
+        <li>Documentary of living like Dubai in Toronto, finding comparisons, changing street signs.</li>
+        <li>Subversion of scale.</li>
+        <li>Cartoonish things: Door knobs, fireplace, grandfather clock, public statues, house with triangle roof, mailbox, American plugs without buttons, bank vault door, thermostat with heating.</li>
+        <li>Don't always show myself in videos.</li>
+        <li>Thoughts and reasoning behind shots.</li>
+        <li>More of my perspective.</li>
+        <li>Burj Khalifa compared to dodgeballs.</li>
+        <li>Weird comparisons and morse code in flashing window lights.</li>
+        <li>Everyday Toronto things in my way.</li>
+        <li>Editing technique, strange twist.</li>
+        <li>Mini CN Tower, physical items, projected on.</li>
+        <li>Interview others about their multicultural experiences.</li>
+        <li>3 videos for 3 countries, overlap projections, overlap for similarities, separate for differences.</li>
+        <li>Window projections, look into the countries.</li>
+        <li>Learn projection mapping.</li>
+        <li>Mess with scale device, dodgeballs.</li>
+        <li>Viewmaster, two lens view.</li>
+        <li>Poem separate installation.</li>
+        <li>Different materials to project on.</li>
+        <li>Shots always focused on something, through a window.</li>
+        <li>White box projection mapping different angles.</li>
+        <li>Photo studio is darker for presentation 2.</li>
+        <li>Building models.</li>
+        <li>Exterior changes = object changing.</li>
+        <li>Compare process documents to scale.</li>
+        <li>Code on the back of process print.</li>
+        <li>Accordion folded or rolled.</li>
+        <li>Video audio says the year.</li>
+        <li>Events that occur elsewhere.</li>
+        <li>Including outside-window things.</li>
+        <li>Objects, paint objects white.</li>
+        <li>Home Depot wooden frames.</li>
+        <li>3 windows is better, simple is better.</li>
+        <li>Visual language, font choices should match, tone of voice.</li>
+        <li>Three world clock, light mode and dark mode based on time.</li>
+        <li>Process timeline measurements.</li>
+        <li>About page, subdomain: citizenofearth.ayaanahmed.org.</li>
+        <li>Different frames for different countries.</li>
+        <li>Bright sunlight in one, rain in other, snow in other.</li>
+        <li>Birth, cycling, language, vendors.</li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Projection Mapping</h3>
+      <ul>
+        <li><a href="https://github.com/vitalyu/ProjectorVideoMappingWeb" target="_blank">ProjectorVideoMappingWeb - GitHub</a></li>
+        <li><a href="https://map.club/" target="_blank">map.club</a></li>
+        <li><a href="https://mapmapteam.github.io/en/" target="_blank">MapMap</a></li>
+        <li><a href="https://www.heavym.net/free-projection-mapping-software/" target="_blank">HeavyM Free Projection Mapping Software</a></li>
+        <li><a href="https://lm3x.com/blog/free-projection-mapping-software/" target="_blank">LM3X Free Projection Mapping Software</a></li>
+        <li><a href="https://ossia.io/projection-mapping.html" target="_blank">ossia score Projection Mapping</a></li>
+        <li><a href="https://4mapper.com/blog/post/best-free-projection-mapping-software" target="_blank">4Mapper Best Free Projection Mapping Software</a></li>
+        <li><a href="https://www.digitalprojection.com/en/news/digital-projection-releases-free-projector-simulator-software/" target="_blank">Digital Projection Simulator Software</a></li>
+        <li><a href="https://projectionmapping.app/blog/free-projection-mapping-software.html" target="_blank">ProjectionMapping.app Free Software</a></li>
+        <li><a href="https://4mapper.com/browser-based-projection-mapping/" target="_blank">4Mapper Browser-Based Projection Mapping</a></li>
+        <li><a href="https://beautifulengine.com/phosphene/projection-mapping/" target="_blank">Phosphene Projection Mapping</a></li>
+        <li><a href="https://www.heavym.net/?pp=env" target="_blank">HeavyM</a></li>
+        <li><a href="https://projectionwizard.org/" target="_blank">Projection Wizard</a></li>
+        <li><a href="https://www.getvjstudio.com/use-cases/video-mapping" target="_blank">VJStudio Video Mapping</a></li>
+        <li><a href="https://phosphorfx.com/free-projection-mapping-software/" target="_blank">PhosphorFX Free Projection Mapping Software</a></li>
+        <li><a href="https://pixelmaponline.com/apps/project/" target="_blank">PixelMap Online</a></li>
+        <li><a href="https://www.lumabox.com/" target="_blank">LumaBox</a></li>
+        <li><a href="https://phosphorfx.com/guides/projection-mapping/" target="_blank">PhosphorFX Projection Mapping Guide</a></li>
+        <li><a href="https://freemapper.app/" target="_blank">FreeMapper</a></li>
+        <li><a href="https://projectorshow.com/guides/free-projection-mapping-software/" target="_blank">ProjectorShow Free Projection Mapping Software</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Proposal &amp; Project 1 Sources</h3>
+      <ul>
+        <li><a href="https://d23.com/this-day/the-first-newman-laugh-o-gram-premieres-at-newman-theater-in-kansas-city/" target="_blank">Laugh-O-Gram Premiere - D23</a></li>
+        <li><a href="https://www.rta.ae/wps/portal/rta/ae/public-transport/Nol-Home" target="_blank">RTA Nol Card</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Presto_Card.svg" target="_blank">Presto Card - Wikimedia Commons</a></li>
+        <li><a href="https://corporate.etihadrail.ae/en/media-centre/brand-assets" target="_blank">Etihad Rail Brand Assets</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="media-column">
+    <h3>Reels &amp; Shorts</h3>
+
+    <div class="embed-card">
+      <iframe src="https://www.instagram.com/reel/DX88LnVoWZe/embed/" loading="lazy" title="Instagram Reel DX88LnVoWZe"></iframe>
+      <a class="embed-label" href="https://www.instagram.com/reels/DX88LnVoWZe/" target="_blank">Instagram Reel (DX88LnVoWZe) &nearr;</a>
+    </div>
+
+    <div class="embed-card">
+      <iframe src="https://www.instagram.com/reel/DeuMDi0S8p7/embed/" loading="lazy" title="Instagram Reel DeuMDi0S8p7"></iframe>
+      <a class="embed-label" href="https://www.instagram.com/reel/DeuMDi0S8p7/" target="_blank">Instagram Reel (DeuMDi0S8p7) &nearr;</a>
+    </div>
+
+    <div class="embed-card">
+      <iframe src="https://www.instagram.com/reel/DYmp8f3tCpk/embed/" loading="lazy" title="Instagram Reel DYmp8f3tCpk"></iframe>
+      <a class="embed-label" href="https://www.instagram.com/reels/DYmp8f3tCpk/" target="_blank">Instagram Reel (DYmp8f3tCpk) &nearr;</a>
+    </div>
+
+    <div class="embed-card">
+      <iframe src="https://www.instagram.com/reel/DXFcAL4AZH3/embed/" loading="lazy" title="Instagram Reel DXFcAL4AZH3"></iframe>
+      <a class="embed-label" href="https://www.instagram.com/reels/DXFcAL4AZH3/" target="_blank">Instagram Reel (DXFcAL4AZH3) &nearr;</a>
+    </div>
+
+    <div class="embed-card">
+      <iframe src="https://www.instagram.com/reel/DUq0dUqjSgl/embed/" loading="lazy" title="Instagram Reel DUq0dUqjSgl"></iframe>
+      <a class="embed-label" href="https://www.instagram.com/reels/DUq0dUqjSgl/" target="_blank">Instagram Reel (DUq0dUqjSgl) &nearr;</a>
+    </div>
+
+    <div class="embed-card">
+      <iframe src="https://www.instagram.com/reel/DfSHdoAAcel/embed/" loading="lazy" title="Instagram Reel DfSHdoAAcel"></iframe>
+      <a class="embed-label" href="https://www.instagram.com/reel/DfSHdoAAcel/" target="_blank">Instagram Reel (DfSHdoAAcel) &nearr;</a>
+    </div>
+
+    <div class="embed-card">
+      <iframe src="https://www.youtube.com/embed/sVk0djkz7_w" loading="lazy" allowfullscreen title="YouTube Short sVk0djkz7_w"></iframe>
+      <a class="embed-label" href="https://youtube.com/shorts/sVk0djkz7_w" target="_blank">YouTube Short (sVk0djkz7_w) &nearr;</a>
+    </div>
+
+    <div class="embed-card">
+      <iframe src="https://www.tiktok.com/embed/v2/ZSg9MCFm5" loading="lazy" title="TikTok ZSg9MCFm5"></iframe>
+      <a class="embed-label" href="https://vt.tiktok.com/ZSg9MCFm5/" target="_blank">TikTok (ZSg9MCFm5) &nearr;</a>
+    </div>
+
+    <div class="embed-card">
+      <iframe src="https://www.instagram.com/reel/DfKzIENuzTr/embed/" loading="lazy" title="Instagram Reel DfKzIENuzTr"></iframe>
+      <a class="embed-label" href="https://www.instagram.com/reel/DfKzIENuzTr/" target="_blank">Instagram Reel (DfKzIENuzTr) &nearr;</a>
+    </div>
+
+    <div class="embed-card">
+      <iframe src="https://www.instagram.com/reel/DdX4sZ_P35G/embed/" loading="lazy" title="Instagram Reel DdX4sZ_P35G"></iframe>
+      <a class="embed-label" href="https://www.instagram.com/reels/DdX4sZ_P35G/" target="_blank">Instagram Reference Reel &nearr;</a>
+    </div>
+
+    <div class="embed-card">
+      <iframe src="https://www.instagram.com/reel/DSIpom3iGDv/embed/" loading="lazy" title="Instagram Reel DSIpom3iGDv"></iframe>
+      <a class="embed-label" href="https://www.instagram.com/reel/DSIpom3iGDv/" target="_blank">Projection Mapping Reel &nearr;</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  (function initGlobeIntro() {
+    const canvas = document.getElementById("globe-canvas");
+    const ctx = canvas.getContext("2d");
+    const intro = document.getElementById("globe-intro");
+    const clockScreen = document.getElementById("clock-screen");
+    const enterBtn = document.getElementById("enter-site-btn");
+
+    const cx = canvas.width / 2;
+    const cy = canvas.height / 2;
+    const R = 520;
+    let angleY = -0.45;
+    const tiltX = 0.04;
+    const lineWidth = 2.4;
+
+    function project(latRad, lonRad, rotY) {
+      const x = R * Math.cos(latRad) * Math.sin(lonRad + rotY);
+      const y = -R * Math.sin(latRad);
+      const z = R * Math.cos(latRad) * Math.cos(lonRad + rotY);
+
+      const y2 = y * Math.cos(tiltX) - z * Math.sin(tiltX);
+      const z2 = y * Math.sin(tiltX) + z * Math.cos(tiltX);
+
+      const fov = 1450;
+      const scale = fov / (fov - z2);
+      return {
+        sx: cx + x * scale,
+        sy: cy + y2 * scale,
+        front: z2 > 0
+      };
+    }
+
+    function drawGlobe() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = "rgba(244, 244, 240, 0.34)";
+      ctx.lineWidth = lineWidth;
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.stroke();
+
+      for (let latDeg = -72; latDeg <= 72; latDeg += 12) {
+        const latRad = (latDeg * Math.PI) / 180;
+        ctx.beginPath();
+        let startedFront = false;
+        for (let lonDeg = -180; lonDeg <= 180; lonDeg += 4) {
+          const p = project(latRad, (lonDeg * Math.PI) / 180, angleY);
+          if (p.front) {
+            if (!startedFront) { ctx.moveTo(p.sx, p.sy); startedFront = true; }
+            else { ctx.lineTo(p.sx, p.sy); }
+          } else {
+            startedFront = false;
+          }
+        }
+        ctx.stroke();
+      }
+
+      for (let lonDeg = -180; lonDeg < 180; lonDeg += 12) {
+        const lonRad = (lonDeg * Math.PI) / 180;
+        ctx.beginPath();
+        let startedFront = false;
+        for (let latDeg = -90; latDeg <= 90; latDeg += 4) {
+          const p = project((latDeg * Math.PI) / 180, lonRad, angleY);
+          if (p.front) {
+            if (!startedFront) { ctx.moveTo(p.sx, p.sy); startedFront = true; }
+            else { ctx.lineTo(p.sx, p.sy); }
+          } else {
+            startedFront = false;
+          }
+        }
+        ctx.stroke();
+      }
+
+      angleY += 0.004;
+      requestAnimationFrame(drawGlobe);
+    }
+
+    function openClockScreen() {
+      intro.classList.add("is-leaving");
+      clockScreen.classList.add("is-visible");
+    }
+
+    enterBtn.addEventListener("click", openClockScreen);
+    document.addEventListener("keydown", (e) => {
+      if (!intro.classList.contains("is-leaving") && (e.key === "Enter" || e.key === " ")) {
+        e.preventDefault();
+        openClockScreen();
+      }
+    });
+
+    drawGlobe();
+  })();
+
+  (function initIntroRoll() {
+    if (typeof gsap === "undefined" || typeof SplitText === "undefined") return;
+    gsap.registerPlugin(SplitText);
+
+    const lines = gsap.utils.toArray(".roll-line");
+    const tube = document.querySelector(".roll-tube");
+    const depth = -(tube ? tube.clientHeight * 0.42 : 42);
+    const origin = `50% 50% ${depth}px`;
+
+    gsap.set(lines, { perspective: 800, transformStyle: "preserve-3d", visibility: "visible" });
+
+    const splits = lines.map(el => ({
+      el,
+      isEarth: el.classList.contains("is-earth"),
+      split: new SplitText(el, { type: "chars", charsClass: "char" })
+    }));
+
+    splits.forEach(item => {
+      gsap.set(item.split.chars, { rotationX: 90, opacity: 0, transformOrigin: origin });
+    });
+
+    const tl = gsap.timeline({ repeat: -1 });
+
+    splits.forEach((item) => {
+      const holdDuration = item.isEarth ? 2.3 : 1.05;
+
+      tl.fromTo(
+        item.split.chars,
+        { rotationX: 95, opacity: 0 },
+        {
+          rotationX: 0,
+          opacity: 1,
+          duration: 0.42,
+          stagger: 0.045,
+          ease: "back.out(1.25)",
+          transformOrigin: origin
+        }
+      );
+
+      tl.to({}, { duration: holdDuration });
+
+      tl.to(
+        item.split.chars,
+        {
+          rotationX: -95,
+          opacity: 0,
+          duration: 0.34,
+          stagger: 0.04,
+          ease: "power2.in",
+          transformOrigin: origin
+        }
+      );
+    });
+  })();
+
+  function drawClock(canvasId, timeZone) {
+    const canvas = document.getElementById(canvasId);
+    const ctx = canvas.getContext("2d");
+    const r = canvas.width / 2;
+    const radius = r * 0.92;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.save();
+    ctx.translate(r, r);
+
+    ctx.beginPath();
+    ctx.arc(0, 0, radius, 0, 2 * Math.PI);
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = "#111111";
+    ctx.stroke();
+
+    for (let i = 0; i < 60; i++) {
+      const ang = (i * Math.PI) / 30;
+      const inner = i % 5 === 0 ? radius * 0.84 : radius * 0.91;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(ang) * inner, Math.sin(ang) * inner);
+      ctx.lineTo(Math.cos(ang) * radius, Math.sin(ang) * radius);
+      ctx.lineWidth = i % 5 === 0 ? 3 : 1.5;
+      ctx.strokeStyle = "#111111";
+      ctx.stroke();
+    }
+
+    ctx.font = "22px monospace";
+    ctx.fillStyle = "#111111";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    for (let num = 1; num <= 12; num++) {
+      const ang = (num * Math.PI) / 6 - Math.PI / 2;
+      const nx = Math.cos(ang) * (radius * 0.68);
+      const ny = Math.sin(ang) * (radius * 0.68);
+      ctx.fillText(String(num), nx, ny);
+    }
+
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone,
+      hour: "numeric",
+      minute: "numeric",
+      second: "numeric",
+      hour12: false
+    }).formatToParts(new Date());
+
+    const hour = Number(parts.find(p => p.type === "hour").value);
+    const minute = Number(parts.find(p => p.type === "minute").value);
+    const second = Number(parts.find(p => p.type === "second").value);
+
+    const hrPos = ((hour % 12) + minute / 60 + second / 3600) * Math.PI / 6;
+    drawHand(ctx, hrPos, radius * 0.42, 6, "#111111");
+
+    const minPos = (minute + second / 60) * Math.PI / 30;
+    drawHand(ctx, minPos, radius * 0.64, 4, "#111111");
+
+    const secPos = second * Math.PI / 30;
+    drawHand(ctx, secPos, radius * 0.74, 2.5, "rgb(0, 136, 131)");
+
+    ctx.beginPath();
+    ctx.arc(0, 0, 6, 0, 2 * Math.PI);
+    ctx.fillStyle = "rgb(0, 136, 131)";
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawHand(ctx, pos, length, width, color) {
+    ctx.beginPath();
+    ctx.lineWidth = width;
+    ctx.lineCap = "round";
+    ctx.strokeStyle = color;
+    ctx.moveTo(0, 0);
+    ctx.rotate(pos);
+    ctx.lineTo(0, -length);
+    ctx.stroke();
+    ctx.rotate(-pos);
+  }
+
+  function refreshClocks() {
+    drawClock("clock-bhopal", "Asia/Kolkata");
+    drawClock("clock-dubai", "Asia/Dubai");
+    drawClock("clock-toronto", "America/Toronto");
+  }
+
+  function pickClock(tz) {
+    const hour = Number(new Intl.DateTimeFormat("en-GB", {
+      timeZone: tz,
+      hour: "numeric",
+      hour12: false
+    }).format(new Date()));
+
+    const root = document.documentElement.style;
+    document.body.classList.remove("night");
+
+    if (hour >= 6 && hour < 12) {
+      root.setProperty("--bg", "#f3ede2");
+      root.setProperty("--fg", "#111111");
+    } else if (hour >= 12 && hour < 17) {
+      root.setProperty("--bg", "#f4f4f0");
+      root.setProperty("--fg", "#111111");
+    } else if (hour >= 17 && hour < 20) {
+      root.setProperty("--bg", "#e6dcd2");
+      root.setProperty("--fg", "#111111");
+    } else {
+      root.setProperty("--bg", "#141819");
+      root.setProperty("--fg", "#f4f4f0");
+      document.body.classList.add("night");
+    }
+
+    document.getElementById("clock-screen").classList.remove("is-visible");
+  }
+
+  refreshClocks();
+  setInterval(refreshClocks, 1000);
+</script>
 
 </body>
 </html>
