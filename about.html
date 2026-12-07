@@ -1,1 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Citizen of Earth</title>
+<link rel="icon" type="image/svg+xml" href="globe-favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Text:wght@400..700&display=swap" rel="stylesheet">
 
+<style>
+  @font-face {
+    font-family: "Departure Mono";
+    src: url("fonts/DepartureMono-Regular.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+  }
+
+  :root {
+    --teal: rgb(0, 136, 131);
+    --fg: #f4f4f0;
+    --dark: #111111;
+    --sans: "Stack Sans Text", sans-serif;
+    --mono: "Departure Mono", monospace;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  ::selection {
+    background-color: var(--dark);
+    color: var(--fg);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--teal);
+    color: var(--fg);
+    font-family: var(--sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    padding: 3rem 2.5rem;
+  }
+
+  main {
+    max-width: 720px;
+  }
+
+  .header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+  }
+
+  .logo {
+    height: 30px;
+    display: block;
+  }
+
+  .back-link {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    letter-spacing: -0.03em;
+    color: var(--fg);
+    text-decoration: none;
+    padding: 6px 14px;
+    border: 2px solid var(--fg);
+    text-transform: uppercase;
+  }
+
+  .back-link:hover {
+    background-color: var(--fg);
+    color: var(--teal);
+  }
+
+  h1, h2 {
+    font-family: var(--mono);
+    letter-spacing: -0.04em;
+    font-weight: normal;
+    margin: 0;
+  }
+
+  h1 {
+    font-size: 2rem;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+
+  p {
+    max-width: 58ch;
+    margin: 0 0 2.5rem 0;
+  }
+
+  h2 {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .code-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .code-btn {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    letter-spacing: -0.03em;
+    color: var(--fg);
+    text-decoration: none;
+    padding: 8px 14px;
+    border: 2px solid var(--fg);
+    display: inline-block;
+  }
+
+  .code-btn:hover {
+    background-color: var(--fg);
+    color: var(--teal);
+  }
+
+  @media (max-width: 600px) {
+    body {
+      padding: 1.75rem 1.25rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <div class="header-row">
+    <img class="logo" src="https://res.cloudinary.com/ayaanahmed/image/upload/v1769144180/ayaan-ahmed-logo_pqauyp.svg" alt="Ayaan Ahmed">
+    <a class="back-link" href="index.html">Back</a>
+  </div>
+
+  <h1>About</h1>
+
+  <p>Citizen of Earth is the Workshop 1 process site for my Bachelor of Design thesis at OCAD University. It documents research, proposals, experiments, and references spanning Bhopal, Dubai, and Toronto—built directly with plain HTML, CSS, and lightweight JavaScript.</p>
+
+  <h2>Built With</h2>
+
+  <div class="code-links">
+    <a class="code-btn" href="https://gsap.com/docs/v3/Plugins/SplitText/" target="_blank">GSAP SplitText (Split-Flap Display)</a>
+    <a class="code-btn" href="https://codepen.io/petebarr/pen/oJvVpw" target="_blank">3D Rolling Text Preset</a>
+    <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API" target="_blank">HTML5 Canvas (3D Grid Globe)</a>
+    <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat" target="_blank">Intl.DateTimeFormat (World Clocks)</a>
+    <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties" target="_blank">CSS Custom Properties (Time-of-Day Theme)</a>
+    <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/:checked" target="_blank">CSS :checked (Collapsible Columns)</a>
+    <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/::selection" target="_blank">CSS ::selection (Highlight Colour)</a>
+    <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face" target="_blank">@font-face (Departure Mono)</a>
+    <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/gradient/repeating-linear-gradient" target="_blank">Repeating Linear Gradient (Timeline Ruler)</a>
+    <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe" target="_blank">HTML iframe (PDF, Reels, Shorts &amp; TikTok)</a>
+  </div>
+</main>
+
+</body>
+</html>
