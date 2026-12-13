@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="globe-favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Text:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:opsz,wght@8..144,400..700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/SplitText.min.js"></script>
 
@@ -25,8 +25,15 @@
     --board-bg: #151718;
     --board-fg: #f4f4f0;
     --teal: rgb(0, 136, 131);
-    --sans: "Stack Sans Text", sans-serif;
+    --serif: "Roboto Serif", serif;
     --mono: "Departure Mono", monospace;
+    --header-h: 92px;
+
+    --text-xs: 0.72rem;
+    --text-sm: 0.84rem;
+    --text-md: 0.95rem;
+    --text-lg: 1.25rem;
+    --text-display: clamp(2.4rem, 7.2vw, 5.2rem);
   }
 
   *, *::before, *::after {
@@ -44,16 +51,20 @@
     min-height: 100%;
     background-color: var(--bg);
     color: var(--fg);
-    font-family: var(--sans);
-    font-size: 0.98rem;
-    line-height: 1.65;
+    font-family: var(--serif);
+    font-size: var(--text-sm);
+    line-height: 1.58;
     transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  body {
+    padding-top: var(--header-h);
   }
 
   #globe-intro {
     position: fixed;
     inset: 0;
-    z-index: 100;
+    z-index: 200;
     background: var(--board-bg);
     color: var(--board-fg);
     display: grid;
@@ -90,7 +101,7 @@
 
   .intro-prefix {
     font-family: var(--mono);
-    font-size: clamp(0.95rem, 1.8vw, 1.25rem);
+    font-size: var(--text-md);
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: rgba(244, 244, 240, 0.85);
@@ -115,7 +126,7 @@
     margin: 0;
     font-family: var(--mono);
     font-weight: 700;
-    font-size: clamp(2.4rem, 7.2vw, 5.2rem);
+    font-size: var(--text-display);
     line-height: 1;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -126,7 +137,6 @@
 
   .roll-line.is-earth {
     color: #ffffff;
-    font-size: clamp(2.8rem, 8.2vw, 6rem);
   }
 
   .roll-line .char {
@@ -159,7 +169,7 @@
   .enter-link {
     margin-top: 0.75rem;
     font-family: var(--mono);
-    font-size: 0.85rem;
+    font-size: var(--text-sm);
     color: var(--board-fg);
     background: var(--board-bg);
     border: 1.5px solid var(--teal);
@@ -172,67 +182,6 @@
   .enter-link:hover {
     background: var(--teal);
     color: #f4f4f0;
-  }
-
-  #clock-screen {
-    position: fixed;
-    inset: 0;
-    z-index: 90;
-    background: var(--bg);
-    color: var(--fg);
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2.5rem;
-    padding: 2rem;
-  }
-
-  #clock-screen.is-visible {
-    display: flex;
-  }
-
-  .clock-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 3rem;
-  }
-
-  .clock-choice {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.65rem;
-    background: transparent;
-    border: none;
-    padding: 0;
-    color: var(--fg);
-    font-family: var(--mono);
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    cursor: pointer;
-  }
-
-  .clock-choice canvas {
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    display: block;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .clock-choice:hover canvas {
-    transform: translateY(-2px);
-    box-shadow: 0 0 0 3px var(--teal);
-  }
-
-  .clock-choice:hover .clock-name {
-    color: var(--teal);
-  }
-
-  .clock-name {
-    letter-spacing: -0.03em;
   }
 
   .col-toggle {
@@ -248,102 +197,148 @@
   }
 
   h1 {
-    font-size: 1.35rem;
+    font-size: var(--text-lg);
     text-transform: uppercase;
   }
 
   h2 {
-    font-size: 1.45rem;
-    margin-bottom: 0.7rem;
+    font-size: var(--text-lg);
+    margin-bottom: 0.65rem;
   }
 
   h3 {
-    font-size: 1rem;
-    margin-bottom: 1rem;
+    font-size: var(--text-md);
+    margin-bottom: 0.85rem;
     text-transform: uppercase;
     border-bottom: 2px solid var(--fg);
-    padding-bottom: 0.5rem;
+    padding-bottom: 0.4rem;
   }
 
   .top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    min-height: var(--header-h);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1.15rem 2.5rem;
+    padding: 0.6rem 1.75rem;
+    background-color: var(--bg);
+    color: var(--fg);
     border-bottom: 2px solid var(--fg);
-    gap: 1.5rem;
+    gap: 1rem;
     flex-wrap: wrap;
+    transition: background-color 0.35s ease, color 0.35s ease;
   }
 
   .top-bar-left {
     display: flex;
     align-items: center;
-    gap: 1.15rem;
   }
 
-  .top-bar img {
-    height: 26px;
-    filter: invert(1);
+  .top-bar-center {
+    display: flex;
+    align-items: center;
+    gap: 1.35rem;
+  }
+
+  .clock-choice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 0;
+    color: var(--fg);
+    font-family: var(--mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+
+  .clock-choice canvas {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
     display: block;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
   }
 
-  body.night .top-bar img {
-    filter: none;
+  .clock-choice:hover canvas,
+  .clock-choice.is-active canvas {
+    box-shadow: 0 0 0 2.5px var(--teal);
+  }
+
+  .clock-choice:hover .clock-name,
+  .clock-choice.is-active .clock-name {
+    color: var(--teal);
+  }
+
+  .clock-name {
+    letter-spacing: -0.03em;
+    line-height: 1;
   }
 
   .top-bar-right {
     display: flex;
     align-items: center;
-    gap: 0.65rem;
+    gap: 0.45rem;
     flex-wrap: wrap;
   }
 
-  .toggle-btn,
-  .about-btn {
+  .toggle-btn {
     font-family: var(--mono);
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
     letter-spacing: -0.03em;
     color: var(--fg);
     text-decoration: none;
-    padding: 6px 12px;
+    padding: 4px 9px;
     border: 2px solid var(--fg);
     cursor: pointer;
     user-select: none;
     display: inline-block;
   }
 
-  .toggle-btn:hover,
-  .about-btn:hover {
+  .toggle-btn.sources-tab {
+    padding: 3px 7px;
+  }
+
+  .toggle-btn:hover {
     background-color: var(--teal);
     border-color: var(--teal);
     color: #f4f4f0;
   }
 
   #toggle-sources:not(:checked) ~ .top-bar label[for="toggle-sources"],
-  #toggle-reels:not(:checked) ~ .top-bar label[for="toggle-reels"] {
+  #toggle-reels:not(:checked) ~ .top-bar label[for="toggle-reels"],
+  #toggle-about:not(:checked) ~ .top-bar label[for="toggle-about"] {
     opacity: 0.45;
     text-decoration: line-through;
   }
 
-  #toggle-sources:not(:checked) ~ .roll-layout .sidebar {
-    display: none;
-  }
-
-  #toggle-reels:not(:checked) ~ .roll-layout .media-column {
+  #toggle-sources:not(:checked) ~ .roll-layout .sidebar,
+  #toggle-reels:not(:checked) ~ .roll-layout .media-column,
+  #toggle-about:not(:checked) ~ .roll-layout .about-column {
     display: none;
   }
 
   .roll-layout {
     display: flex;
-    align-items: flex-start;
+    align-items: stretch;
   }
 
   .log {
-    flex: 1;
+    flex: 0 0 calc(50% - 1.25rem);
+    width: calc(50% - 1.25rem);
     min-width: 0;
-    margin-left: 2.5rem;
-    padding-left: 2.5rem;
-    padding-right: 2rem;
+    padding-left: 2rem;
+    padding-right: 1.75rem;
+    margin-left: 1.25rem;
     background-image:
       linear-gradient(to right, var(--teal) 2px, transparent 2px),
       repeating-linear-gradient(to bottom, var(--teal) 0px, var(--teal) 2px, transparent 2px, transparent 24px);
@@ -352,54 +347,67 @@
     background-repeat: no-repeat, repeat-y;
   }
 
+  .right-columns {
+    flex: 0 0 50%;
+    width: 50%;
+    display: flex;
+    align-items: stretch;
+    min-width: 0;
+  }
+
   .entry {
-    padding: 2.5rem 0;
+    padding: 2.2rem 0;
   }
 
   .entry p {
-    max-width: 60ch;
-    margin: 0;
+    width: 100%;
+    max-width: none;
+    margin: 0 0 0.75rem 0;
+    font-size: var(--text-sm);
+  }
+
+  .entry p:last-child {
+    margin-bottom: 0;
   }
 
   .entry p:first-child {
-    margin-bottom: 0.85rem;
+    margin-bottom: 0.75rem;
   }
 
   .entry p:first-child b {
     font-family: var(--mono);
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
     letter-spacing: -0.03em;
     font-weight: normal;
     display: inline-block;
     background-color: var(--teal);
     color: #f4f4f0;
-    padding: 3px 9px;
+    padding: 3px 8px;
   }
 
   .entry.cutoff {
-    padding-bottom: 2rem;
+    padding-bottom: 1.75rem;
   }
 
   .semester-cut {
-    margin-left: -2.5rem;
-    padding: 0.75rem 0 0.75rem 2.5rem;
+    margin-left: -2rem;
+    padding: 0.65rem 0 0.65rem 2rem;
     border-top: 2px solid var(--teal);
     border-bottom: 2px solid var(--teal);
     background-color: var(--bg);
     color: var(--teal);
     font-family: var(--mono);
-    font-size: 0.78rem;
+    font-size: var(--text-xs);
     letter-spacing: -0.03em;
     text-transform: uppercase;
   }
 
   .pdf {
     width: 100%;
-    max-width: 540px;
     aspect-ratio: 16 / 11;
     border: 2px solid var(--fg);
     background-color: var(--bg);
-    margin-top: 1.25rem;
+    margin-top: 1.1rem;
   }
 
   .pdf iframe {
@@ -412,39 +420,54 @@
   .image-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: 1.25rem;
+    gap: 0.85rem;
+    margin-top: 1.1rem;
   }
 
   .image-row img {
-    height: 220px;
+    height: 190px;
     max-width: 100%;
     width: auto;
     display: block;
     border: 2px solid var(--fg);
   }
 
-  .sidebar {
-    width: 330px;
-    flex-shrink: 0;
+  .media-placeholder {
+    margin-top: 1.1rem;
+    padding: 0.55rem 0.75rem;
+    border: 2px dashed var(--fg);
+    font-family: var(--mono);
+    font-size: var(--text-xs);
+    letter-spacing: -0.03em;
+    color: var(--fg);
+    opacity: 0.85;
+  }
+
+  .sidebar,
+  .media-column,
+  .about-column {
+    flex: 1 1 0;
+    min-width: 0;
     border-left: 2px solid var(--fg);
-    padding: 2.5rem 1.75rem;
+    padding: 2.2rem 1rem;
     background-color: var(--bg);
+    overflow-wrap: break-word;
   }
 
   .sidebar-section {
-    margin-bottom: 2.75rem;
+    margin-bottom: 2.25rem;
   }
 
   .sidebar ul {
     list-style-type: square;
-    padding-left: 1.2rem;
+    padding-left: 1rem;
     margin: 0;
+    width: 100%;
   }
 
   .sidebar li {
-    font-size: 0.86rem;
-    margin-bottom: 0.65rem;
+    font-size: var(--text-xs);
+    margin-bottom: 0.55rem;
   }
 
   .sidebar li::marker {
@@ -455,7 +478,7 @@
     color: var(--fg);
     text-decoration: underline;
     text-decoration-color: var(--teal);
-    text-underline-offset: 4px;
+    text-underline-offset: 3px;
   }
 
   .sidebar a:hover {
@@ -464,16 +487,8 @@
     text-decoration: none;
   }
 
-  .media-column {
-    width: 300px;
-    flex-shrink: 0;
-    border-left: 2px solid var(--fg);
-    padding: 2.5rem 1.25rem;
-    background-color: var(--bg);
-  }
-
   .embed-card {
-    margin-bottom: 1.75rem;
+    margin-bottom: 1.35rem;
     border: 2px solid var(--fg);
     background: #000;
   }
@@ -481,15 +496,27 @@
   .embed-card iframe {
     display: block;
     width: 100%;
-    height: 420px;
+    height: 340px;
     border: none;
+  }
+
+  .embed-fallback {
+    padding: 1rem;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--mono);
+    font-size: var(--text-xs);
+  }
+
+  .embed-fallback a {
+    color: var(--teal);
   }
 
   .embed-label {
     display: block;
     padding: 6px 8px;
     font-family: var(--mono);
-    font-size: 0.72rem;
+    font-size: var(--text-xs);
     letter-spacing: -0.03em;
     color: var(--fg);
     background: var(--bg);
@@ -502,29 +529,76 @@
     color: #f4f4f0;
   }
 
-  @media (max-width: 1100px) {
+  .about-column p {
+    width: 100%;
+    max-width: none;
+    font-size: var(--text-sm);
+    margin: 0 0 1.75rem 0;
+  }
+
+  .about-subhead {
+    font-family: var(--mono);
+    font-size: var(--text-sm);
+    font-weight: normal;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    margin: 0 0 0.75rem 0;
+  }
+
+  .code-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .code-btn {
+    font-family: var(--mono);
+    font-size: var(--text-xs);
+    letter-spacing: -0.03em;
+    color: var(--fg);
+    text-decoration: none;
+    padding: 6px 9px;
+    border: 2px solid var(--fg);
+    display: block;
+  }
+
+  .code-btn:hover {
+    background-color: var(--teal);
+    border-color: var(--teal);
+    color: #f4f4f0;
+  }
+
+  @media (max-width: 1200px) {
     .roll-layout {
       flex-direction: column;
     }
     .log {
+      flex: none;
       width: auto;
-      margin-left: 1.25rem;
-      padding-left: 1.75rem;
-      padding-right: 1.25rem;
+      margin-left: 1rem;
+      padding-left: 1.5rem;
+      padding-right: 1rem;
+    }
+    .right-columns {
+      flex: none;
+      width: 100%;
+      flex-direction: column;
     }
     .semester-cut {
-      margin-left: -1.75rem;
-      padding-left: 1.75rem;
+      margin-left: -1.5rem;
+      padding-left: 1.5rem;
     }
     .sidebar,
-    .media-column {
+    .media-column,
+    .about-column {
+      flex: none;
       width: 100%;
       border-left: none;
       border-top: 2px solid var(--fg);
-      padding: 2rem 1.25rem;
+      padding: 1.75rem 1rem;
     }
     .top-bar {
-      padding: 1rem 1.25rem;
+      padding: 0.65rem 1rem;
     }
   }
 </style>
@@ -546,40 +620,38 @@
   </div>
 </div>
 
-<div id="clock-screen" role="dialog" aria-label="Choose a clock">
-  <div class="clock-row">
-    <button type="button" class="clock-choice" onclick="pickClock('Asia/Kolkata')">
-      <canvas id="clock-bhopal" width="300" height="300"></canvas>
-      <span class="clock-name">Bhopal</span>
-    </button>
-
-    <button type="button" class="clock-choice" onclick="pickClock('Asia/Dubai')">
-      <canvas id="clock-dubai" width="300" height="300"></canvas>
-      <span class="clock-name">Dubai</span>
-    </button>
-
-    <button type="button" class="clock-choice" onclick="pickClock('America/Toronto')">
-      <canvas id="clock-toronto" width="300" height="300"></canvas>
-      <span class="clock-name">Toronto</span>
-    </button>
-  </div>
-</div>
-
 <input type="checkbox" id="toggle-sources" class="col-toggle" checked>
 <input type="checkbox" id="toggle-reels" class="col-toggle" checked>
+<input type="checkbox" id="toggle-about" class="col-toggle" checked>
 
-<div class="top-bar">
+<header class="top-bar">
   <div class="top-bar-left">
-    <img src="https://res.cloudinary.com/ayaanahmed/image/upload/v1769144180/ayaan-ahmed-logo_pqauyp.svg" alt="Ayaan Ahmed">
     <h1>Citizen of Earth</h1>
   </div>
 
-  <div class="top-bar-right">
-    <label for="toggle-sources" class="toggle-btn">Sources</label>
-    <label for="toggle-reels" class="toggle-btn">Reels</label>
-    <a class="about-btn" href="about.html">About</a>
+  <div class="top-bar-center" aria-label="World clocks">
+    <button type="button" class="clock-choice" data-tz="Asia/Kolkata" onclick="pickClock('Asia/Kolkata', this)">
+      <canvas id="clock-bhopal" width="224" height="224"></canvas>
+      <span class="clock-name">Bhopal</span>
+    </button>
+
+    <button type="button" class="clock-choice" data-tz="Asia/Dubai" onclick="pickClock('Asia/Dubai', this)">
+      <canvas id="clock-dubai" width="224" height="224"></canvas>
+      <span class="clock-name">Dubai</span>
+    </button>
+
+    <button type="button" class="clock-choice" data-tz="America/Toronto" onclick="pickClock('America/Toronto', this)">
+      <canvas id="clock-toronto" width="224" height="224"></canvas>
+      <span class="clock-name">Toronto</span>
+    </button>
   </div>
-</div>
+
+  <div class="top-bar-right">
+    <label for="toggle-sources" class="toggle-btn sources-tab">Sources</label>
+    <label for="toggle-reels" class="toggle-btn">Reels</label>
+    <label for="toggle-about" class="toggle-btn">About</label>
+  </div>
+</header>
 
 <div class="roll-layout">
 
@@ -587,7 +659,7 @@
     <div class="entry">
       <p><b>14th September 2026</b></p>
       <h2>Introduction Presentation</h2>
-      <p>First day of Workshop 1, gave my intro presentation which I created over the last few days. The introduction made me think about what ideas I had been listing down and thinking about over the last few months and what really interested me- tangibly in a designed form, which made it interesting, it also gave me an opportunity to show some of my photography :P</p>
+      <p>First day of Workshop 1, I gave my intro presentation which I created over the last few days. The introduction made me think about what ideas I had been listing down and thinking about over the last few months. I kept a note on my phone titled &lsquo;Project Ideas&rsquo; since at least February just because I was worried I wouldn&rsquo;t be able to pull out a candid idea if I needed one, and now I turned those ideas into a more tangible explanation in the introduction. It also gave me an opportunity to show some of my photography :P</p>
       <div class="pdf">
         <iframe src="media/Introduction_Ayaan%20Ahmed.pdf" title="Introduction - Ayaan Ahmed"></iframe>
       </div>
@@ -596,7 +668,7 @@
     <div class="entry">
       <p><b>21st September 2026</b></p>
       <h2>Collective Research Proposal v1</h2>
-      <p>v1 of the research proposal, I used numerous of ideas I had dotted down over the months to compress them into three main ideas I felt captured the same themes I felt. In v1 I created one primary element that my peers &amp; profs said they liked: the icons. The icons came from me asking my mom and sister what those words feel like in symbols and they really worked out in a sort of system.</p>
+      <p>v1 of the research proposal, I used numerous ideas I had dotted down over the months to compress them into three main ideas I felt captured the same themes I felt. In v1 I created one primary element that my peers &amp; profs said they liked: the icons. The icons came from me asking my mom and sister what those words feel like in symbols and they really worked out in a sort of system.</p>
       <div class="image-row">
         <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1791168412/V1_1.jpg" alt="proposal image">
         <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1791168243/V1_2.jpg" alt="proposal image">
@@ -624,7 +696,7 @@
     <div class="entry">
       <p><b>28th September 2026</b></p>
       <h2>Collective Research Proposal v3 + Print Day</h2>
-      <p>v3, the final version came together out of various ideas and variation, the cover came from an idea prof Christine gave me in office hours, I used the "timeline" lines I had with more purpose, Used my icon system with more function, and added more images in very random places. I had been told till the very end that my idea was very "all over the place" but my design style/philosophy is really organized, opposites attract :P<br>(also printed out pages 1 &amp; 3 on the risograph machine, cost like 30$)</p>
+      <p>v3, the final version came together out of various ideas and variation, the cover came from an idea prof Christine gave me in office hours. I used the "timeline" lines I had with more purpose, Used my icon system with more function, and added more images in very random places. I had been told till the very end that my idea was very "all over the place" but my design style/philosophy is really organized, opposites attract :P (also printed out pages 1 &amp; 3 on the risograph machine, cost like 30$)</p>
       <div class="image-row">
         <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1791169052/V3_1.jpg" alt="proposal image">
         <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1791169052/V3_2.jpg" alt="proposal image">
@@ -636,352 +708,634 @@
       <p><b>5th October 2026</b></p>
       <h2>Proposal Binding + Project 1 + This Process Site</h2>
       <p>I created this process site with the help of some online sources, embedding the pdf for the first entry (intro) was kind of hard because I thought I could just link it to a Cloudinary link like I am for the rest of the images on the site.</p>
+      <p>We also had the research proposal binding today. It was really interesting and somewhat comedic seeing everyone try to figure out the order since there was both a system to it yet it just seemed random at the same time. There was a long wait to use Eric&rsquo;s binding machine but I got myself in to publication number 11 or 12 if I remember correctly, the final binded version looked really nice, and while it was a mental mess trying to get this thing together, it&rsquo;s nice seeing everyone&rsquo;s work binded together in a systemized book.</p>
+    </div>
+
+    <div class="entry">
+      <p><b>9th October 2026</b></p>
+      <h2>Location Time Perception</h2>
+      <p>I was researching and recalling examples of an angle I perceived from the profs feedback, honing in on something specific, and I felt like a specific place might be a good place to start since it allows ordinary viewers to grasp something from the grounded reality of a singular place. A couple of my examples were all based around the Toronto Metro Convention Centre, but I&rsquo;m conflicted whether having such widely unlikely artifacts and occurrences in something like a convention centre, built for a variety of things is really surprising or not? Maybe it&rsquo;s just uncanny to me?</p>
+      <p>I also thought of some media examples, two main ones came to mind, simulators, and the 2024 movie &ldquo;Here&rdquo;, so what do I mean by simulators? Specifically, there&rsquo;s certain games which allow you to customize details within your own set environment, a very mainstream example being The Sims, or SimCity which revolves less on the individual people and more on the city, and I think SimCity is a much closer example to what I&rsquo;m talking about, you can place buildings and utilities, factories, roads etc in pretty much any space around the city you&rsquo;ve unlocked, and then you watch the city run itself day and night, the small factors you change change an entire virtual city&rsquo;s ecosystem, if you cut off a road to a sewage plant, those buildings start vacating after a while, it&rsquo;s surprisingly realistic in the way they&rsquo;ve designed it.</p>
+    </div>
+
+    <div class="entry">
+      <p><b>10th October 2026</b></p>
+      <h2>Location Time Perception</h2>
+      <p>I found another example similar to SimCity which had a very intriguing example, Cities: Skylines is a game in which the city road simulations were found to be so realistic that city planners in Stockholm used the game to create efficient road systems in the new Norra Djurg&aring;rdstaden district they were designing, and it&rsquo;s reported that researchers at the Lancaster University imported real world data into the game to simulate solutions and trials based on the real world.</p>
     </div>
 
     <div class="entry">
       <p><b>12th October 2026</b></p>
-      <h2>Reading Week</h2>
-      <p>coming soon</p>
+      <h2>Reading Week - Reflection</h2>
+      <p>Looking back at my Finite Grids project, its strength was the system. It forced incomprehensible math into a human-scaled constraint, and I think that&rsquo;s what a big part of my topic was alluding to, the &lsquo;unlikeliness&rsquo; and &lsquo;bizarreness&rsquo; comes from the fact that the information at hand is difficult to grasp unless it&rsquo;s shown to you in a way I gave.</p>
+    </div>
+
+    <div class="entry">
+      <p><b>15th October 2026</b></p>
+      <h2>Reading Week - Universal Comprehension</h2>
+      <p>Connecting to what I said in the last entry, I felt like the solution to what exactly I had to create lied within the same sort of thing Finite Grids solved, and probably why prof Christine said she liked it. The content I have in my hands is a vast amount of universal information, related to the things across the globe, outside in space, and across time, and if all that information can be catalogued into something people can quickly get and be bewildered by would be interesting.</p>
+    </div>
+
+    <div class="entry">
+      <p><b>18th October 2026</b></p>
+      <h2>Reading Week - The Cosmic Calendar</h2>
+      <p>I was still struggling to find the content to bewilder people by, especially when the profs keep saying that the content I&rsquo;m listing is very broad, and personal examples should be removed like my meeting Yuri Lowenthal the voice of Ben 10 irony fact (which was very sad it was one of my main examples close to me), but I found a strong example of something that displayed more the outer universal time perception could be shown through: a cosmic calendar. The idea seems to be linked back to Carl Sagan, and involved taking the entire known history of the universe and mapping it onto a humanized 12 month calendar.</p>
+      <p>I think making a cosmic calendar is exactly in line with something I was thinking of, instead of trying to just &ldquo;tell&rdquo; people facts on how old the universe is and things related to that fact, it instead maps the facts in a human way anyone can understand, since humans can more easily perceive a calendar than just random facts thrown at them. Sagan&rsquo;s original Cosmic Calendar was a bit flawed design wise, and I think it&rsquo;s more owing to how many different visual representations I&rsquo;ve seen of it, but basically, they usually spend half the calendar to display the first 11 months, and then the next entire half of the calendar was just December, more specifically the last week of it. In contrast, I wanted to make my calendar exactly how real calendars are, 12 months all the same size, and then the facts can just be shrunk into the slots, which obviously raised the problem of why Sagan&rsquo;s version was designed the way it was, so the last day of December ended up taking the entire last row, still I think, a better representation of a human calendar, to display the entire history of the universe.</p>
+      <div class="image-row">
+        <span class="media-placeholder">[carl sagan cosmic calendar]</span>
+        <span class="media-placeholder">[my cosmic calendar]</span>
+      </div>
     </div>
 
     <div class="entry">
       <p><b>19th October 2026</b></p>
-      <h2>tbd</h2>
-      <p>coming soon</p>
+      <h2>Individualism</h2>
+      <p>Before the critique today, I wrote down a bunch of time based facts related to my cosmic calendar, but since the direction of the critique drifted away from it, I didn&rsquo;t get time to mention them, so I&rsquo;ll tell them here.</p>
+      <p>The calendar basically maps 13.8 billion years of the universe&rsquo;s history onto 365 days of the calendar year, which then calculates out to 1 month being 1.15 billion years, 1 week being 265 million years, 1 day being 37.8 million years, 1 hour being 1.58 million years, 1 minute being 26,300 years, 1 second being 438 years, and 1 millisecond being 160 days. I like the contrasting difference within these facts, and it also connected to my Finite Grids book, in which I listed out how many years (often millions) it took to get to different rows within the Finite Grids&rsquo; main grid, and I also calculated that the same grid, if started from January 1st, would take until Feb 20th to conclude. The mathematical scale also allowed for little interesting points, like we consider the Great Pyramids to be ancient, but they were only built 11 seconds before midnight on New Years, and the moon landing, quite a significant human achievement, occurred only 0.13 seconds before midnight, very recently, which is more obvious. This whole countdown to midnight on New Years also reminded me heavily of the Doomsday clock, and how recently human harm has caused the clock to jump to 85 seconds till midnight, which is quite a big jump in only the few decades since 1991 when the clock was first introduced. It shows how humans are seeing and facing huge changes in the present day. Today all I can say surrounding that is Ai. I lived my entire life without it until I was 18, then it was just bombshelled onto the world and now we live with it.</p>
+      <p>Now back to the actual critique, prof Eric felt that the cosmic calendar was still a bit broad, and having a grounded idea was important, and maybe my current ideas were all over the place, probably by nature. I kept talking about things that were bizarre to others and bewildered them, but prof Eric mentioned something that completely derailed everything I had come up with so far. What did I find bizarre? It pushed me back to before the term even started, I had three main potential project topics, and the third one was shining out at me: being from many different places. I found things bizarre all the time, and maybe that was more grounded, in how I see the world around me, than how the world around me, sees bizarre.</p>
+      <div class="image-row">
+        <span class="media-placeholder">[cosmic calendar printed]</span>
+        <span class="media-placeholder">[book notes]</span>
+      </div>
+    </div>
+
+    <div class="entry">
+      <p><b>24th October 2026</b></p>
+      <h2>Triculturism</h2>
+      <p>I was born in Bhopal, India. I grew up in Dubai, UAE. I currently live in Toronto, Canada. I speak multiple languages, and my family natively speaks the language of a country I can never politically enter, and my religion is of a completely different country I&rsquo;ve never lived in. I&rsquo;ve seen everything from homeless slums in India to cycling to school while seeing the tallest building in the world at the distant horizon. I&rsquo;ve grown up in a literal desert, and yet I now live in a place where it snows some of the most anywhere on Earth.</p>
+      <p>To push this line of thought, I decided to list down a few things I viewed from a tricultural perspective. Like how milk bags are considered weird in Canada, and I certainly didn&rsquo;t grow up with them in Dubai, yet I did see them in India whenever I went there, so it wasn&rsquo;t as strange. Another line of thinking always came back to me, in how I found certain things &ldquo;cartoonish&rdquo; when I first came to Canada. I grew up watching a lot of Western cartoons and media in general, and while we did have some aspects of it in Dubai, a lot of it wasn&rsquo;t. So when I came here, everything seemed like the most &ldquo;supernormal&rdquo; version of itself. I remember my relative shutting me down by saying &ldquo;that thing isn&rsquo;t cartoonish, the cartoon is based on reality&rdquo;, but when you grow up with the cartoons and not the real thing, it breaks what&rsquo;s real and what&rsquo;s not.</p>
+    </div>
+
+    <div class="entry">
+      <p><b>25th October 2026</b></p>
+      <h2>Photographic Blending</h2>
+      <p>I&rsquo;m oddly dead set on printing something on the wide laser, probably because I did so in my last project in GD4 called &lsquo;It&rsquo;s a Small World&rsquo;, and big designs tend to give a better view in presentations I suppose? I designed a few large examples on a huge wide printout, and I edited, overlapped and blended two contrasting images between Dubai where I grew up and Toronto where we are. The biggest example of the print was Burj Khalifa, and it&rsquo;s not crazy to imagine why growing up with the largest building on Earth just permanently in your general horizon isn&rsquo;t somewhat baffling, followed by comparing some slightly more grounded things: a tree-lined street in Toronto to a date palm tree from Dubai, and a falling man statue from an artificial waterfall in the Dubai Mall on the Niagara Falls.</p>
+      <p>I think the designs themselves were particularly interesting because the Burj  Khalifa itself stood out to me in a very interesting way. You&rsquo;d imagine I&rsquo;m unimpressed by the CN Tower&rsquo;s height, but personally as a human I often feel it&rsquo;s scale, especially when I&rsquo;m directly below it, or this one time when I visited University of Toronto with a relative and we went to a study lounge from where I could see both OCAD University and the CN Tower together, and while I consider OCAD to be quite a tall building as well despite it&rsquo;s only 6 floors, the image below humbled OCAD in comparison to the CN Tower. So the CN Tower is quite big, I think I felt and established that, and for some reason I never cared to directly calculate the difference between it and the Burj Khalifa, and honestly, there&rsquo;s a point in your visual eyeline where you can&rsquo;t really tell. I&rsquo;ve been directly below both the Burj Khalifa and the CN Tower, and yet I couldn&rsquo;t make out too large a difference, so when I began designing the comparison of them, I researched the height of specifically the antenna of the CN Tower, and used it as a scale to measure how much higher the Burj would be.Honestly, I assumed it fit within my existing image, so you can imagine why it shocked me that it not only cut out of the image, but cut out a couple times more than the original size of my image, making the different bewildering to myself as well. The juxtaposition of the other two examples were also interesting, the tree one was more crowded at human level, and the waterfall one had more of a story around it.</p>
+      <div class="image-row">
+        <span class="media-placeholder">[Insta story comparing OCAD &amp; CN Tower]</span>
+        <span class="media-placeholder">[Wide print 3 examples]</span>
+      </div>
     </div>
 
     <div class="entry">
       <p><b>26th October 2026</b></p>
-      <h2>tbd</h2>
-      <p>coming soon</p>
+      <h2>Rethinking Form</h2>
+      <p>I printed out my wide printout of the design I had made before class, and I think I as well as prof Eric felt this was a better direction than last week, particularly because of how the narrative was a lot more personal to me, but he did raise a question that I thought was valid, and that was the form of these designs.</p>
+      <p>I&rsquo;d agree when I was designing these I was more or less just trying to fill out a certain size quota to get a large but not too expensive wide printout from the print shop, but otherwise, my designs being on this large print didn&rsquo;t make a lot of sense. Prof Eric, as well as some of my peers pushed me towards more of an idea of a kind of &ldquo;reveal&rdquo; of scale, in which instead of just being handed these large differences, there&rsquo;s an element of reveal to them, some interaction could do it some good. We discussed making cards of different kinds, or a book, and I myself thought of a sort of folding book. Prof Eric also mentioned that we had to create a supporting piece to our Project 1 submission, so that&rsquo;s on the back of my mind.</p>
+      <p>Prof Eric also happened to bring a bunch of books to class today, and while I casually brushed through them before class started, after my critique, I intentionally went back to the spread and started going through and examining the design sense and printing thought that went into a few of the pieces. I saw books printed very large that complimented my desire to print big, and I saw some interesting binding techniques, like one book that was bound by a rubber band. I&rsquo;ve hardly crafted my own physical books before, so seeing mainstream publications with such unorthodox binding techniques was sort of relieving. Some of the books inspired me, and a few of them are photographed below.</p>
+      <div class="image-row">
+        <span class="media-placeholder">[Books eric brought to class]</span>
+      </div>
+    </div>
+
+    <div class="entry">
+      <p><b>28th October 2026</b></p>
+      <h2>Book Design</h2>
+      <p>So I had to rush through to come up with the book design since I definitely did not want to leave the printing work for it for the morning of the submission day, so I had to finish it before the weekend while balancing a lot of things. My parents had come over to stay with me for the first time in Canada, my book form idea had only just emerged this week, and it was very difficult to find examples of concepts I could both design well with, but also fit within certain parameters, it was entirely just balancing life and rushing to take the chaos of my duality of a life into a book.</p>
+      <p>I designed the book with some very crucial considerations, I wanted the book to fold, but I also didn&rsquo;t want to deal with the complexity of saddle stitch binding it from scratch, but at the same time I wanted the book to be complex and meaningful, and the key aspect of interacting with the book was key, and also something I had never done before. I was practically coming up with folding and cutting ideas while designing, and increasing page count while coming up with ideas and calculating the print shop costs on the side as they came. Eventually though, I had a 12 page book, with the ideas of cutting, folding and a large wide laser print being embedded in the centrefold.</p>
+      <p>The idea of using a large wide laser printout within the centre fold was important to me in &ldquo;revealing&rdquo; a sense of scale on the largest example I had within the book, and I also saw examples of it in a book I found at Winners used in a similar way but for showing the scale of whales.</p>
+      <div class="image-row">
+        <span class="media-placeholder">[my book design]</span>
+        <span class="media-placeholder">[winners whale book]</span>
+      </div>
+    </div>
+
+    <div class="entry">
+      <p><b>29th October 2026</b></p>
+      <h2>Foldable Design</h2>
+      <p>Alongside my book, I also had a few ideas in correlation to what prof Eric had spoken about in terms of form, one of them was his cards idea, and I interpreted that in a bit of an alternate way. The book had a lot of larger scale examples of my duality between the countries I&rsquo;d lived in, and one of the first things when prof Eric mentioned cards was like the actual cards I&rsquo;d use in real daily life. The Presto transit card would be the first thing to come to mind, in comparison with the nol transit card in Dubai. Based on that, I decided to create a &ldquo;foldable&rdquo; piece that could start out the size of those cards and have the two different cards on either side, and then when the cards were folded open, they&rsquo;d reveal different comparisons one by one.</p>
+      <p>Additionally, I felt like my personal side, despite being heavily present since I had taken a bunch of the photographs within the first foldable piece, didn&rsquo;t necessarily directly come through in the first one? So I created a secondary foldable piece built entirely out of my childhood photos, which is honestly a very impressive feat because I am the only person in my family who managed to have access to a few very important hard drives with decades of old media, so simply finding images that linked to them was important. In the end, I had a test foldable just to see how the folding process would feel before folding the others, and the two different designs.</p>
+      <div class="image-row">
+        <span class="media-placeholder">[foldable designs]</span>
+      </div>
+    </div>
+
+    <div class="entry">
+      <p><b>30th October 2026</b></p>
+      <h2>Printing Designs</h2>
+      <p>I had in the past printed pieces to show in class just on Monday to show immediately after in class, but in the immense lack of time I had with the Project 1 presentations being on Monday, I printed out all that I could on Friday, which left me to the dealing with the craft-based things later on in the weekend. I met Austin Lee in the print shop when I was getting my prints and we discussed each other&rsquo;s work.</p>
+    </div>
+
+    <div class="entry">
+      <p><b>31st October 2026</b></p>
+      <h2>Foldable Craft - Issues</h2>
+      <p>I began the craft portion of my work. I had three foldable piece printouts, a test black version I could fold to see how the folding process felt, and two different designs of foldables. To save on printing costs, I had opted on a cheaper thinner paper type from the print shop for the test foldable, despite this, when I was reaching the final few folds in the test procedure, it was failing to completely fold, which was a big issue since the other two designs I had were printed on even thicker paper since I wanted them to be of nice quality.</p>
+      <p>I folded them with great care when I started out. I had a bone folder I bought in first year that I didn&rsquo;t have many opportunities to utilize, but as I feared, in the last few folds of both the proper pieces, they simply would not fold completely. I had thought of the foldable idea too late towards the weekend and unfortunately couldn&rsquo;t print out new versions in time, I opted instead of bringing out my X-Acto knife and cutting the sheets in ways that would better help in folding, which created a few sliced openings I didn&rsquo;t intend, and opened up visible white portions of the inside of the paper which I then tried fixing and hiding with dark markers and glue. I then kept the foldables under a vent to dry, and then folded them and kept them under my cutting mat to try to get them used to staying flattened till presentation day.</p>
+    </div>
+
+    <div class="entry">
+      <p><b>1st November 2026</b></p>
+      <h2>Book for Presentation</h2>
+      <p>I dedicated this entire day towards the craft of my foldable book, I had examined and prepped solutions and ideas surrounding it in the days prior, and had actively obviously thought of the ways it would fold and split when designing it. I unbound the entire book by prying open the staple pins with pliers and slowly pulling out the pages, then after making the cuts and necessary alterations, manually inserted the staple pins back into each hole which was a very tedious process.</p>
+      <p>There was one singular flaw within the design that made it more delicate than I would have preferred, and that was that a certain cut left one half of a page left bound by onto a thread of paper, and so I was left with no choice but using dark electrical tape to hold that page in place.</p>
+      <p>The rest of the book came about quite nicely, I took inspiration from children&rsquo;s popup and artbooks, interesting encyclopedias, and most heavily, a thick history of Angry Birds book I bought from Dollarama a few years ago that used folding and revealing techniques in very interesting ways. I also designed my supporting piece for Project 1 tonight, I wrote down the key themes and narrative that drove the work down, and put a list of every source link I had until that point. I printed it out thin, but long on the wide laser.</p>
+      <div class="image-row">
+        <span class="media-placeholder">[printed book craft]</span>
+      </div>
     </div>
 
     <div class="entry">
       <p><b>2nd November 2026</b></p>
-      <h2>Project 1 Due</h2>
-      <p>coming soon</p>
+      <h2>Project 1 Presentation</h2>
+      <p>Just a week after I realized my proper project form, it was suddenly the day to showcase Project 1. When I entered class I saw different peers doing different things, some of them had plinths which was absolutely not something I realized we had access to, some were putting up posters, nailing things to the wall, or had a huge setup printing out receipts. I began chatting with Thy who was in my critique group a few times and we chose a table together to put our work on. We found a large sheet of paper to lay as a base tablecloth, and then I started figuring out how exactly to display my work, not something I had precisely thought about completely yet.</p>
+      <p>I bought some clasping wired pins earlier, which was from the time when I wanted to pin a large poster directly from the lighting fixtures on the ceiling hanging down, I decided to rig up a display that ended up having a second sort of meaning for me. I had a few resources on hand for presentations, so I stuck some push pins into the wall, and attached the wire clasps to it and had it grasp my foldable piece from two sides. I felt like it was a more unique way to display it than just leave it on the table, but also, it had a secondary meaning I didn&rsquo;t get to speak much about. I think the way I displayed the foldable attached to the wall with wired clasps holding it make it seem like it was Frankenstein&rsquo;d on there, in a sense that the foldable piece, and my project in general, was an amalgamation of my thoughts and experiences across different parts of me, I was built of different pieces and parts of different countries, I was the Frankenstein&rsquo;s monster.</p>
+      <p>Not just to make up for some of the craftsmanship in the foldable, but it being clasped with wires onto the wall represented me, it was cut up, folded and roughed up, like Frankenstein&rsquo;s monster made up of different parts, not able to completely feel any one country, and forced to live my life without the singular linear continuity of being &ldquo;from&rdquo; one place. &ldquo;Where are you from?&rdquo; is a hard question for me, maybe that&rsquo;s why it&rsquo;s hard to put together visual representations of the monster altogether.</p>
+      <p>Some of the feedback I got after my presentation was that I could be more deliberate in what forms I was using in relation to my narrative. In things like passports and travel, or photo albums that reflected memories, measurements that linked to specific things and refined typography with precise purpose that linked back to the narrative. They also found my foldable piece distracting which is a fair critique, and looking in the future, video is a good medium for the narrative I&rsquo;m pursuing.</p>
+      <p>Things I found interesting peers&rsquo; presentations: Using a lightbox to show typeface design, finding meanings in Iranian patterns, specifically seeking discomfort in binding, cards which have an image on one side and text on the other, collecting physical artifacts like business cards, collecting beach stones and capturing an experience, and finally placing an object in a public space and monitoring the reactions.</p>
+      <div class="image-row">
+        <span class="media-placeholder">[presentation display]</span>
+      </div>
+    </div>
+
+    <div class="entry">
+      <p><b>6th November 2026</b></p>
+      <h2>Video Inspiration - Tabby Gyde</h2>
+      <p>For project 2, everyone agreed during my presentation critique that video was a good medium for my next project, so I started looking for some inspiration on videos that had the same narrative as me, in doing so, I found a video on Behance called &ldquo;Home Is Where?&rdquo; by Tabby Gyde. I think the video is very nicely paced, she narrates her multiculturalism of being from Australia but having grown up in a number of Asian countries, and having an American accent on top of all of that, and I think it&rsquo;s a good example of the kind of individuals I relate to. The video also brought to my attention the term &ldquo;third culture kid&rdquo;, which is defined as &ldquo;someone who spent a big part of their childhood and adolescence growing up in a culture different from their parents&rsquo; homeland&rdquo;, which is just one layer to what I the multiculturalism I embody.</p>
     </div>
 
     <div class="entry">
       <p><b>9th November 2026</b></p>
-      <h2>tbd</h2>
-      <p>coming soon</p>
+      <h2>Group Peer Critiques</h2>
+      <p>Today we tried something a little more different in class, we were put into groups we didn&rsquo;t normally sit with, and spoke to each other about our projects, and I think it opened up some new conversations. I came up with this idea of letting the audience in on how I see the world through &ldquo;Windows into my worlds&rdquo;, we talked about maybe focusing on smaller scale items, and specifically about how I find a bunch of things cartoonish.</p>
+      <p>An interesting idea that was spoken about was physical comparison, in which real items that I&rsquo;m comparing outside in public spaces, could be physically compared with an installation right beside it. For example, making a printout that&rsquo;s to the scale of a Dubai bus stop, and then installing it next to a Toronto one. One thing that prof Christine mentioned to me stuck with me: how would someone from Dubai react to seeing a piece of Dubai in Toronto, it&rsquo;s an interesting notion. Celine told me about the works of an artist named Richard Koenig, whose work aligned with some perspective, overlapping and contrast ideas, as well as an artwork that showcased distortion by having a fan blow wind to reveal one beneath it.</p>
+    </div>
+
+    <div class="entry">
+      <p><b>10th November 2026</b></p>
+      <h2>Video Inspiration - Tulsa King</h2>
+      <p>I happened to be rewatching Tulsa King (2022) in the background while doing my work. I watched it when it first came out, and when I was rewatching it, I realized something very interesting about the opening sequence of the show. The entire intro is a duality comparison between Tulsa, which is more rural and farm based to New York, because in the show, the main character Dwight is forced to move to Tulsa from New York. The sequence has some very interesting visual overlaps and comparisons, like overlapping a large statue from Tulsa onto the statue of liberty and overlapping a farm harvester onto a New York street, among others. I think it&rsquo;s a very well done sequence to show both parallels and differences between these two places.</p>
+    </div>
+
+    <div class="entry">
+      <p><b>12th November 2026</b></p>
+      <h2>Filming Video + Book Inspiration</h2>
+      <p>Every Thursday I play dodgeball for an hour in the community centre next to OCAD. I felt like it&rsquo;s often one of the only parts of my week when I go out of my way to leave the house for anything that isn&rsquo;t work related. So in thinking of what to film for a potential video, I decided to pack up my camera and tripod and film some parts of my dodgeball games. I placed the camera at different sides and corners of the court, and even if I don&rsquo;t use the footage for the project, I&rsquo;m glad it gave me an excuse to record some of the memories I&rsquo;m currently making.</p>
+    </div>
+
+    <div class="entry">
+      <p><b>13th November 2026</b></p>
+      <h2>Swash &amp; Serif Exhibit</h2>
+      <p>I joined an OCAD field trip to go see the Swash &amp; Serif exhibit today, and aside from meeting a few new students, I also saw a number of things that may have fueled me creatively. I saw some interesting ways people used simple types, and how even a few words could do so much. I also saw a book made by Thy from our class, and overall seeing some different framed works in a small gallery gave me some sort of perspective. Throughout the trip, I also took my camera with me, and randomly filmed things that I felt I could maybe use for creating my video.</p>
+    </div>
+
+    <div class="entry">
+      <p><b>14th November 2026</b></p>
+      <h2>Editing</h2>
+      <p>I filmed a bunch of footage across varying locations across the last week, and additionally, had existing footage from years of filming prior, so I took everything that looks aesthetic and somewhat linked and put it into an editing timeline on Final Cut Pro, my editing software of choice. I pinpointed certain scenes, stabilized footage because that&rsquo;s sort of the style I wanted to, and often like to film with, and also made some demos of different filming and editing techniques.</p>
+    </div>
+
+    <div class="entry">
+      <p><b>15th November 2026</b></p>
+      <h2>Masking Animation</h2>
+      <p>I remember briefly thinking and then writing down about a poem I wrote last year precisely about being tricultured, and I felt like portions of it fit within the narrative I was trying to create with this video. It reminded me of the last time I worked with a poem, in creating a multimedia video in 2nd year for GD1 called Footnotes for the Toronto Sky. The way I came across the poem I used for that project was also very memorable. I saw it on one of the ad boards on the subway randomly in the summer, and it just resonated with me, so I think working with my own poem now would be very interesting.</p>
+      <p>That brings me to one of the key animation techniques I used within Footnotes for the Toronto Sky. I edited and put the footage into After Effects, then on a drawing tablet, painstakingly hand drew over 800 strokes of animated lines and drawings that made up the animations in the video. I wondered if I could use something like that in this video as well, but I was looking for an easier technique, and I didn&rsquo;t like using After Effects all that much. So instead, I opened Apple&rsquo;s alternative to AE called &lsquo;Motion&rsquo;, which is a lot more glitchy and lacks some intuitive functions than one would assume, but I managed to get it to create a mask of me walking across the shot while playing dodgeball. The rendering alone for that took 2 hours however, but it looks interesting to me as a way to focus on a certain subject, especially if I&rsquo;m talking about an example or something along those lines.</p>
     </div>
 
     <div class="entry">
       <p><b>16th November 2026</b></p>
-      <h2>tbd</h2>
-      <p>coming soon</p>
+      <h2>Spiel Day + Critique + Attending a Film Premiere</h2>
+      <p>Big day today, firstly I was finally going to have to give my spiel, in which I had designed a few presentation slides that showed my previous work, as well as showcasing the video with a bunch of demos I had edited and animated. Here&rsquo;s some of the feedback I received: I don&rsquo;t need to always show myself in the video, I should have specific thoughts and reasoning behind shots, I could show my perspective from the shots, I could compare things more abstractly, like how many dodgeballs high is Burj Khalifa (lol), and find more meanings in the shots maybe? Flickering lights could have morse code hidden in them, showing everyday Toronto things in my way, and using a strange twist in the editing techniques.</p>
+      <p>Then later on we had critiques, in which I spoke to Lily, Anusti and Jae, and I came up with a very big idea for a technique to use, and that&rsquo;s projection mapping. I mentioned an idea I had earlier, of showing the audience how I see the world through my multiple lenses, and based on some reels and I ideas I saw, literally cutting holes out of reality and showing the different countries I lived in sounds very interesting, and projection mapping could be an interesting way to do it. Anusti mentioned a viewmaster as a choice for form, and Jae also mentioned an idea that I may use in future consideration, interviewing others about their multicultural experiences, and I think it could be interesting if a bunch of people were comparing a singular thing. Prof Eric also suggested the movie &ldquo;All We Image Is Light&rdquo; and prof Christine suggested I watch some of John Wilson&rsquo;s documentaries on Vimeo. We also thought of different ideas on the projection mapping, like making 3 videos for the 3 countries, then overlapping the projections when I&rsquo;m talking about similarities, and splitting them for differences. So my biggest task now is to pretty much learn projection mapping.</p>
+      <p>Finally, after class today, I attended a film premiere for the short film &ldquo;HUSH*&rdquo; by Film By Adnan, a video strategy agency in Toronto, and in late summer, I worked as a production assistant, behind the scenes videographer and background actor within this film, but within the premiere, the aspect that mattered to me most was the poster placed in the lit sign at Carlton Cinemas was a film poster I had designed myself.</p>
+    </div>
+
+    <div class="entry">
+      <p><b>20th November 2026</b></p>
+      <h2>Projection Mapping Frame/Window Search</h2>
+      <p>Based on the ideas I had for projection mapping, I felt like if I was to go towards the idea of creating &ldquo;windows into my worlds&rdquo;, I had to have some sort of surface to have the projection on, just to add a small layer of frame around the actual projection, so I went to Dollarama and tried looking for cheap options, and specifically found some large 20 x 30 inch foam boards for 1.50 dollars, which for a simple frame, I think I could use to cut out an outline to use, and could paint any colour than I need to show differences in country.</p>
+    </div>
+
+    <div class="entry">
+      <p><b>22nd November 2026</b></p>
+      <h2>Projection Mapping First Trial - White Box</h2>
+      <p>I ordered a $70 projector from Amazon yesterday, and today I received it. I had tried and found some free to use projection mapping software during the last class, and map.club was a good source through which I attempted to learn and do my first projection mapping. I used a white box that held the projector&rsquo;s charger and drew &ldquo;surfaces&rdquo; onto each side, and changed their colours to differentiate them, and since I had the projector on my tripod, the control I had showed some pretty nice looking results, then I changed the colours to display media, and put different photos and videos on each side, which looked even more interesting.</p>
     </div>
 
     <div class="entry">
       <p><b>23rd November 2026</b></p>
-      <h2>tbd</h2>
-      <p>coming soon</p>
+      <h2>Critique - Window Lighting, Projection Test in Class + AV Projector Window Test</h2>
+      <p>At the beginning of class today, the sun was beaming very brightly through the windows, which created these interesting bright shapes across the wall that I felt could be an interesting addition to enhancing the realism of the windows. In critique, I also loaned out a mini projector from AV Loans and tested it, and found that it had higher quality than the one I bought from Amazon for testing, which may have something to do with the thousand dollar price difference between the two. I showed prof Christine and Eric some clips I had cropped into the shape of windows, and they mentioned that narrative wise, I could include aspects of countries even if chronologically I wasn&rsquo;t there, which is an interesting idea.</p>
+      <p>We also discussed maybe using things that are on the other side of windows, in a sense within a house itself, how to make the area within the windows a homely area since I&rsquo;m talking about my three homes in a sense. I mentioned my idea of using foam board to cut out custom framing and painting it, but prof Christine said that the use of actual wooden frames would be a lot better, which is probably where I need to focus now. I also pitched using the existing OCAD window shapes as a base for the projections, but they said the 3 window concept is better. They also mentioned some improvements for this very site, like matching visual language, utilizing the three world clocks in the header above this and how it changes between light and dark mode depending on time zones. They also told me that I could host it onto a subdomain on my existing domain, which is how this site came to be known as citizenofearth.ayaanahmed.org.</p>
+      <p>At night I took the AV Loans projector home since I had it for 24 hours, and tested adding custom window shaped masking, different picture settings and if three windows could even fit in the space it projects. I then watched Pirates of the Caribbean on it with my sister (it helped me in understanding the colour settings)</p>
+    </div>
+
+    <div class="entry">
+      <p><b>24th November 2026</b></p>
+      <h2>Wooden Frame Search - IKEA, Marshall&rsquo;s, Dollarama, Michael&rsquo;s</h2>
+      <p>Based on what prof Christine had mentioned about the importance of using a real wooden frame, before and after my classes today I went looking in all kinds of different stores for picture frames. IKEA seemed like an ideal choice, it&rsquo;s where I first thought to look, but I found their frames a bit on the pricier side, so I wanted to look elsewhere first. I looked in Dollarama again, and found a few frames which were a lot smaller, or already had some form of artwork within them, then I went to Marshall&rsquo;s where everything seemed to immediately go up in price, and finally I went to Michael&rsquo;s, and I was surprised that this ended up being my first time entering Michael&rsquo;s since I only just heard about it this year.</p>
+      <p>At Michael&rsquo;s they had a very wide selection of picture frames, and I looked throughout their entire selection and clearance aisles. I was actively looking for frames which could match each other in representing different countries, could be roughly the same sizes, and were fairly affordable. I was in luck, I found that till just Sunday, they had an offer for Buy 1 Get 2 Free, which is absolutely a stroke of luck that I needed exactly 3 frames this week and I just so happened to catch this offer. I needed to still figure out the sizing and colours however, so I waited on it.</p>
+    </div>
+
+    <div class="entry">
+      <p><b>25th November 2026</b></p>
+      <h2>Buying Wooden Picture Frames</h2>
+      <p>Since I found a promising offer at Michael&rsquo;s for Buy 1 Get 2 Free frames, I decided to figure out at home exactly what size of frame I was really looking for, so I measured the projections I had tested earlier, and I measured generally what I&rsquo;d personally expect. I ended up with a range of around 18-20 inches wide with 25-28 inches tall. I then went to Michael&rsquo;s before a night class, and went through their frame aisles again trying to look for different colours and sizes of frames that fit my range, and in the end, at the back bottom of a shelving unit, I found multiple colours of the same sized frames at 18 inches by 24 inches, which was basically just outside of my range, but the borders of the frames are actually not counted within the complete size so they seemed to fit what I needed.</p>
+      <p>I looked through the colour options, and I knew from the start that Bhopal would have to be represented by a dark brown classic styled one, the Dubai one became pure white because the house I lived in for most of my life had a white frame, and a greyish wood one became my Canada frame, which matched the finishings of the condo I currently live in.</p>
+    </div>
+
+    <div class="entry">
+      <p><b>29th November 2026</b></p>
+      <h2>First Voiceover &amp; Edit + Unwrapping &amp; Testing All Frames</h2>
+      <p>Over the weekend I wrote out a script to match the narrative of my projections, and honestly, the writing process was just flowing out of me, I was simply writing in complete silence, an idea or something I recalled from my life came out and I wrote a stanza out of it. The script became formatted in stanzas, with each one narrating a certain similarity, difference, or a general point. It flowed well together and concluded altogether with stronger verses from my original poem I wrote last year. I edited a handful of clips with my voiceover, and also added and tested sound effects, and a specific soft music ambience below everything. The way I was editing the three windows together, was I took the ratio of the frames of 18:24, which simplified to 3:4, used that to create a specific high quality video project with the same pixel count, then simply multiplied the width by 3, so all three frames could be edited in the same project, and then I can crop them out after exporting.</p>
+      <p>Later at night I finally unwrapped all of the wooden frames I bought, I had unwrapped one to see until this point, and saved unwrapping these to take to class to show in the critique tomorrow.</p>
     </div>
 
     <div class="entry">
       <p><b>30th November 2026</b></p>
-      <h2>tbd</h2>
-      <p>coming soon</p>
+      <h2>Critique - First Edit Projection Test</h2>
+      <p>In class today I brought all three frames that I bought, explained their reasoning and colour differences, and then showed how the AV loans projector worked on them. I simply played the video as far as I had edited it at this point, and played the audio as loud as I could through my laptop speakers. I got a lot of comments on how I should fade the audio, layer it, record my own ambience which I planned on doing.</p>
+      <p>The profs also suggested that I have a secondary printed aspect along with the projections, and postcards stood out to me as a sort of travel based artifact. They also pushed me to furnish the space around the frames, putting in homely furniture, and I&rsquo;m thinking of using a lamp and side table.</p>
+    </div>
+
+    <div class="entry">
+      <p><b>1st December 2026</b></p>
+      <h2>Matcha Matcha Split Flap Display Inspiration</h2>
+      <p>Tonight I visited the Matcha Matcha cafe on Church St, I was just hanging out with family and didn&rsquo;t get anything, but something in their interior decorating caught my interest very strongly, and helped inspire a big part of this process site. Behind their counter, they had two huge old style split flap displays, which I didn&rsquo;t know what they were called at the time. My relative who was with me mentioned that he searched how much they cost in the past and they&rsquo;re from a brand called &lsquo;Vestaboard&rsquo; and apparently cost over $2000, which is excessive for an analog display, but honestly, if I had the money, I might&rsquo;ve done it, it has this layer of pattern building that I think compliments my Finite Grids project as well. However, the way I was thinking about split flap displays was different, in how they reminded me of old airport displays, and I was previously wondering if there&rsquo;s anything my website should look like, it&rsquo;s the world between my three windows, what else than an airport? So the split flap display in that cafe inspired the home screen of this process site.</p>
+    </div>
+
+    <div class="entry">
+      <p><b>3rd December 2026</b></p>
+      <h2>Indigo@The Well Books</h2>
+      <p>I happened to visit the Indigo at The Well mall tonight, and in quick passing, I saw a few books which seemed interconnected, I didn&rsquo;t get to read them, but something about them just spoke to something my original Project started with, the whole bizarreness aspect, and how there&rsquo;s a whole series of books specifying these specific lists of bizarre artifacts within different categories in these books.</p>
     </div>
 
     <div class="entry">
       <p><b>7th December 2026</b></p>
-      <h2>tbd</h2>
-      <p>coming soon</p>
+      <h2>Critique - Window Mask Projection Test</h2>
+      <p>For today&rsquo;s class I brought one of the window frames because any one of the frames was capable of showing an example for all three. I loaded up specific masks that then act as the bars around window frames. During group critique, I happened to play some of the audio from the worser projector speakers, but the others liked it, and I didn&rsquo;t consider that it contained a sort of audio voice note quality, which adds another layer to why I&rsquo;m narrating this in the first place. I then tested out filters that amplified that quality onto my other voiceovers.</p>
+      <p>In critique it was also suggested that I change the sound effects and foley to more outside-window sounds, as in rain outside a window, hitting on a ceiling etc rather than just simply occurring, for realism. Later on we discussed some changes for this process site, specifically removing the two enter pages, one with the title screen and one with the clocks and instead putting the clocks in the header here.</p>
+    </div>
+
+    <div class="entry">
+      <p><b>9th December 2026</b></p>
+      <h2>Presentation Room Scoping</h2>
+      <p>After a late lecture today, despite having already seen the room in which we&rsquo;d present project 2, I wanted to recheck and scope out the room to examine the quality of the wall space and the other walls that were usable within the room. I consider what area I&rsquo;d use for the presentation, intuitively I&rsquo;m drawn to the wall on the left without windows, but if push comes to shove, I might go as far as to use the wall behind the projector.</p>
+      <p>I also happened to stop by the book section at a Dollarama on my way back home, and saw a big Ripley&rsquo;s Believe it or not book on the top shelf. Ripley&rsquo;s was one of my first sources in September since they involved unbelievable facts, and I was surprised to find that in the 2026 version, one of the first few pages has the Dubai Frame on it, something I&rsquo;ve seen numerous times and been inside as well, it&rsquo;s bizarre to me that Ripley&rsquo;s considers my normal bizarre, really fits in with a line of dialogue from my projection video.</p>
+    </div>
+
+    <div class="entry">
+      <p><b>10th December 2026</b></p>
+      <h2>Office Hrs with prof Christine + Presentation Prop Search</h2>
+      <p>In physical office hours, we discussed the design of my process site in greater detail. We decided on improvements like a static header, bringing the about page into a fourth column right beside this, some column size and collapsability settings, organizing text sizes better instead of having as many different sizes as I currently did. She also showed me how to use baseline grids in InDesign, and how I could implement something similar in relation to the incremented scale going beside my process site, which you can see right on the left of this right now. For the actual Project 2, she advised against keeping type out of the projections, and maybe designing the postcards with borders that mimicked the frame wooden borders, and to use &ldquo;lived in&rdquo; paper for them, which would involve using the BYOP option at the printshop, something I&rsquo;ve actually never done.</p>
+      <p>Afterwards, I went to Canadian Tire as well as IKEA to look for a small plant I could use for my presentation setup to keep on the nightstand I&rsquo;m going to get. I probably searched through far too many different plants across the different stores, and then later looked for cheap nightstands at Marshall&rsquo;s, which didn&rsquo;t lead to any results. In IKEA, I also looked at some of their bedroom displays, seeing how they set up the nightstands there and how I could maybe mimic their sort of interior decoration in my setup.</p>
+    </div>
+
+    <div class="entry">
+      <p><b>11th December 2026</b></p>
+      <h2>Postcards Custom Paper</h2>
+      <p>Today I went to the print shop to get more information on Bring Your Own Paper printing, which is something I hadn&rsquo;t done before, and consider the pricing and logistics within the printing as well. I was already purchasing a nightstand, the frames and a bunch of other small artifacts for this presentation, and I didn&rsquo;t want something as simple as postcards to get out of hand financially.</p>
+      <p>The print shop provided me with a paper book, which held samples of their different kinds of paper. I took photos of some of them, and then went to Above Grounds to look for some of the specific paper kinds. I eventually found a certain kind of paper which was textured nicely, wasn&rsquo;t too expensive, and was a size that didn&rsquo;t need additional trimming before giving it to the print shop. I decided to design the postcards at 4 inches by 6 inches, a typical postcard size, and at the sheet size I was buying, I could put 9 postcards onto a single sheet.</p>
+    </div>
+
+    <div class="entry">
+      <p><b>12th December 2026</b></p>
+      <h2>Nightstand Purchase + Frame Wall Sticking Test</h2>
+      <p>For the past week I&rsquo;ve also been on the hunt for a nightstand for my presentation, and the thing that I&rsquo;ve faced with nightstands is that because they&rsquo;re made for use on the level of a bed, they&rsquo;re often far too small to use in the kind of display I&rsquo;m trying to use them for. I searched a number of listings on Facebook marketplace, but far too many of the options were either too expensive, got sold, or were far too small. I decided that like the frames, I should probably measure the height that I&rsquo;m expecting, and the way I factored this was by seeing at what height can I grab something (in this case a postcard) without needing to bend over to grab it, just for ease of use, and it came out to about 30 inches.</p>
+      <p>With that scale in mind, I eventually found myself on the cheaper side of Amazon, and found something close to what I needed, a 28 inch nightstand with three drawers, it&rsquo;s a bit on the cheaper quality side, but compared to some of the other options, the size and look made it forgivable, and that became the nightstand I&rsquo;ve purchased for my presentation.</p>
+      <p>Tonight I also tested out sticking the window frames to my wall for the first time, I purchased Command picture handing strips a few weeks ago but had been hesitant to try them out, but decided I needed to in preparation of actually hanging them on presentation day, so I followed the instructions and as of writing this, the white Dubai window frame is hanging on the wall behind me.</p>
+    </div>
+
+    <div class="entry">
+      <p><b>13th December 2026</b></p>
+      <h2>Process Documentation (Oh wait that&rsquo;s this)</h2>
+      <p>Lorem Ipsum Blah Blah Blah</p>
     </div>
 
     <div class="entry">
       <p><b>14th December 2026</b></p>
-      <h2>Process Documentation Due</h2>
-      <p>coming soon</p>
+      <h2>Process Website Submission</h2>
+      <p>Hi</p>
     </div>
 
     <div class="entry cutoff">
       <p><b>18th December 2026</b></p>
-      <h2>Project 2 Due</h2>
-      <p>coming soon</p>
+      <h2>Final Critique</h2>
+      <p>Coming Soon</p>
     </div>
 
     <div class="semester-cut">End of Workshop 1</div>
   </div>
 
-  <div class="sidebar">
-    <div class="sidebar-section">
-      <h3>Research Sources</h3>
-      <ul>
-        <li><a href="https://en.wikipedia.org/wiki/List_of_generic_and_genericized_trademarks" target="_blank">Generic and Genericized Trademarks - Wikipedia</a></li>
-        <li><a href="https://www.washingtonpost.com/entertainment/books/cabinets-of-curiosities-delves-into-the-history-of-collectors-and-their-stunning-strange-acquisitions/2019/10/23/bfc15246-f0f5-11e9-8693-f487e46784aa_story.html" target="_blank">Cabinets of Curiosities - Washington Post</a></li>
-        <li><a href="https://www.goodreads.com/book/show/1114823.Heritage_of_Our_Times" target="_blank">Heritage of Our Times - Goodreads</a></li>
-        <li><a href="https://www.penguinrandomhouse.ca/books/408970/cabinets-of-curiosities-by-patrick-mauries/9780500515945" target="_blank">Cabinets of Curiosities - Penguin Random House</a></li>
-        <li><a href="https://books.google.ca/books/about/Unexplained_Happenings.html?id=isUwvgAACAAJ&amp;source=kp_book_description&amp;redir_esc=y" target="_blank">Unexplained Happenings - Google Books</a></li>
-        <li><a href="https://cus.ubt-uni.net/wp-content/uploads/2024/11/Kevin-Lynch-The-Image-of-the-City.pdf" target="_blank">Kevin Lynch: The Image of the City</a></li>
-        <li><a href="https://en.wikipedia.org/wiki/The_Scout_Mindset" target="_blank">Julia Galef: The Scout Mindset</a></li>
-        <li><a href="https://upload.wikimedia.org/wikipedia/commons/1/1f/Cosmic_Calendar_%28extended_by_%22The_Final_Second%22%29.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=original" target="_blank">Cosmic Calendar Extended by The Final Second</a></li>
-        <li>Constructed Photography</li>
-        <li>Richard Koenig</li>
-        <li><a href="https://en.wikipedia.org/wiki/Third_culture_kid" target="_blank">Third Culture Kid - Wikipedia</a></li>
-        <li><a href="https://www.behance.net/gallery/32885307/Home-Is-Where?tracking_source=search_projects%7Cthird+culture+kid&amp;l=0" target="_blank">Home Is Where - Behance</a></li>
-        <li><a href="https://www.britannica.com/place/Ottoman-Empire" target="_blank">Ottoman Empire - Britannica</a></li>
-        <li><a href="https://www.science.org/doi/10.1126/science.aaf170" target="_blank">Science Journal Publication</a></li>
-      </ul>
+  <div class="right-columns">
+    <div class="sidebar">
+      <div class="sidebar-section">
+        <h3>Research Sources</h3>
+        <ul>
+          <li><a href="https://en.wikipedia.org/wiki/List_of_generic_and_genericized_trademarks" target="_blank">Generic and Genericized Trademarks - Wikipedia</a></li>
+          <li><a href="https://www.washingtonpost.com/entertainment/books/cabinets-of-curiosities-delves-into-the-history-of-collectors-and-their-stunning-strange-acquisitions/2019/10/23/bfc15246-f0f5-11e9-8693-f487e46784aa_story.html" target="_blank">Cabinets of Curiosities - Washington Post</a></li>
+          <li><a href="https://www.goodreads.com/book/show/1114823.Heritage_of_Our_Times" target="_blank">Heritage of Our Times - Goodreads</a></li>
+          <li><a href="https://www.penguinrandomhouse.ca/books/408970/cabinets-of-curiosities-by-patrick-mauries/9780500515945" target="_blank">Cabinets of Curiosities - Penguin Random House</a></li>
+          <li><a href="https://books.google.ca/books/about/Unexplained_Happenings.html?id=isUwvgAACAAJ&amp;source=kp_book_description&amp;redir_esc=y" target="_blank">Unexplained Happenings - Google Books</a></li>
+          <li><a href="https://cus.ubt-uni.net/wp-content/uploads/2024/11/Kevin-Lynch-The-Image-of-the-City.pdf" target="_blank">Kevin Lynch: The Image of the City</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/The_Scout_Mindset" target="_blank">Julia Galef: The Scout Mindset</a></li>
+          <li><a href="https://upload.wikimedia.org/wikipedia/commons/1/1f/Cosmic_Calendar_%28extended_by_%22The_Final_Second%22%29.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=original" target="_blank">Cosmic Calendar Extended by The Final Second</a></li>
+          <li>Constructed Photography</li>
+          <li>Richard Koenig</li>
+          <li><a href="https://en.wikipedia.org/wiki/Third_culture_kid" target="_blank">Third Culture Kid - Wikipedia</a></li>
+          <li><a href="https://www.behance.net/gallery/32885307/Home-Is-Where?tracking_source=search_projects%7Cthird+culture+kid&amp;l=0" target="_blank">Home Is Where - Behance</a></li>
+          <li><a href="https://www.britannica.com/place/Ottoman-Empire" target="_blank">Ottoman Empire - Britannica</a></li>
+          <li><a href="https://www.science.org/doi/10.1126/science.aaf170" target="_blank">Science Journal Publication</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Inspiration</h3>
+        <ul>
+          <li>Ripley's Believe It or Not Oddities</li>
+          <li><a href="https://monitor-the-situation.com/eastern-europe" target="_blank">Monitor the Situation: Eastern Europe</a></li>
+          <li><a href="https://www.thegitcity.com/" target="_blank">The Git City</a></li>
+          <li><a href="https://globe.gl/example/world-population/" target="_blank">Globe.gl: World Population</a></li>
+          <li><a href="https://globe.gl/example/satellites/" target="_blank">Globe.gl: Satellites</a></li>
+          <li><a href="https://globe.gl/example/airline-routes/us-international-outbound.html" target="_blank">Globe.gl: Airline Routes</a></li>
+          <li><a href="https://stuffin-space.vader.zone/?intldes=1976-008G" target="_blank">Stuff in Space</a></li>
+          <li><a href="https://thetruesize.com/" target="_blank">The True Size Of ...</a></li>
+          <li><a href="https://2050.earth/" target="_blank">Earth 2050</a></li>
+          <li><a href="https://basetoolbox.com/geojson-globe-viewer/" target="_blank">GeoJSON Globe Viewer</a></li>
+          <li><a href="https://wplace.live/" target="_blank">wplace.live</a></li>
+          <li><a href="https://journey.world/" target="_blank">Journey World</a></li>
+          <li><a href="https://pgavdestinations.com/" target="_blank">PGAV Destinations</a></li>
+          <li><a href="https://www.indepthcine.com/videos/ozu" target="_blank">In Depth Cine: Yasujiro Ozu</a></li>
+          <li><a href="https://www.newyorker.com/books/page-turner/here-then-and-now-richard-mcguire" target="_blank">The New Yorker: Richard McGuire's 'Here'</a></li>
+          <li><a href="https://www.theguardian.com/books/2014/dec/17/chris-ware-here-richard-mcguire-review-graphic-novel" target="_blank">The Guardian: 'Here' Graphic Novel Review</a></li>
+          <li><a href="https://www.youtube.com/watch?v=I_id-SkGU2k" target="_blank">YouTube: 'Here' Adaptation Preview</a></li>
+          <li><a href="https://www.ea.com/games/simcity/simcity-buildit" target="_blank">SimCity BuildIt</a></li>
+          <li>Cities: Skylines</li>
+          <li>The Life of Chuck Carl Sagan Cosmic Calendar</li>
+          <li><a href="https://youtu.be/P--GUXoDCHQ" target="_blank">YouTube Video (P--GUXoDCHQ)</a></li>
+          <li>John Stezaker photography</li>
+          <li>Jerry Uelsmann photography</li>
+          <li>Matthias Jung</li>
+          <li><a href="https://the-brandidentity.com/project/the-edit-five-projects-including-sthuthi-rameshs-modular-identity-for-the-south-asia-gallery" target="_blank">Multicultural Brand Identity</a></li>
+          <li><a href="https://www.architecturebyari.com/diaspora-digest?currency=CAD" target="_blank">Diaspora Digest</a></li>
+          <li><a href="https://www.behance.net/gallery/32885307/Home-Is-Where" target="_blank">Home Is Where - Behance</a></li>
+          <li>Intro Sequence to Tulsa King S1</li>
+          <li>John Cage Mycology of Mushrooms</li>
+          <li><a href="https://eyecannndy.com/technique/photography" target="_blank">EyeCandy Photography Technique</a></li>
+          <li><a href="https://www.behance.net/search/projects/third%20culture%20kid" target="_blank">Behance: Third Culture Kid Projects</a></li>
+          <li><a href="https://www.christinerasmussenart.com/portfolio" target="_blank">Christine Rasmussen Portfolio</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Professor Sources</h3>
+        <ul>
+          <li>Marcel Proust: In Search of Lost Time</li>
+          <li>Georges Perec: Species of Spaces and Other Pieces</li>
+          <li>Gaston Bachelard: The Poetics of Space</li>
+          <li>John Wilson documentaries on vimeo</li>
+          <li>All We Imagine is light - movie</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Notes &amp; Ideas</h3>
+        <ul>
+          <li>Personal experience highlights surprising and unexpected connections.</li>
+          <li>Humans understand the world through default assumptions and categories.</li>
+          <li>Everything is more interconnected than traditional framing suggests.</li>
+          <li>Bridging seemingly distinct concepts shifts audience perception.</li>
+          <li>These insights offer a novel framework rather than simple trivia.</li>
+          <li>Shifting thesis from illustrating facts to building rule-based visual machines.</li>
+          <li>Translate incomprehensible data into strict, mundane graphic design constraints (grids, calendars, basic web UI) until the format breaks, forcing the viewer to physically experience the perceptual glitch.</li>
+          <li>System Test 01 (The Cosmic Calendar) maps the 13.8-billion-year history of the universe onto a standard 365-day wall calendar. Refusing to alter the mathematical ratio leaves months empty and compresses human history into the final hours of December 31st.</li>
+          <li>Scale: Force incomprehensible physical distances into rigid design units, such as 1 pixel strictly equaling 1,000 miles so scrolling to the moon translates the distance physically.</li>
+          <li>The Unlikely: Translate abstract probabilities (like 1 in 10 million) into physical mass, such as millions of identical 1mm black dots with one inverted to white.</li>
+          <li>Time: Step away from sequential timelines and look at concurrent pacing, such as a stopwatch UI tracking continental drift or a cosmic orbit.</li>
+          <li>Carl Sagan Cosmic Calendar: 1 month = 1.15 billion years, 1 week = 265 million years, 1 day = 37.8 million years, 1 hour = 1.58 million years, 1 min = 26300 years, 1 second = 438 years, 1ms = 160 days.</li>
+          <li>Great Pyramids occurred 11 seconds before New Years, Moon landing occurred 0.13 seconds before New Years.</li>
+          <li>Finite Grids Project ends on Feb 20th on the Cosmic Calendar.</li>
+          <li>Doomsday Clock started 1991, already jumped 85 seconds to doomsday.</li>
+          <li>Montreal Expo Disney connection alongside the Expo Dubai Disney+ event.</li>
+          <li>Kabul Farms Back to the Future Parkinson's medal.</li>
+          <li>The Ghan train in Australia named after Afghan camel drivers and workers who built the tracks in the early 1900s.</li>
+          <li>Pool near Lake Ontario.</li>
+          <li>Outdoor elevator at the Well.</li>
+          <li>PSP in lecture hall.</li>
+          <li>Personal bizarre, tricultural perspective, more grounded.</li>
+          <li>Cartoony objects, milk bags, buildings.</li>
+          <li>Photographs with annotative drawings reflecting the perspective of other countries.</li>
+          <li>Project 1 peer inspiration: Lightbox for typeface design, Iranian patterns have meanings, discomfort layered paper binding, image one side and text other side, collecting business cards, rubber band binding, beach stones with accordion book inside, video capturing personal experience, placing object and seeing public reaction, stool in park.</li>
+          <li>Project 1 feedback: Anemoia vs nostalgia, blueprints and maps, underlying comparisons, small folded piece is distracting, more relevant forms like photo albums, spylogy book style without being cheesy, refined typography, materials thought out, passport form and texture, cm and inch measurements, paper material, video choice.</li>
+          <li>Fisheye lens.</li>
+          <li>Color grading contrast.</li>
+          <li>Black and white with colour.</li>
+          <li>Diaspora.</li>
+          <li>Pixel stretching.</li>
+          <li>Spyology book.</li>
+          <li>Anemoia.</li>
+          <li>Words derived across languages, such as Japanese ocha and Indian chai, or Indian pear and English pear.</li>
+          <li>Dubai street signs.</li>
+          <li>Elevator buttons ground floor.</li>
+          <li>High school, middle, and elementary school differences.</li>
+          <li>Supernormal items examples.</li>
+          <li>Poem written called Theme for English B fitting the narrative.</li>
+          <li>Windows into different worlds.</li>
+          <li>Smaller scale comparisons, packaging, organizing, daily light objects, domestic objects, house items.</li>
+          <li>Cartoon items to reality, time, childish feeling embedded.</li>
+          <li>Dubai vs Toronto item installation in public places, fire hydrant in scale side by side, bus stop.</li>
+          <li>Audience experiencing Dubai, a Dubai resident seeing parts of Dubai in Toronto.</li>
+          <li>Audience experiencing nostalgia visually, leaving white borders on large printouts.</li>
+          <li>Sound and music, low quality old videos, nostalgia, cartoon music, match cuts.</li>
+          <li>Richard Koenig After Effects masking.</li>
+          <li>Physical air, pages cut, fan blowing.</li>
+          <li>Real scale old photography in Toronto.</li>
+          <li>French fold with wide laser.</li>
+          <li>Creamsoda.co.</li>
+          <li>Documentary of living like Dubai in Toronto, finding comparisons, changing street signs.</li>
+          <li>Subversion of scale.</li>
+          <li>Cartoonish things: Door knobs, fireplace, grandfather clock, public statues, house with triangle roof, mailbox, American plugs without buttons, bank vault door, thermostat with heating.</li>
+          <li>Don't always show myself in videos.</li>
+          <li>Thoughts and reasoning behind shots.</li>
+          <li>More of my perspective.</li>
+          <li>Burj Khalifa compared to dodgeballs.</li>
+          <li>Weird comparisons and morse code in flashing window lights.</li>
+          <li>Everyday Toronto things in my way.</li>
+          <li>Editing technique, strange twist.</li>
+          <li>Mini CN Tower, physical items, projected on.</li>
+          <li>Interview others about their multicultural experiences.</li>
+          <li>3 videos for 3 countries, overlap projections, overlap for similarities, separate for differences.</li>
+          <li>Window projections, look into the countries.</li>
+          <li>Learn projection mapping.</li>
+          <li>Mess with scale device, dodgeballs.</li>
+          <li>Viewmaster, two lens view.</li>
+          <li>Poem separate installation.</li>
+          <li>Different materials to project on.</li>
+          <li>Shots always focused on something, through a window.</li>
+          <li>White box projection mapping different angles.</li>
+          <li>Photo studio is darker for presentation 2.</li>
+          <li>Building models.</li>
+          <li>Exterior changes = object changing.</li>
+          <li>Compare process documents to scale.</li>
+          <li>Code on the back of process print.</li>
+          <li>Accordion folded or rolled.</li>
+          <li>Video audio says the year.</li>
+          <li>Events that occur elsewhere.</li>
+          <li>Including outside-window things.</li>
+          <li>Objects, paint objects white.</li>
+          <li>Home Depot wooden frames.</li>
+          <li>3 windows is better, simple is better.</li>
+          <li>Visual language, font choices should match, tone of voice.</li>
+          <li>Three world clock, light mode and dark mode based on time.</li>
+          <li>Process timeline measurements.</li>
+          <li>About page, subdomain: citizenofearth.ayaanahmed.org.</li>
+          <li>Different frames for different countries.</li>
+          <li>Bright sunlight in one, rain in other, snow in other.</li>
+          <li>Birth, cycling, language, vendors.</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Projection Mapping</h3>
+        <ul>
+          <li><a href="https://github.com/vitalyu/ProjectorVideoMappingWeb" target="_blank">ProjectorVideoMappingWeb - GitHub</a></li>
+          <li><a href="https://map.club/" target="_blank">map.club</a></li>
+          <li><a href="https://mapmapteam.github.io/en/" target="_blank">MapMap</a></li>
+          <li><a href="https://www.heavym.net/free-projection-mapping-software/" target="_blank">HeavyM Free Projection Mapping Software</a></li>
+          <li><a href="https://lm3x.com/blog/free-projection-mapping-software/" target="_blank">LM3X Free Projection Mapping Software</a></li>
+          <li><a href="https://ossia.io/projection-mapping.html" target="_blank">ossia score Projection Mapping</a></li>
+          <li><a href="https://4mapper.com/blog/post/best-free-projection-mapping-software" target="_blank">4Mapper Best Free Projection Mapping Software</a></li>
+          <li><a href="https://www.digitalprojection.com/en/news/digital-projection-releases-free-projector-simulator-software/" target="_blank">Digital Projection Simulator Software</a></li>
+          <li><a href="https://projectionmapping.app/blog/free-projection-mapping-software.html" target="_blank">ProjectionMapping.app Free Software</a></li>
+          <li><a href="https://4mapper.com/browser-based-projection-mapping/" target="_blank">4Mapper Browser-Based Projection Mapping</a></li>
+          <li><a href="https://beautifulengine.com/phosphene/projection-mapping/" target="_blank">Phosphene Projection Mapping</a></li>
+          <li><a href="https://www.heavym.net/?pp=env" target="_blank">HeavyM</a></li>
+          <li><a href="https://projectionwizard.org/" target="_blank">Projection Wizard</a></li>
+          <li><a href="https://www.getvjstudio.com/use-cases/video-mapping" target="_blank">VJStudio Video Mapping</a></li>
+          <li><a href="https://phosphorfx.com/free-projection-mapping-software/" target="_blank">PhosphorFX Free Projection Mapping Software</a></li>
+          <li><a href="https://pixelmaponline.com/apps/project/" target="_blank">PixelMap Online</a></li>
+          <li><a href="https://www.lumabox.com/" target="_blank">LumaBox</a></li>
+          <li><a href="https://phosphorfx.com/guides/projection-mapping/" target="_blank">PhosphorFX Projection Mapping Guide</a></li>
+          <li><a href="https://freemapper.app/" target="_blank">FreeMapper</a></li>
+          <li><a href="https://projectorshow.com/guides/free-projection-mapping-software/" target="_blank">ProjectorShow Free Projection Mapping Software</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Proposal &amp; Project 1 Sources</h3>
+        <ul>
+          <li><a href="https://d23.com/this-day/the-first-newman-laugh-o-gram-premieres-at-newman-theater-in-kansas-city/" target="_blank">Laugh-O-Gram Premiere - D23</a></li>
+          <li><a href="https://www.rta.ae/wps/portal/rta/ae/public-transport/Nol-Home" target="_blank">RTA Nol Card</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Presto_Card.svg" target="_blank">Presto Card - Wikimedia Commons</a></li>
+          <li><a href="https://corporate.etihadrail.ae/en/media-centre/brand-assets" target="_blank">Etihad Rail Brand Assets</a></li>
+        </ul>
+      </div>
     </div>
 
-    <div class="sidebar-section">
-      <h3>Inspiration</h3>
-      <ul>
-        <li>Ripley's Believe It or Not Oddities</li>
-        <li><a href="https://monitor-the-situation.com/eastern-europe" target="_blank">Monitor the Situation: Eastern Europe</a></li>
-        <li><a href="https://www.thegitcity.com/" target="_blank">The Git City</a></li>
-        <li><a href="https://globe.gl/example/world-population/" target="_blank">Globe.gl: World Population</a></li>
-        <li><a href="https://globe.gl/example/satellites/" target="_blank">Globe.gl: Satellites</a></li>
-        <li><a href="https://globe.gl/example/airline-routes/us-international-outbound.html" target="_blank">Globe.gl: Airline Routes</a></li>
-        <li><a href="https://stuffin-space.vader.zone/?intldes=1976-008G" target="_blank">Stuff in Space</a></li>
-        <li><a href="https://thetruesize.com/" target="_blank">The True Size Of ...</a></li>
-        <li><a href="https://2050.earth/" target="_blank">Earth 2050</a></li>
-        <li><a href="https://basetoolbox.com/geojson-globe-viewer/" target="_blank">GeoJSON Globe Viewer</a></li>
-        <li><a href="https://wplace.live/" target="_blank">wplace.live</a></li>
-        <li><a href="https://journey.world/" target="_blank">Journey World</a></li>
-        <li><a href="https://pgavdestinations.com/" target="_blank">PGAV Destinations</a></li>
-        <li><a href="https://www.indepthcine.com/videos/ozu" target="_blank">In Depth Cine: Yasujiro Ozu</a></li>
-        <li><a href="https://www.newyorker.com/books/page-turner/here-then-and-now-richard-mcguire" target="_blank">The New Yorker: Richard McGuire's 'Here'</a></li>
-        <li><a href="https://www.theguardian.com/books/2014/dec/17/chris-ware-here-richard-mcguire-review-graphic-novel" target="_blank">The Guardian: 'Here' Graphic Novel Review</a></li>
-        <li><a href="https://www.youtube.com/watch?v=I_id-SkGU2k" target="_blank">YouTube: 'Here' Adaptation Preview</a></li>
-        <li><a href="https://www.ea.com/games/simcity/simcity-buildit" target="_blank">SimCity BuildIt</a></li>
-        <li>Cities: Skylines</li>
-        <li>The Life of Chuck Carl Sagan Cosmic Calendar</li>
-        <li><a href="https://youtu.be/P--GUXoDCHQ" target="_blank">YouTube Video (P--GUXoDCHQ)</a></li>
-        <li>John Stezaker photography</li>
-        <li>Jerry Uelsmann photography</li>
-        <li>Matthias Jung</li>
-        <li><a href="https://the-brandidentity.com/project/the-edit-five-projects-including-sthuthi-rameshs-modular-identity-for-the-south-asia-gallery" target="_blank">Multicultural Brand Identity</a></li>
-        <li><a href="https://www.architecturebyari.com/diaspora-digest?currency=CAD" target="_blank">Diaspora Digest</a></li>
-        <li><a href="https://www.behance.net/gallery/32885307/Home-Is-Where" target="_blank">Home Is Where - Behance</a></li>
-        <li><a href="https://www.instagram.com/p/De1tHvRxThl/" target="_blank">Instagram Post (De1tHvRxThl)</a></li>
-        <li><a href="https://www.instagram.com/p/DcQPeSANR3w/" target="_blank">Instagram Post (DcQPeSANR3w)</a></li>
-        <li><a href="https://www.youtube.com/@0wnerpeace" target="_blank">YouTube (@0wnerpeace)</a></li>
-        <li><a href="https://x.com/haritaseviyoruz/status/2113691932949877059?s=46" target="_blank">X Post (haritaseviyoruz)</a></li>
-        <li>Intro Sequence to Tulsa King S1</li>
-        <li>John Cage Mycology of Mushrooms</li>
-        <li><a href="https://eyecannndy.com/technique/photography" target="_blank">EyeCandy Photography Technique</a></li>
-        <li><a href="https://www.behance.net/search/projects/third%20culture%20kid" target="_blank">Behance: Third Culture Kid Projects</a></li>
-        <li><a href="https://www.christinerasmussenart.com/portfolio" target="_blank">Christine Rasmussen Portfolio</a></li>
-      </ul>
+    <div class="media-column">
+      <h3>Reels &amp; Shorts</h3>
+
+      <div class="embed-card">
+        <iframe src="https://www.instagram.com/reel/DX88LnVoWZe/embed/" loading="lazy" title="Instagram Reel DX88LnVoWZe"></iframe>
+        <a class="embed-label" href="https://www.instagram.com/reels/DX88LnVoWZe/" target="_blank">Instagram Reel (DX88LnVoWZe) &nearr;</a>
+      </div>
+
+      <div class="embed-card">
+        <iframe src="https://www.instagram.com/reel/DeuMDi0S8p7/embed/" loading="lazy" title="Instagram Reel DeuMDi0S8p7"></iframe>
+        <a class="embed-label" href="https://www.instagram.com/reels/DeuMDi0S8p7/" target="_blank">Instagram Reel (DeuMDi0S8p7) &nearr;</a>
+      </div>
+
+      <div class="embed-card">
+        <iframe src="https://www.instagram.com/reel/DYmp8f3tCpk/embed/" loading="lazy" title="Instagram Reel DYmp8f3tCpk"></iframe>
+        <a class="embed-label" href="https://www.instagram.com/reels/DYmp8f3tCpk/" target="_blank">Instagram Reel (DYmp8f3tCpk) &nearr;</a>
+      </div>
+
+      <div class="embed-card">
+        <iframe src="https://www.instagram.com/reel/DXFcAL4AZH3/embed/" loading="lazy" title="Instagram Reel DXFcAL4AZH3"></iframe>
+        <a class="embed-label" href="https://www.instagram.com/reels/DXFcAL4AZH3/" target="_blank">Instagram Reel (DXFcAL4AZH3) &nearr;</a>
+      </div>
+
+      <div class="embed-card">
+        <iframe src="https://www.instagram.com/reel/DUq0dUqjSgl/embed/" loading="lazy" title="Instagram Reel DUq0dUqjSgl"></iframe>
+        <a class="embed-label" href="https://www.instagram.com/reels/DUq0dUqjSgl/" target="_blank">Instagram Reel (DUq0dUqjSgl) &nearr;</a>
+      </div>
+
+      <div class="embed-card">
+        <iframe src="https://www.instagram.com/reel/DfSHdoAAcel/embed/" loading="lazy" title="Instagram Reel DfSHdoAAcel"></iframe>
+        <a class="embed-label" href="https://www.instagram.com/reel/DfSHdoAAcel/" target="_blank">Instagram Reel (DfSHdoAAcel) &nearr;</a>
+      </div>
+
+      <div class="embed-card">
+        <iframe src="https://www.youtube.com/embed/sVk0djkz7_w" loading="lazy" allowfullscreen title="YouTube Short sVk0djkz7_w"></iframe>
+        <a class="embed-label" href="https://youtube.com/shorts/sVk0djkz7_w" target="_blank">YouTube Short (sVk0djkz7_w) &nearr;</a>
+      </div>
+
+      <div class="embed-card">
+        <iframe src="https://www.tiktok.com/embed/v2/ZSg9MCFm5" loading="lazy" title="TikTok ZSg9MCFm5"></iframe>
+        <a class="embed-label" href="https://vt.tiktok.com/ZSg9MCFm5/" target="_blank">TikTok (ZSg9MCFm5) &nearr;</a>
+      </div>
+
+      <div class="embed-card">
+        <iframe src="https://www.instagram.com/reel/DfKzIENuzTr/embed/" loading="lazy" title="Instagram Reel DfKzIENuzTr"></iframe>
+        <a class="embed-label" href="https://www.instagram.com/reels/DfKzIENuzTr/" target="_blank">Instagram Reel (DfKzIENuzTr) &nearr;</a>
+      </div>
+
+      <div class="embed-card">
+        <iframe src="https://www.instagram.com/reel/DdX4sZ_P35G/embed/" loading="lazy" title="Instagram Reel DdX4sZ_P35G"></iframe>
+        <a class="embed-label" href="https://www.instagram.com/reel/DdX4sZ_P35G/" target="_blank">Instagram Reference Reel &nearr;</a>
+      </div>
+
+      <div class="embed-card">
+        <iframe src="https://www.instagram.com/reel/DSIpom3iGDv/embed/" loading="lazy" title="Instagram Reel DSIpom3iGDv"></iframe>
+        <a class="embed-label" href="https://www.instagram.com/reel/DSIpom3iGDv/" target="_blank">Projection Mapping Reel &nearr;</a>
+      </div>
+
+      <div class="embed-card">
+        <iframe src="https://www.instagram.com/p/De1tHvRxThl/embed/" loading="lazy" title="Instagram Post De1tHvRxThl"></iframe>
+        <a class="embed-label" href="https://www.instagram.com/p/De1tHvRxThl/" target="_blank">Instagram Post (De1tHvRxThl) &nearr;</a>
+      </div>
+
+      <div class="embed-card">
+        <iframe src="https://www.instagram.com/p/DcQPeSANR3w/embed/" loading="lazy" title="Instagram Post DcQPeSANR3w"></iframe>
+        <a class="embed-label" href="https://www.instagram.com/p/DcQPeSANR3w/" target="_blank">Instagram Post (DcQPeSANR3w) &nearr;</a>
+      </div>
+
+      <div class="embed-card">
+        <div class="embed-fallback">YouTube Channel: <a href="https://www.youtube.com/@0wnerpeace" target="_blank">@0wnerpeace</a></div>
+        <a class="embed-label" href="https://www.youtube.com/@0wnerpeace" target="_blank">YouTube (@0wnerpeace) &nearr;</a>
+      </div>
+
+      <div class="embed-card">
+        <div class="embed-fallback">X Post: <a href="https://x.com/haritaseviyoruz/status/2113691932949877059?s=46" target="_blank">haritaseviyoruz</a></div>
+        <a class="embed-label" href="https://x.com/haritaseviyoruz/status/2113691932949877059?s=46" target="_blank">X Post (haritaseviyoruz) &nearr;</a>
+      </div>
     </div>
 
-    <div class="sidebar-section">
-      <h3>Professor Sources</h3>
-      <ul>
-        <li>Marcel Proust: In Search of Lost Time</li>
-        <li>Georges Perec: Species of Spaces and Other Pieces</li>
-        <li>Gaston Bachelard: The Poetics of Space</li>
-        <li>John Wilson documentaries on vimeo</li>
-        <li>All We Imagine is light - movie</li>
-      </ul>
-    </div>
+    <div class="about-column">
+      <h3>About</h3>
 
-    <div class="sidebar-section">
-      <h3>Notes &amp; Ideas</h3>
-      <ul>
-        <li>Personal experience highlights surprising and unexpected connections.</li>
-        <li>Humans understand the world through default assumptions and categories.</li>
-        <li>Everything is more interconnected than traditional framing suggests.</li>
-        <li>Bridging seemingly distinct concepts shifts audience perception.</li>
-        <li>These insights offer a novel framework rather than simple trivia.</li>
-        <li>Shifting thesis from illustrating facts to building rule-based visual machines.</li>
-        <li>Translate incomprehensible data into strict, mundane graphic design constraints (grids, calendars, basic web UI) until the format breaks, forcing the viewer to physically experience the perceptual glitch.</li>
-        <li>System Test 01 (The Cosmic Calendar) maps the 13.8-billion-year history of the universe onto a standard 365-day wall calendar. Refusing to alter the mathematical ratio leaves months empty and compresses human history into the final hours of December 31st.</li>
-        <li>Scale: Force incomprehensible physical distances into rigid design units, such as 1 pixel strictly equaling 1,000 miles so scrolling to the moon translates the distance physically.</li>
-        <li>The Unlikely: Translate abstract probabilities (like 1 in 10 million) into physical mass, such as millions of identical 1mm black dots with one inverted to white.</li>
-        <li>Time: Step away from sequential timelines and look at concurrent pacing, such as a stopwatch UI tracking continental drift or a cosmic orbit.</li>
-        <li>Carl Sagan Cosmic Calendar: 1 month = 1.15 billion years, 1 week = 265 million years, 1 day = 37.8 million years, 1 hour = 1.58 million years, 1 min = 26300 years, 1 second = 438 years, 1ms = 160 days.</li>
-        <li>Great Pyramids occurred 11 seconds before New Years, Moon landing occurred 0.13 seconds before New Years.</li>
-        <li>Finite Grids Project ends on Feb 20th on the Cosmic Calendar.</li>
-        <li>Doomsday Clock started 1991, already jumped 85 seconds to doomsday.</li>
-        <li>Montreal Expo Disney connection alongside the Expo Dubai Disney+ event.</li>
-        <li>Kabul Farms Back to the Future Parkinson's medal.</li>
-        <li>The Ghan train in Australia named after Afghan camel drivers and workers who built the tracks in the early 1900s.</li>
-        <li>Pool near Lake Ontario.</li>
-        <li>Outdoor elevator at the Well.</li>
-        <li>PSP in lecture hall.</li>
-        <li>Personal bizarre, tricultural perspective, more grounded.</li>
-        <li>Cartoony objects, milk bags, buildings.</li>
-        <li>Photographs with annotative drawings reflecting the perspective of other countries.</li>
-        <li>Project 1 peer inspiration: Lightbox for typeface design, Iranian patterns have meanings, discomfort layered paper binding, image one side and text other side, collecting business cards, rubber band binding, beach stones with accordion book inside, video capturing personal experience, placing object and seeing public reaction, stool in park.</li>
-        <li>Project 1 feedback: Anemoia vs nostalgia, blueprints and maps, underlying comparisons, small folded piece is distracting, more relevant forms like photo albums, spylogy book style without being cheesy, refined typography, materials thought out, passport form and texture, cm and inch measurements, paper material, video choice.</li>
-        <li>Fisheye lens.</li>
-        <li>Color grading contrast.</li>
-        <li>Black and white with colour.</li>
-        <li>Diaspora.</li>
-        <li>Pixel stretching.</li>
-        <li>Spyology book.</li>
-        <li>Anemoia.</li>
-        <li>Words derived across languages, such as Japanese ocha and Indian chai, or Indian pear and English pear.</li>
-        <li>Dubai street signs.</li>
-        <li>Elevator buttons ground floor.</li>
-        <li>High school, middle, and elementary school differences.</li>
-        <li>Supernormal items examples.</li>
-        <li>Poem written called Theme for English B fitting the narrative.</li>
-        <li>Windows into different worlds.</li>
-        <li>Smaller scale comparisons, packaging, organizing, daily light objects, domestic objects, house items.</li>
-        <li>Cartoon items to reality, time, childish feeling embedded.</li>
-        <li>Dubai vs Toronto item installation in public places, fire hydrant in scale side by side, bus stop.</li>
-        <li>Audience experiencing Dubai, a Dubai resident seeing parts of Dubai in Toronto.</li>
-        <li>Audience experiencing nostalgia visually, leaving white borders on large printouts.</li>
-        <li>Sound and music, low quality old videos, nostalgia, cartoon music, match cuts.</li>
-        <li>Richard Koenig After Effects masking.</li>
-        <li>Physical air, pages cut, fan blowing.</li>
-        <li>Real scale old photography in Toronto.</li>
-        <li>French fold with wide laser.</li>
-        <li>Creamsoda.co.</li>
-        <li>Documentary of living like Dubai in Toronto, finding comparisons, changing street signs.</li>
-        <li>Subversion of scale.</li>
-        <li>Cartoonish things: Door knobs, fireplace, grandfather clock, public statues, house with triangle roof, mailbox, American plugs without buttons, bank vault door, thermostat with heating.</li>
-        <li>Don't always show myself in videos.</li>
-        <li>Thoughts and reasoning behind shots.</li>
-        <li>More of my perspective.</li>
-        <li>Burj Khalifa compared to dodgeballs.</li>
-        <li>Weird comparisons and morse code in flashing window lights.</li>
-        <li>Everyday Toronto things in my way.</li>
-        <li>Editing technique, strange twist.</li>
-        <li>Mini CN Tower, physical items, projected on.</li>
-        <li>Interview others about their multicultural experiences.</li>
-        <li>3 videos for 3 countries, overlap projections, overlap for similarities, separate for differences.</li>
-        <li>Window projections, look into the countries.</li>
-        <li>Learn projection mapping.</li>
-        <li>Mess with scale device, dodgeballs.</li>
-        <li>Viewmaster, two lens view.</li>
-        <li>Poem separate installation.</li>
-        <li>Different materials to project on.</li>
-        <li>Shots always focused on something, through a window.</li>
-        <li>White box projection mapping different angles.</li>
-        <li>Photo studio is darker for presentation 2.</li>
-        <li>Building models.</li>
-        <li>Exterior changes = object changing.</li>
-        <li>Compare process documents to scale.</li>
-        <li>Code on the back of process print.</li>
-        <li>Accordion folded or rolled.</li>
-        <li>Video audio says the year.</li>
-        <li>Events that occur elsewhere.</li>
-        <li>Including outside-window things.</li>
-        <li>Objects, paint objects white.</li>
-        <li>Home Depot wooden frames.</li>
-        <li>3 windows is better, simple is better.</li>
-        <li>Visual language, font choices should match, tone of voice.</li>
-        <li>Three world clock, light mode and dark mode based on time.</li>
-        <li>Process timeline measurements.</li>
-        <li>About page, subdomain: citizenofearth.ayaanahmed.org.</li>
-        <li>Different frames for different countries.</li>
-        <li>Bright sunlight in one, rain in other, snow in other.</li>
-        <li>Birth, cycling, language, vendors.</li>
-      </ul>
-    </div>
+      <p>Citizen of Earth is the Workshop 1 process site for my Bachelor of Design thesis at OCAD University. It documents research, proposals, experiments, and references spanning Bhopal, Dubai, and Toronto&mdash;built directly with plain HTML, CSS, and lightweight JavaScript.</p>
 
-    <div class="sidebar-section">
-      <h3>Projection Mapping</h3>
-      <ul>
-        <li><a href="https://github.com/vitalyu/ProjectorVideoMappingWeb" target="_blank">ProjectorVideoMappingWeb - GitHub</a></li>
-        <li><a href="https://map.club/" target="_blank">map.club</a></li>
-        <li><a href="https://mapmapteam.github.io/en/" target="_blank">MapMap</a></li>
-        <li><a href="https://www.heavym.net/free-projection-mapping-software/" target="_blank">HeavyM Free Projection Mapping Software</a></li>
-        <li><a href="https://lm3x.com/blog/free-projection-mapping-software/" target="_blank">LM3X Free Projection Mapping Software</a></li>
-        <li><a href="https://ossia.io/projection-mapping.html" target="_blank">ossia score Projection Mapping</a></li>
-        <li><a href="https://4mapper.com/blog/post/best-free-projection-mapping-software" target="_blank">4Mapper Best Free Projection Mapping Software</a></li>
-        <li><a href="https://www.digitalprojection.com/en/news/digital-projection-releases-free-projector-simulator-software/" target="_blank">Digital Projection Simulator Software</a></li>
-        <li><a href="https://projectionmapping.app/blog/free-projection-mapping-software.html" target="_blank">ProjectionMapping.app Free Software</a></li>
-        <li><a href="https://4mapper.com/browser-based-projection-mapping/" target="_blank">4Mapper Browser-Based Projection Mapping</a></li>
-        <li><a href="https://beautifulengine.com/phosphene/projection-mapping/" target="_blank">Phosphene Projection Mapping</a></li>
-        <li><a href="https://www.heavym.net/?pp=env" target="_blank">HeavyM</a></li>
-        <li><a href="https://projectionwizard.org/" target="_blank">Projection Wizard</a></li>
-        <li><a href="https://www.getvjstudio.com/use-cases/video-mapping" target="_blank">VJStudio Video Mapping</a></li>
-        <li><a href="https://phosphorfx.com/free-projection-mapping-software/" target="_blank">PhosphorFX Free Projection Mapping Software</a></li>
-        <li><a href="https://pixelmaponline.com/apps/project/" target="_blank">PixelMap Online</a></li>
-        <li><a href="https://www.lumabox.com/" target="_blank">LumaBox</a></li>
-        <li><a href="https://phosphorfx.com/guides/projection-mapping/" target="_blank">PhosphorFX Projection Mapping Guide</a></li>
-        <li><a href="https://freemapper.app/" target="_blank">FreeMapper</a></li>
-        <li><a href="https://projectorshow.com/guides/free-projection-mapping-software/" target="_blank">ProjectorShow Free Projection Mapping Software</a></li>
-      </ul>
-    </div>
+      <h4 class="about-subhead">Built With</h4>
 
-    <div class="sidebar-section">
-      <h3>Proposal &amp; Project 1 Sources</h3>
-      <ul>
-        <li><a href="https://d23.com/this-day/the-first-newman-laugh-o-gram-premieres-at-newman-theater-in-kansas-city/" target="_blank">Laugh-O-Gram Premiere - D23</a></li>
-        <li><a href="https://www.rta.ae/wps/portal/rta/ae/public-transport/Nol-Home" target="_blank">RTA Nol Card</a></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Presto_Card.svg" target="_blank">Presto Card - Wikimedia Commons</a></li>
-        <li><a href="https://corporate.etihadrail.ae/en/media-centre/brand-assets" target="_blank">Etihad Rail Brand Assets</a></li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="media-column">
-    <h3>Reels &amp; Shorts</h3>
-
-    <div class="embed-card">
-      <iframe src="https://www.instagram.com/reel/DX88LnVoWZe/embed/" loading="lazy" title="Instagram Reel DX88LnVoWZe"></iframe>
-      <a class="embed-label" href="https://www.instagram.com/reels/DX88LnVoWZe/" target="_blank">Instagram Reel (DX88LnVoWZe) &nearr;</a>
-    </div>
-
-    <div class="embed-card">
-      <iframe src="https://www.instagram.com/reel/DeuMDi0S8p7/embed/" loading="lazy" title="Instagram Reel DeuMDi0S8p7"></iframe>
-      <a class="embed-label" href="https://www.instagram.com/reel/DeuMDi0S8p7/" target="_blank">Instagram Reel (DeuMDi0S8p7) &nearr;</a>
-    </div>
-
-    <div class="embed-card">
-      <iframe src="https://www.instagram.com/reel/DYmp8f3tCpk/embed/" loading="lazy" title="Instagram Reel DYmp8f3tCpk"></iframe>
-      <a class="embed-label" href="https://www.instagram.com/reels/DYmp8f3tCpk/" target="_blank">Instagram Reel (DYmp8f3tCpk) &nearr;</a>
-    </div>
-
-    <div class="embed-card">
-      <iframe src="https://www.instagram.com/reel/DXFcAL4AZH3/embed/" loading="lazy" title="Instagram Reel DXFcAL4AZH3"></iframe>
-      <a class="embed-label" href="https://www.instagram.com/reels/DXFcAL4AZH3/" target="_blank">Instagram Reel (DXFcAL4AZH3) &nearr;</a>
-    </div>
-
-    <div class="embed-card">
-      <iframe src="https://www.instagram.com/reel/DUq0dUqjSgl/embed/" loading="lazy" title="Instagram Reel DUq0dUqjSgl"></iframe>
-      <a class="embed-label" href="https://www.instagram.com/reels/DUq0dUqjSgl/" target="_blank">Instagram Reel (DUq0dUqjSgl) &nearr;</a>
-    </div>
-
-    <div class="embed-card">
-      <iframe src="https://www.instagram.com/reel/DfSHdoAAcel/embed/" loading="lazy" title="Instagram Reel DfSHdoAAcel"></iframe>
-      <a class="embed-label" href="https://www.instagram.com/reel/DfSHdoAAcel/" target="_blank">Instagram Reel (DfSHdoAAcel) &nearr;</a>
-    </div>
-
-    <div class="embed-card">
-      <iframe src="https://www.youtube.com/embed/sVk0djkz7_w" loading="lazy" allowfullscreen title="YouTube Short sVk0djkz7_w"></iframe>
-      <a class="embed-label" href="https://youtube.com/shorts/sVk0djkz7_w" target="_blank">YouTube Short (sVk0djkz7_w) &nearr;</a>
-    </div>
-
-    <div class="embed-card">
-      <iframe src="https://www.tiktok.com/embed/v2/ZSg9MCFm5" loading="lazy" title="TikTok ZSg9MCFm5"></iframe>
-      <a class="embed-label" href="https://vt.tiktok.com/ZSg9MCFm5/" target="_blank">TikTok (ZSg9MCFm5) &nearr;</a>
-    </div>
-
-    <div class="embed-card">
-      <iframe src="https://www.instagram.com/reel/DfKzIENuzTr/embed/" loading="lazy" title="Instagram Reel DfKzIENuzTr"></iframe>
-      <a class="embed-label" href="https://www.instagram.com/reel/DfKzIENuzTr/" target="_blank">Instagram Reel (DfKzIENuzTr) &nearr;</a>
-    </div>
-
-    <div class="embed-card">
-      <iframe src="https://www.instagram.com/reel/DdX4sZ_P35G/embed/" loading="lazy" title="Instagram Reel DdX4sZ_P35G"></iframe>
-      <a class="embed-label" href="https://www.instagram.com/reels/DdX4sZ_P35G/" target="_blank">Instagram Reference Reel &nearr;</a>
-    </div>
-
-    <div class="embed-card">
-      <iframe src="https://www.instagram.com/reel/DSIpom3iGDv/embed/" loading="lazy" title="Instagram Reel DSIpom3iGDv"></iframe>
-      <a class="embed-label" href="https://www.instagram.com/reel/DSIpom3iGDv/" target="_blank">Projection Mapping Reel &nearr;</a>
+      <div class="code-links">
+        <a class="code-btn" href="https://demos.gsap.com/demo/rolling-text/" target="_blank">GSAP Rolling Text</a>
+        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API" target="_blank">HTML5 Canvas (3D Grid Globe)</a>
+        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat" target="_blank">Intl.DateTimeFormat (World Clocks)</a>
+        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties" target="_blank">CSS Custom Properties (Time-of-Day Theme)</a>
+        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/:checked" target="_blank">CSS :checked (Collapsible Columns)</a>
+        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/::selection" target="_blank">CSS ::selection (Highlight Colour)</a>
+        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe" target="_blank">HTML iframe (PDF, Reels, Shorts &amp; TikTok)</a>
+      </div>
     </div>
   </div>
 
 </div>
 
 <script>
+  (function syncHeaderOffset() {
+    const header = document.querySelector(".top-bar");
+    function updateOffset() {
+      if (!header) return;
+      document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+    }
+    updateOffset();
+    window.addEventListener("resize", updateOffset);
+  })();
+
   (function initGlobeIntro() {
     const canvas = document.getElementById("globe-canvas");
     const ctx = canvas.getContext("2d");
     const intro = document.getElementById("globe-intro");
-    const clockScreen = document.getElementById("clock-screen");
     const enterBtn = document.getElementById("enter-site-btn");
 
     const cx = canvas.width / 2;
@@ -1053,16 +1407,15 @@
       requestAnimationFrame(drawGlobe);
     }
 
-    function openClockScreen() {
+    function leaveIntro() {
       intro.classList.add("is-leaving");
-      clockScreen.classList.add("is-visible");
     }
 
-    enterBtn.addEventListener("click", openClockScreen);
+    enterBtn.addEventListener("click", leaveIntro);
     document.addEventListener("keydown", (e) => {
       if (!intro.classList.contains("is-leaving") && (e.key === "Enter" || e.key === " ")) {
         e.preventDefault();
-        openClockScreen();
+        leaveIntro();
       }
     });
 
@@ -1128,7 +1481,7 @@
     const canvas = document.getElementById(canvasId);
     const ctx = canvas.getContext("2d");
     const r = canvas.width / 2;
-    const radius = r * 0.92;
+    const radius = r * 0.9;
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.save();
@@ -1138,29 +1491,30 @@
     ctx.arc(0, 0, radius, 0, 2 * Math.PI);
     ctx.fillStyle = "#ffffff";
     ctx.fill();
-    ctx.lineWidth = 4;
+    ctx.lineWidth = 6;
     ctx.strokeStyle = "#111111";
     ctx.stroke();
 
     for (let i = 0; i < 60; i++) {
+      if (i % 5 !== 0) continue;
       const ang = (i * Math.PI) / 30;
-      const inner = i % 5 === 0 ? radius * 0.84 : radius * 0.91;
+      const inner = radius * 0.85;
       ctx.beginPath();
       ctx.moveTo(Math.cos(ang) * inner, Math.sin(ang) * inner);
       ctx.lineTo(Math.cos(ang) * radius, Math.sin(ang) * radius);
-      ctx.lineWidth = i % 5 === 0 ? 3 : 1.5;
+      ctx.lineWidth = 4;
       ctx.strokeStyle = "#111111";
       ctx.stroke();
     }
 
-    ctx.font = "22px monospace";
+    ctx.font = "bold 20px monospace";
     ctx.fillStyle = "#111111";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     for (let num = 1; num <= 12; num++) {
       const ang = (num * Math.PI) / 6 - Math.PI / 2;
-      const nx = Math.cos(ang) * (radius * 0.68);
-      const ny = Math.sin(ang) * (radius * 0.68);
+      const nx = Math.cos(ang) * (radius * 0.65);
+      const ny = Math.sin(ang) * (radius * 0.65);
       ctx.fillText(String(num), nx, ny);
     }
 
@@ -1177,16 +1531,16 @@
     const second = Number(parts.find(p => p.type === "second").value);
 
     const hrPos = ((hour % 12) + minute / 60 + second / 3600) * Math.PI / 6;
-    drawHand(ctx, hrPos, radius * 0.42, 6, "#111111");
+    drawHand(ctx, hrPos, radius * 0.42, 7.5, "#111111");
 
     const minPos = (minute + second / 60) * Math.PI / 30;
-    drawHand(ctx, minPos, radius * 0.64, 4, "#111111");
+    drawHand(ctx, minPos, radius * 0.62, 5, "#111111");
 
     const secPos = second * Math.PI / 30;
-    drawHand(ctx, secPos, radius * 0.74, 2.5, "rgb(0, 136, 131)");
+    drawHand(ctx, secPos, radius * 0.72, 3, "rgb(0, 136, 131)");
 
     ctx.beginPath();
-    ctx.arc(0, 0, 6, 0, 2 * Math.PI);
+    ctx.arc(0, 0, 6.5, 0, 2 * Math.PI);
     ctx.fillStyle = "rgb(0, 136, 131)";
     ctx.fill();
 
@@ -1211,7 +1565,7 @@
     drawClock("clock-toronto", "America/Toronto");
   }
 
-  function pickClock(tz) {
+  function pickClock(tz, btn) {
     const hour = Number(new Intl.DateTimeFormat("en-GB", {
       timeZone: tz,
       hour: "numeric",
@@ -1220,6 +1574,9 @@
 
     const root = document.documentElement.style;
     document.body.classList.remove("night");
+
+    document.querySelectorAll(".clock-choice").forEach(el => el.classList.remove("is-active"));
+    if (btn) btn.classList.add("is-active");
 
     if (hour >= 6 && hour < 12) {
       root.setProperty("--bg", "#f3ede2");
@@ -1235,8 +1592,6 @@
       root.setProperty("--fg", "#f4f4f0");
       document.body.classList.add("night");
     }
-
-    document.getElementById("clock-screen").classList.remove("is-visible");
   }
 
   refreshClocks();
