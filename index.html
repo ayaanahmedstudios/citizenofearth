@@ -11,11 +11,10 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/SplitText.min.js"></script>
 
 <style>
+  /* fonts & variables */
   @font-face {
     font-family: "Departure Mono";
     src: url("fonts/DepartureMono-Regular.otf") format("opentype");
-    font-weight: normal;
-    font-style: normal;
   }
 
   :root {
@@ -26,17 +25,15 @@
     --teal: rgb(0, 136, 131);
     --serif: "Sentient", serif;
     --mono: "Departure Mono", monospace;
-    --header-h: 92px;
     --baseline: 22px;
     --stroke: 1.5px;
-
-    /* 4 dedicated font sizes in pixels */
     --fs-xs: 12px;
     --fs-sm: 14px;
     --fs-md: 18px;
     --fs-lg: 22px;
   }
 
+  /* base & reset */
   *, *::before, *::after {
     box-sizing: border-box;
   }
@@ -65,6 +62,7 @@
     flex-direction: column;
   }
 
+  /* title screen & globe */
   #globe-intro {
     position: fixed;
     inset: 0;
@@ -78,19 +76,12 @@
   }
 
   @keyframes circle-out-hesitate {
-    0% {
-      clip-path: circle(125% at 50% 50%);
-    }
-    40% {
-      clip-path: circle(40% at 50% 50%);
-    }
-    100% {
-      clip-path: circle(0% at 50% 50%);
-    }
+    0% { clip-path: circle(125% at 50% 50%); }
+    40% { clip-path: circle(40% at 50% 50%); }
+    100% { clip-path: circle(0% at 50% 50%); }
   }
 
-  #globe-intro.is-leaving,
-  #globe-intro[transition-style="out:circle:hesitate"] {
+  #globe-intro.is-leaving {
     animation: 2.5s cubic-bezier(.25, 1, .30, 1) circle-out-hesitate both;
     pointer-events: none;
   }
@@ -110,15 +101,15 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 1rem;
+    gap: 16px;
     text-align: center;
-    padding: 1rem;
+    padding: 16px;
   }
 
   .intro-prefix {
     font-family: var(--mono);
     font-size: var(--fs-md);
-    letter-spacing: 0.14em;
+    letter-spacing: 2px;
     text-transform: uppercase;
     color: rgba(244, 244, 240, 0.85);
     background: rgba(21, 23, 24, 0.75);
@@ -129,11 +120,10 @@
   .roll-tube {
     position: relative;
     width: 100%;
-    height: clamp(7.5rem, 17vw, 13.5rem);
+    height: 160px;
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: visible;
     pointer-events: none;
   }
 
@@ -145,9 +135,9 @@
     margin: 0;
     font-family: var(--mono);
     font-weight: 700;
-    font-size: clamp(32px, 5.4vw, 60px);
+    font-size: 48px;
     line-height: 1;
-    letter-spacing: 0.06em;
+    letter-spacing: 3px;
     text-transform: uppercase;
     white-space: nowrap;
     color: var(--board-fg);
@@ -156,8 +146,8 @@
 
   .roll-line.is-earth {
     color: #ffffff;
-    font-size: clamp(52px, 10vw, 112px);
-    letter-spacing: 0.05em;
+    font-size: 88px;
+    letter-spacing: 4px;
   }
 
   .roll-line .char {
@@ -166,7 +156,7 @@
     background: #1d2022;
     border: var(--stroke) solid rgba(244, 244, 240, 0.22);
     border-radius: 4px;
-    padding: 0.14em 0.18em;
+    padding: 6px 8px;
     margin: 0 3px;
     backface-visibility: hidden;
   }
@@ -174,8 +164,7 @@
   .roll-line.is-earth .char {
     background: var(--teal);
     border-color: rgba(244, 244, 240, 0.45);
-    padding: 0.12em 0.15em;
-    margin: 0 3px;
+    padding: 8px 12px;
   }
 
   .roll-line .char::after {
@@ -186,19 +175,18 @@
     top: 50%;
     height: var(--stroke);
     background: rgba(0, 0, 0, 0.7);
-    pointer-events: none;
   }
 
   .enter-link {
-    margin-top: 0.75rem;
+    margin-top: 12px;
     font-family: var(--mono);
     font-size: var(--fs-sm);
     color: var(--board-fg);
     background: var(--board-bg);
     border: var(--stroke) solid var(--teal);
-    padding: 0.5rem 1.4rem;
+    padding: 8px 22px;
     cursor: pointer;
-    letter-spacing: 0.06em;
+    letter-spacing: 1px;
     text-transform: uppercase;
   }
 
@@ -207,13 +195,10 @@
     color: #f4f4f0;
   }
 
-  .col-toggle {
-    display: none;
-  }
-
+  /* headings */
   h1, h2, h3 {
     font-family: var(--mono);
-    letter-spacing: -0.04em;
+    letter-spacing: -0.5px;
     font-weight: normal;
     margin: 0;
     line-height: var(--baseline);
@@ -226,60 +211,55 @@
 
   h2 {
     font-size: var(--fs-md);
-    margin: 0 0 var(--baseline) 0;
+    margin-bottom: var(--baseline);
   }
 
   h3 {
     font-size: var(--fs-md);
-    margin-bottom: 0.85rem;
+    margin-bottom: 14px;
     text-transform: uppercase;
     border-bottom: var(--stroke) solid var(--fg);
-    padding-bottom: 0.4rem;
+    padding-bottom: 6px;
+  }
+
+  /* header & clocks */
+  .col-toggle {
+    display: none;
   }
 
   .top-bar {
-    position: relative;
-    z-index: 100;
     flex-shrink: 0;
-    min-height: var(--header-h);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.6rem 1.75rem;
+    padding: 10px 28px;
     background-color: var(--bg);
     color: var(--fg);
     border-bottom: var(--stroke) solid var(--fg);
-    gap: 1rem;
+    gap: 16px;
     flex-wrap: wrap;
     transition: background-color 0.35s ease, color 0.35s ease;
-  }
-
-  .top-bar-left {
-    display: flex;
-    align-items: center;
   }
 
   .top-bar-center {
     display: flex;
     align-items: center;
-    gap: 1.35rem;
+    gap: 22px;
   }
 
   .clock-choice {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.25rem;
+    gap: 4px;
     background: transparent;
     border: none;
-    outline: none;
     padding: 0;
     color: var(--fg);
     font-family: var(--mono);
     font-size: var(--fs-xs);
     text-transform: uppercase;
     cursor: pointer;
-    transition: color 0.2s ease;
   }
 
   .clock-choice canvas {
@@ -287,7 +267,7 @@
     height: 56px;
     border-radius: 50%;
     display: block;
-    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    transition: box-shadow 0.2s ease;
   }
 
   .clock-choice:hover canvas,
@@ -301,33 +281,26 @@
   }
 
   .clock-name {
-    letter-spacing: -0.03em;
+    letter-spacing: -0.4px;
     line-height: 1;
   }
 
   .top-bar-right {
     display: flex;
     align-items: center;
-    gap: 0.45rem;
-    flex-wrap: wrap;
+    gap: 8px;
   }
 
   .toggle-btn {
     font-family: var(--mono);
     font-size: var(--fs-xs);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.4px;
     text-transform: uppercase;
     color: var(--fg);
-    text-decoration: none;
     padding: 4px 9px;
     border: var(--stroke) solid var(--fg);
     cursor: pointer;
     user-select: none;
-    display: inline-block;
-  }
-
-  .toggle-btn.sources-tab {
-    padding: 3px 7px;
   }
 
   .toggle-btn:hover {
@@ -336,6 +309,7 @@
     color: #f4f4f0;
   }
 
+  /* column toggles */
   #toggle-sources:not(:checked) ~ .top-bar label[for="toggle-sources"],
   #toggle-social:not(:checked) ~ .top-bar label[for="toggle-social"],
   #toggle-about:not(:checked) ~ .top-bar label[for="toggle-about"] {
@@ -345,23 +319,17 @@
 
   #toggle-sources:not(:checked) ~ .roll-layout .sidebar,
   #toggle-social:not(:checked) ~ .roll-layout .media-column,
-  #toggle-about:not(:checked) ~ .roll-layout .about-column {
-    display: none;
-  }
-
-  /* When all three right columns are collapsed, hide the right wrapper so the log fills 100% */
+  #toggle-about:not(:checked) ~ .roll-layout .about-column,
   #toggle-sources:not(:checked) ~ #toggle-social:not(:checked) ~ #toggle-about:not(:checked) ~ .roll-layout .right-columns {
     display: none;
   }
 
+  /* main layout */
   .roll-layout {
     flex: 1 1 0;
     min-height: 0;
     display: flex;
-    flex-direction: row;
-    align-items: stretch;
-    overflow-x: hidden;
-    overflow-y: hidden;
+    overflow: hidden;
   }
 
   .log {
@@ -369,10 +337,9 @@
     min-width: 0;
     height: 100%;
     overflow-y: auto;
-    overflow-x: hidden;
-    padding-left: 1.75rem;
-    padding-right: 2rem;
-    margin-left: 1.25rem;
+    padding-left: 28px;
+    padding-right: 32px;
+    margin-left: 20px;
     background-image:
       linear-gradient(to right, var(--teal) var(--stroke), transparent var(--stroke)),
       repeating-linear-gradient(
@@ -382,7 +349,7 @@
         var(--teal) calc(var(--baseline) - var(--stroke)),
         var(--teal) var(--baseline)
       );
-    background-position: left top, 0px 0px;
+    background-position: left top, 0 0;
     background-size: var(--stroke) 100%, 14px var(--baseline);
     background-repeat: no-repeat, repeat-y;
     background-attachment: scroll, local;
@@ -393,27 +360,16 @@
     min-width: 0;
     height: 100%;
     display: flex;
-    flex-direction: row;
-    align-items: stretch;
   }
 
+  /* entries */
   .entry {
     padding: calc(var(--baseline) * 2) 0 calc(var(--baseline) * 2 - var(--stroke)) 0;
     border-bottom: var(--stroke) solid rgba(128, 128, 128, 0.25);
   }
 
-  .entry:last-of-type {
-    padding-bottom: calc(var(--baseline) * 2);
-    border-bottom: none;
-  }
-
   .entry p {
-    width: 100%;
-    max-width: none;
     margin: 0 0 var(--baseline) 0;
-    font-size: var(--fs-sm);
-    font-weight: 300;
-    line-height: var(--baseline);
     text-wrap: pretty;
   }
 
@@ -422,58 +378,41 @@
   }
 
   .entry p:first-child {
-    margin-left: 0;
-    margin-bottom: var(--baseline);
     height: var(--baseline);
-    line-height: var(--baseline);
   }
 
   .entry p:first-child b {
     font-family: var(--mono);
     font-size: var(--fs-xs);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.4px;
     font-weight: normal;
     line-height: var(--baseline);
-    height: var(--baseline);
     display: inline-block;
-    vertical-align: top;
     background-color: var(--teal);
     color: #f4f4f0;
     padding: 0 8px;
   }
 
-  .entry h2 {
-    height: var(--baseline);
-    line-height: var(--baseline);
-    margin: 0 0 var(--baseline) 0;
-  }
-
-  .entry.cutoff {
-    padding-bottom: calc(var(--baseline) * 2 - var(--stroke));
-  }
-
   .semester-cut {
-    margin-left: -1.75rem;
+    margin-left: -28px;
     margin-bottom: calc(var(--baseline) * 2);
-    padding: calc(var(--baseline) * 0.5 - var(--stroke)) 0 calc(var(--baseline) * 0.5 - var(--stroke)) 1.75rem;
+    padding: calc(var(--baseline) * 0.5 - var(--stroke)) 0 calc(var(--baseline) * 0.5 - var(--stroke)) 28px;
     border-top: var(--stroke) solid var(--teal);
     border-bottom: var(--stroke) solid var(--teal);
     background-color: var(--bg);
     color: var(--teal);
     font-family: var(--mono);
     font-size: var(--fs-xs);
-    line-height: var(--baseline);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.4px;
     text-transform: uppercase;
   }
 
+  /* entry media */
   .pdf {
     width: 100%;
     max-width: 640px;
     aspect-ratio: 16 / 9;
-    height: auto;
     border: var(--stroke) solid var(--fg);
-    background-color: var(--bg);
     margin-top: var(--baseline);
   }
 
@@ -487,30 +426,29 @@
   .image-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.85rem;
+    gap: 14px;
     margin-top: var(--baseline);
   }
 
   .image-row img {
     height: calc(var(--baseline) * 10);
     max-width: 100%;
-    width: auto;
     display: block;
     border: var(--stroke) solid var(--fg);
   }
 
   .media-placeholder {
     margin-top: var(--baseline);
-    padding: 0 0.75rem;
+    padding: 0 12px;
     border: var(--stroke) dashed var(--fg);
     font-family: var(--mono);
     font-size: var(--fs-xs);
     line-height: calc(var(--baseline) * 2 - (var(--stroke) * 2));
-    letter-spacing: -0.03em;
-    color: var(--fg);
+    letter-spacing: -0.4px;
     opacity: 0.85;
   }
 
+  /* right columns */
   .sidebar,
   .media-column,
   .about-column {
@@ -518,45 +456,42 @@
     min-width: 0;
     height: 100%;
     overflow-y: auto;
-    overflow-x: hidden;
     border-left: var(--stroke) solid var(--fg);
-    padding: 2.2rem 1rem;
+    padding: 36px 16px;
     background-color: var(--bg);
     overflow-wrap: break-word;
   }
 
   .sidebar-section {
-    margin-bottom: 2.25rem;
+    margin-bottom: 36px;
   }
 
   .section-intro {
-    font-family: var(--serif);
-    font-weight: 300;
-    font-size: var(--fs-sm);
     text-wrap: pretty;
-    margin: 0 0 0.85rem 0;
-    width: 100%;
+    margin: 0 0 14px 0;
   }
 
-  .source-btn-list {
+  .source-btn-list,
+  .code-links {
     display: flex;
     flex-direction: column;
-    gap: 0.45rem;
+    gap: 8px;
   }
 
-  .source-btn {
+  .source-btn,
+  .code-btn {
     font-family: var(--mono);
     font-size: var(--fs-xs);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.4px;
     color: var(--fg);
     text-decoration: none;
     padding: 6px 9px;
     border: var(--stroke) solid var(--fg);
     display: block;
-    background: transparent;
   }
 
-  .source-btn:hover {
+  .source-btn:hover,
+  .code-btn:hover {
     background-color: var(--teal);
     border-color: var(--teal);
     color: #f4f4f0;
@@ -565,15 +500,15 @@
   .source-item-text {
     font-family: var(--mono);
     font-size: var(--fs-xs);
-    letter-spacing: -0.03em;
-    color: var(--fg);
+    letter-spacing: -0.4px;
     padding: 5px 8px;
     border: var(--stroke) dashed var(--fg);
     display: block;
   }
 
+  /* social dump cards */
   .social-card {
-    margin-bottom: 1.35rem;
+    margin-bottom: 22px;
     border: var(--stroke) solid var(--fg);
     background: var(--bg);
   }
@@ -587,9 +522,8 @@
   }
 
   .social-link-placeholder {
-    padding: 1.25rem 0.85rem;
+    padding: 20px 14px;
     text-align: center;
-    background: var(--bg);
     border-bottom: var(--stroke) solid var(--fg);
     font-family: var(--mono);
     font-size: var(--fs-xs);
@@ -602,133 +536,69 @@
   }
 
   .social-meta {
-    padding: 0.55rem 0.65rem;
+    padding: 9px 11px;
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 4px;
+    text-decoration: none;
+    color: var(--fg);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .social-meta:hover {
+    background: var(--teal);
+    color: #f4f4f0;
   }
 
   .social-user {
     font-family: var(--mono);
     font-size: var(--fs-xs);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.4px;
     color: var(--teal);
   }
 
-  .social-desc {
-    font-family: var(--serif);
-    font-weight: 300;
-    font-size: var(--fs-sm);
-    color: var(--fg);
-    line-height: 1.4;
-  }
-
-  .social-link {
-    font-family: var(--mono);
-    font-size: var(--fs-xs);
-    letter-spacing: -0.03em;
-    color: var(--fg);
-    text-decoration: underline;
-    text-decoration-color: var(--teal);
-    text-underline-offset: 2px;
-    align-self: flex-start;
-    margin-top: 0.15rem;
-  }
-
-  .social-link:hover {
-    background: var(--teal);
+  .social-meta:hover .social-user {
     color: #f4f4f0;
-    text-decoration: none;
   }
 
+  .social-desc {
+    line-height: 20px;
+  }
+
+  /* about column */
   .about-column p {
-    width: 100%;
-    max-width: none;
-    font-family: var(--serif);
-    font-weight: 300;
-    font-size: var(--fs-sm);
     text-wrap: pretty;
-    margin: 0 0 1.75rem 0;
+    margin: 0 0 28px 0;
   }
 
   .about-subhead {
     font-family: var(--mono);
     font-size: var(--fs-md);
     font-weight: normal;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.5px;
     text-transform: uppercase;
-    margin: 0 0 0.75rem 0;
+    margin: 0 0 12px 0;
   }
 
-  .code-links {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .code-btn {
-    font-family: var(--mono);
-    font-size: var(--fs-xs);
-    letter-spacing: -0.03em;
-    color: var(--fg);
-    text-decoration: none;
-    padding: 6px 9px;
-    border: var(--stroke) solid var(--fg);
-    display: block;
-    background: transparent;
-  }
-
-  .code-btn:hover {
-    background-color: var(--teal);
-    border-color: var(--teal);
-    color: #f4f4f0;
-  }
-
+  /* responsive */
   @media (max-width: 1200px) {
-    .roll-layout {
-      overflow-x: auto;
-    }
-    .log {
-      flex: 0 0 540px;
-      min-width: 540px;
-    }
-    .right-columns {
-      flex: 0 0 auto;
-    }
-    .sidebar,
-    .media-column,
-    .about-column {
-      flex: 0 0 280px;
-      min-width: 280px;
-    }
+    .roll-layout { overflow-x: auto; }
+    .log { flex: 0 0 540px; min-width: 540px; }
+    .right-columns { flex: 0 0 auto; }
+    .sidebar, .media-column, .about-column { flex: 0 0 280px; min-width: 280px; }
   }
 
   @media (max-width: 900px) {
-    .top-bar {
-      padding: 0.65rem 1rem;
-    }
-    .log {
-      flex: 0 0 360px;
-      min-width: 360px;
-      margin-left: 0.75rem;
-      padding-left: 1.5rem;
-      padding-right: 1.25rem;
-    }
-    .semester-cut {
-      margin-left: -1.5rem;
-      padding-left: 1.5rem;
-    }
-    .sidebar,
-    .media-column,
-    .about-column {
-      flex: 0 0 260px;
-      min-width: 260px;
-    }
+    .top-bar { padding: 10px 16px; }
+    .log { flex: 0 0 360px; min-width: 360px; margin-left: 12px; padding-left: 24px; padding-right: 20px; }
+    .semester-cut { margin-left: -24px; padding-left: 24px; }
+    .sidebar, .media-column, .about-column { flex: 0 0 260px; min-width: 260px; }
   }
 </style>
 </head>
 <body>
 
+<!-- title screen -->
 <div id="globe-intro" role="dialog" aria-label="Citizen of Earth">
   <canvas id="globe-canvas" width="1200" height="1200"></canvas>
 
@@ -748,6 +618,7 @@
 <input type="checkbox" id="toggle-social" class="col-toggle" checked>
 <input type="checkbox" id="toggle-about" class="col-toggle" checked>
 
+<!-- header & world clocks -->
 <header class="top-bar">
   <div class="top-bar-left">
     <h1>Citizen of Earth</h1>
@@ -756,29 +627,30 @@
   <div class="top-bar-center" aria-label="World clocks">
     <button type="button" class="clock-choice" data-tz="Asia/Kolkata" onclick="pickClock('Asia/Kolkata', this)">
       <canvas id="clock-bhopal" width="224" height="224"></canvas>
-      <span class="clock-name">Bhopal</span>
+      <span class="clock-name">BHO</span>
     </button>
 
     <button type="button" class="clock-choice" data-tz="Asia/Dubai" onclick="pickClock('Asia/Dubai', this)">
       <canvas id="clock-dubai" width="224" height="224"></canvas>
-      <span class="clock-name">Dubai</span>
+      <span class="clock-name">DUB</span>
     </button>
 
     <button type="button" class="clock-choice" data-tz="America/Toronto" onclick="pickClock('America/Toronto', this)">
       <canvas id="clock-toronto" width="224" height="224"></canvas>
-      <span class="clock-name">Toronto</span>
+      <span class="clock-name">TOR</span>
     </button>
   </div>
 
   <div class="top-bar-right">
-    <label for="toggle-sources" class="toggle-btn sources-tab">Sources</label>
-    <label for="toggle-social" class="toggle-btn">Social Media</label>
+    <label for="toggle-sources" class="toggle-btn">Sources</label>
+    <label for="toggle-social" class="toggle-btn">Social</label>
     <label for="toggle-about" class="toggle-btn">About</label>
   </div>
 </header>
 
 <div class="roll-layout">
 
+  <!-- entries column -->
   <div class="log">
     <div class="entry">
       <p><b>14th September 2026</b></p>
@@ -1186,10 +1058,11 @@
   </div>
 
   <div class="right-columns">
+    <!-- sources column -->
     <div class="sidebar">
       <div class="sidebar-section">
-        <h3>Research Sources</h3>
-        <p class="section-intro">Readings, articles, and references behind the thesis.</p>
+        <h3>Sources</h3>
+        <p class="section-intro">Readings, articles, and references.</p>
         <div class="source-btn-list">
           <a class="source-btn" href="https://en.wikipedia.org/wiki/List_of_generic_and_genericized_trademarks" target="_blank" rel="noopener">Generic and Genericized Trademarks - Wikipedia</a>
           <a class="source-btn" href="https://www.washingtonpost.com/entertainment/books/cabinets-of-curiosities-delves-into-the-history-of-collectors-and-their-stunning-strange-acquisitions/2019/10/23/bfc15246-f0f5-11e9-8693-f487e46784aa_story.html" target="_blank" rel="noopener">Cabinets of Curiosities - Washington Post</a>
@@ -1205,12 +1078,32 @@
           <a class="source-btn" href="https://www.behance.net/gallery/32885307/Home-Is-Where?tracking_source=search_projects%7Cthird+culture+kid&amp;l=0" target="_blank" rel="noopener">Home Is Where - Behance</a>
           <a class="source-btn" href="https://www.britannica.com/place/Ottoman-Empire" target="_blank" rel="noopener">Ottoman Empire - Britannica</a>
           <a class="source-btn" href="https://www.science.org/doi/10.1126/science.aaf170" target="_blank" rel="noopener">Science Journal Publication</a>
+          <a class="source-btn" href="https://github.com/vitalyu/ProjectorVideoMappingWeb" target="_blank" rel="noopener">ProjectorVideoMappingWeb - GitHub</a>
+          <a class="source-btn" href="https://map.club/" target="_blank" rel="noopener">map.club</a>
+          <a class="source-btn" href="https://mapmapteam.github.io/en/" target="_blank" rel="noopener">MapMap</a>
+          <a class="source-btn" href="https://www.heavym.net/free-projection-mapping-software/" target="_blank" rel="noopener">HeavyM Free Projection Mapping Software</a>
+          <a class="source-btn" href="https://lm3x.com/blog/free-projection-mapping-software/" target="_blank" rel="noopener">LM3X Free Projection Mapping Software</a>
+          <a class="source-btn" href="https://ossia.io/projection-mapping.html" target="_blank" rel="noopener">ossia score Projection Mapping</a>
+          <a class="source-btn" href="https://4mapper.com/blog/post/best-free-projection-mapping-software" target="_blank" rel="noopener">4Mapper Best Free Projection Mapping Software</a>
+          <a class="source-btn" href="https://www.digitalprojection.com/en/news/digital-projection-releases-free-projector-simulator-software/" target="_blank" rel="noopener">Digital Projection Simulator Software</a>
+          <a class="source-btn" href="https://projectionmapping.app/blog/free-projection-mapping-software.html" target="_blank" rel="noopener">ProjectionMapping.app Free Software</a>
+          <a class="source-btn" href="https://4mapper.com/browser-based-projection-mapping/" target="_blank" rel="noopener">4Mapper Browser-Based Projection Mapping</a>
+          <a class="source-btn" href="https://beautifulengine.com/phosphene/projection-mapping/" target="_blank" rel="noopener">Phosphene Projection Mapping</a>
+          <a class="source-btn" href="https://www.heavym.net/?pp=env" target="_blank" rel="noopener">HeavyM</a>
+          <a class="source-btn" href="https://projectionwizard.org/" target="_blank" rel="noopener">Projection Wizard</a>
+          <a class="source-btn" href="https://www.getvjstudio.com/use-cases/video-mapping" target="_blank" rel="noopener">VJStudio Video Mapping</a>
+          <a class="source-btn" href="https://phosphorfx.com/free-projection-mapping-software/" target="_blank" rel="noopener">PhosphorFX Free Projection Mapping Software</a>
+          <a class="source-btn" href="https://pixelmaponline.com/apps/project/" target="_blank" rel="noopener">PixelMap Online</a>
+          <a class="source-btn" href="https://www.lumabox.com/" target="_blank" rel="noopener">LumaBox</a>
+          <a class="source-btn" href="https://phosphorfx.com/guides/projection-mapping/" target="_blank" rel="noopener">PhosphorFX Projection Mapping Guide</a>
+          <a class="source-btn" href="https://freemapper.app/" target="_blank" rel="noopener">FreeMapper</a>
+          <a class="source-btn" href="https://projectorshow.com/guides/free-projection-mapping-software/" target="_blank" rel="noopener">ProjectorShow Free Projection Mapping Software</a>
         </div>
       </div>
 
       <div class="sidebar-section">
         <h3>Inspiration</h3>
-        <p class="section-intro">Maps, simulations, and artists I looked at.</p>
+        <p class="section-intro">Things I came by that visually inspired me.</p>
         <div class="source-btn-list">
           <span class="source-item-text">Ripley's Believe It or Not Oddities</span>
           <a class="source-btn" href="https://monitor-the-situation.com/eastern-europe" target="_blank" rel="noopener">Monitor the Situation: Eastern Europe</a>
@@ -1247,7 +1140,7 @@
 
       <div class="sidebar-section">
         <h3>Professor Sources</h3>
-        <p class="section-intro">Books and films suggested in class and office hours.</p>
+        <p class="section-intro">Books and films suggested in class.</p>
         <div class="source-btn-list">
           <span class="source-item-text">Marcel Proust: In Search of Lost Time</span>
           <span class="source-item-text">Georges Perec: Species of Spaces and Other Pieces</span>
@@ -1258,8 +1151,8 @@
       </div>
 
       <div class="sidebar-section">
-        <h3>Notes &amp; Ideas</h3>
-        <p class="section-intro">Rough thoughts, scale comparisons, and project notes.</p>
+        <h3>NOTES DUMP</h3>
+        <p class="section-intro">Rough thoughts and notes taken from physical notes I made in my notebook.</p>
         <div class="source-btn-list">
           <span class="source-item-text">Personal experience highlights surprising and unexpected connections.</span>
           <span class="source-item-text">Humans understand the world through default assumptions and categories.</span>
@@ -1354,336 +1247,282 @@
           <span class="source-item-text">Birth, cycling, language, vendors.</span>
         </div>
       </div>
-
-      <div class="sidebar-section">
-        <h3>Projection Mapping</h3>
-        <p class="section-intro">Tools and guides for mapping onto frames.</p>
-        <div class="source-btn-list">
-          <a class="source-btn" href="https://github.com/vitalyu/ProjectorVideoMappingWeb" target="_blank" rel="noopener">ProjectorVideoMappingWeb - GitHub</a>
-          <a class="source-btn" href="https://map.club/" target="_blank" rel="noopener">map.club</a>
-          <a class="source-btn" href="https://mapmapteam.github.io/en/" target="_blank" rel="noopener">MapMap</a>
-          <a class="source-btn" href="https://www.heavym.net/free-projection-mapping-software/" target="_blank" rel="noopener">HeavyM Free Projection Mapping Software</a>
-          <a class="source-btn" href="https://lm3x.com/blog/free-projection-mapping-software/" target="_blank" rel="noopener">LM3X Free Projection Mapping Software</a>
-          <a class="source-btn" href="https://ossia.io/projection-mapping.html" target="_blank" rel="noopener">ossia score Projection Mapping</a>
-          <a class="source-btn" href="https://4mapper.com/blog/post/best-free-projection-mapping-software" target="_blank" rel="noopener">4Mapper Best Free Projection Mapping Software</a>
-          <a class="source-btn" href="https://www.digitalprojection.com/en/news/digital-projection-releases-free-projector-simulator-software/" target="_blank" rel="noopener">Digital Projection Simulator Software</a>
-          <a class="source-btn" href="https://projectionmapping.app/blog/free-projection-mapping-software.html" target="_blank" rel="noopener">ProjectionMapping.app Free Software</a>
-          <a class="source-btn" href="https://4mapper.com/browser-based-projection-mapping/" target="_blank" rel="noopener">4Mapper Browser-Based Projection Mapping</a>
-          <a class="source-btn" href="https://beautifulengine.com/phosphene/projection-mapping/" target="_blank" rel="noopener">Phosphene Projection Mapping</a>
-          <a class="source-btn" href="https://www.heavym.net/?pp=env" target="_blank" rel="noopener">HeavyM</a>
-          <a class="source-btn" href="https://projectionwizard.org/" target="_blank" rel="noopener">Projection Wizard</a>
-          <a class="source-btn" href="https://www.getvjstudio.com/use-cases/video-mapping" target="_blank" rel="noopener">VJStudio Video Mapping</a>
-          <a class="source-btn" href="https://phosphorfx.com/free-projection-mapping-software/" target="_blank" rel="noopener">PhosphorFX Free Projection Mapping Software</a>
-          <a class="source-btn" href="https://pixelmaponline.com/apps/project/" target="_blank" rel="noopener">PixelMap Online</a>
-          <a class="source-btn" href="https://www.lumabox.com/" target="_blank" rel="noopener">LumaBox</a>
-          <a class="source-btn" href="https://phosphorfx.com/guides/projection-mapping/" target="_blank" rel="noopener">PhosphorFX Projection Mapping Guide</a>
-          <a class="source-btn" href="https://freemapper.app/" target="_blank" rel="noopener">FreeMapper</a>
-          <a class="source-btn" href="https://projectorshow.com/guides/free-projection-mapping-software/" target="_blank" rel="noopener">ProjectorShow Free Projection Mapping Software</a>
-        </div>
-      </div>
-
-      <div class="sidebar-section">
-        <h3>Proposal &amp; Project 1 Sources</h3>
-        <p class="section-intro">Links from my early proposal and transit card work.</p>
-        <div class="source-btn-list">
-          <a class="source-btn" href="https://d23.com/this-day/the-first-newman-laugh-o-gram-premieres-at-newman-theater-in-kansas-city/" target="_blank" rel="noopener">Laugh-O-Gram Premiere - D23</a>
-          <a class="source-btn" href="https://www.rta.ae/wps/portal/rta/ae/public-transport/Nol-Home" target="_blank" rel="noopener">RTA Nol Card</a>
-          <a class="source-btn" href="https://commons.wikimedia.org/wiki/File:Presto_Card.svg" target="_blank" rel="noopener">Presto Card - Wikimedia Commons</a>
-          <a class="source-btn" href="https://corporate.etihadrail.ae/en/media-centre/brand-assets" target="_blank" rel="noopener">Etihad Rail Brand Assets</a>
-        </div>
-      </div>
     </div>
 
+    <!-- social dump column -->
     <div class="media-column">
-      <h3>Social Media</h3>
-      <p class="section-intro">Saved clips and posts from around the web.</p>
+      <h3>SOCIAL DUMP</h3>
+      <p class="section-intro">Inspiration I found while scrolling around the web.</p>
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231478/01.mp4" controls playsinline preload="metadata"></video>
-        <div class="social-meta">
+        <a class="social-meta" href="https://www.instagram.com/p/De1tHvRxThl/" target="_blank" rel="noopener">
           <div class="social-user">@meta_arcstudio</div>
           <div class="social-desc">Window Perspectives</div>
-          <a class="social-link" href="https://www.instagram.com/p/De1tHvRxThl/" target="_blank" rel="noopener">Link &nearr;</a>
-        </div>
+        </a>
       </div>
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231552/02.mp4" controls playsinline preload="metadata"></video>
-        <div class="social-meta">
+        <a class="social-meta" href="https://www.instagram.com/p/DejfWKItO4l/" target="_blank" rel="noopener">
           <div class="social-user">@dfifty</div>
           <div class="social-desc">Projection Mapping</div>
-          <a class="social-link" href="https://www.instagram.com/p/DejfWKItO4l/" target="_blank" rel="noopener">Link &nearr;</a>
-        </div>
+        </a>
       </div>
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231573/03.mp4" controls playsinline preload="metadata"></video>
-        <div class="social-meta">
+        <a class="social-meta" href="https://www.instagram.com/p/DgmJ5hXOgkP/" target="_blank" rel="noopener">
           <div class="social-user">@mkoki</div>
           <div class="social-desc">Contrasting Old Computers &amp; Nature</div>
-          <a class="social-link" href="https://www.instagram.com/p/DgmJ5hXOgkP/" target="_blank" rel="noopener">Link &nearr;</a>
-        </div>
+        </a>
       </div>
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231483/04.mp4" controls playsinline preload="metadata"></video>
-        <div class="social-meta">
+        <a class="social-meta" href="https://www.instagram.com/p/Dggi2MckdWX/" target="_blank" rel="noopener">
           <div class="social-user">@dfrobot_official</div>
           <div class="social-desc">Physical Morphing Screens</div>
-          <a class="social-link" href="https://www.instagram.com/p/Dggi2MckdWX/" target="_blank" rel="noopener">Link &nearr;</a>
-        </div>
+        </a>
       </div>
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231557/05.mp4" controls playsinline preload="metadata"></video>
-        <div class="social-meta">
+        <a class="social-meta" href="https://www.instagram.com/p/Dd9cJEsh5Rs/" target="_blank" rel="noopener">
           <div class="social-user">@jjimmyduck</div>
           <div class="social-desc">Relating to Living Abroad</div>
-          <a class="social-link" href="https://www.instagram.com/p/Dd9cJEsh5Rs/" target="_blank" rel="noopener">Link &nearr;</a>
-        </div>
+        </a>
       </div>
 
       <div class="social-card">
         <div class="social-link-placeholder"><a href="https://www.instagram.com/p/DfIf30EEeV7/?img_index=1" target="_blank" rel="noopener">Open Post &nearr;</a></div>
-        <div class="social-meta">
+        <a class="social-meta" href="https://www.instagram.com/p/DfIf30EEeV7/?img_index=1" target="_blank" rel="noopener">
           <div class="social-user">@posh.vip</div>
           <div class="social-desc">Accidental Poems on Wikipedia</div>
-          <a class="social-link" href="https://www.instagram.com/p/DfIf30EEeV7/?img_index=1" target="_blank" rel="noopener">Link &nearr;</a>
-        </div>
+        </a>
       </div>
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231490/07.mp4" controls playsinline preload="metadata"></video>
-        <div class="social-meta">
+        <a class="social-meta" href="https://www.instagram.com/p/DcBoSknNboT/" target="_blank" rel="noopener">
           <div class="social-user">@adityarajee</div>
           <div class="social-desc">Masking in Everyday Spaces</div>
-          <a class="social-link" href="https://www.instagram.com/p/DcBoSknNboT/" target="_blank" rel="noopener">Link &nearr;</a>
-        </div>
+        </a>
       </div>
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231495/08.mp4" controls playsinline preload="metadata"></video>
-        <div class="social-meta">
+        <a class="social-meta" href="https://www.instagram.com/p/DfYh36ThSL8/" target="_blank" rel="noopener">
           <div class="social-user">@jpgoncalvesart</div>
           <div class="social-desc">Creating Art out of Shadows</div>
-          <a class="social-link" href="https://www.instagram.com/p/DfYh36ThSL8/" target="_blank" rel="noopener">Link &nearr;</a>
-        </div>
+        </a>
       </div>
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231500/09.mp4" controls playsinline preload="metadata"></video>
-        <div class="social-meta">
+        <a class="social-meta" href="https://www.instagram.com/p/DdurfD7oNEW/" target="_blank" rel="noopener">
           <div class="social-user">@my_kel12</div>
           <div class="social-desc">Creating Structures out of Everyday Objects</div>
-          <a class="social-link" href="https://www.instagram.com/p/DdurfD7oNEW/" target="_blank" rel="noopener">Link &nearr;</a>
-        </div>
+        </a>
       </div>
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231505/10.mp4" controls playsinline preload="metadata"></video>
-        <div class="social-meta">
+        <a class="social-meta" href="https://www.instagram.com/p/DfaMbIjxO3J/" target="_blank" rel="noopener">
           <div class="social-user">@adventure_pocket</div>
           <div class="social-desc">Mug Sculpted to Create Shapes</div>
-          <a class="social-link" href="https://www.instagram.com/p/DfaMbIjxO3J/" target="_blank" rel="noopener">Link &nearr;</a>
-        </div>
+        </a>
       </div>
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231526/11.mp4" controls playsinline preload="metadata"></video>
-        <div class="social-meta">
+        <a class="social-meta" href="https://www.instagram.com/p/DeSMFCrCLmA/" target="_blank" rel="noopener">
           <div class="social-user">@hannah_spector</div>
           <div class="social-desc">Subverting Expectations</div>
-          <a class="social-link" href="https://www.instagram.com/p/DeSMFCrCLmA/" target="_blank" rel="noopener">Link &nearr;</a>
-        </div>
+        </a>
       </div>
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231562/12.mp4" controls playsinline preload="metadata"></video>
-        <div class="social-meta">
+        <a class="social-meta" href="https://www.instagram.com/p/DdRY9ucTES_/" target="_blank" rel="noopener">
           <div class="social-user">@chedilkm</div>
           <div class="social-desc">Finger Portals to Animated Worlds</div>
-          <a class="social-link" href="https://www.instagram.com/p/DdRY9ucTES_/" target="_blank" rel="noopener">Link &nearr;</a>
-        </div>
+        </a>
       </div>
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231531/13.mp4" controls playsinline preload="metadata"></video>
-        <div class="social-meta">
+        <a class="social-meta" href="https://www.instagram.com/p/DcQPeSANR3w/" target="_blank" rel="noopener">
           <div class="social-user">@vladsgn</div>
           <div class="social-desc">Masking Reality</div>
-          <a class="social-link" href="https://www.instagram.com/p/DcQPeSANR3w/" target="_blank" rel="noopener">Link &nearr;</a>
-        </div>
+        </a>
       </div>
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231594/14.mp4" controls playsinline preload="metadata"></video>
-        <div class="social-meta">
+        <a class="social-meta" href="https://www.instagram.com/p/DaStU6nJjbj/" target="_blank" rel="noopener">
           <div class="social-user">@lifeofyanqing</div>
           <div class="social-desc">Song about Numerous Relatable Topics</div>
-          <a class="social-link" href="https://www.instagram.com/p/DaStU6nJjbj/" target="_blank" rel="noopener">Link &nearr;</a>
-        </div>
+        </a>
       </div>
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231610/15.mp4" controls playsinline preload="metadata"></video>
-        <div class="social-meta">
+        <a class="social-meta" href="https://www.instagram.com/p/DdHQIinuzGd/" target="_blank" rel="noopener">
           <div class="social-user">@kynkmedia</div>
           <div class="social-desc">Ad Juxtaposing Multicultural Elements in NYC</div>
-          <a class="social-link" href="https://www.instagram.com/p/DdHQIinuzGd/" target="_blank" rel="noopener">Link &nearr;</a>
-        </div>
+        </a>
       </div>
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231536/16.mp4" controls playsinline preload="metadata"></video>
-        <div class="social-meta">
+        <a class="social-meta" href="https://www.instagram.com/p/DWoVa4iiFnl/" target="_blank" rel="noopener">
           <div class="social-user">@cromiadesign</div>
           <div class="social-desc">Fonts created by Foods</div>
-          <a class="social-link" href="https://www.instagram.com/p/DWoVa4iiFnl/" target="_blank" rel="noopener">Link &nearr;</a>
-        </div>
+        </a>
       </div>
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231578/17.mp4" controls playsinline preload="metadata"></video>
-        <div class="social-meta">
+        <a class="social-meta" href="https://www.instagram.com/reels/DX88LnVoWZe/" target="_blank" rel="noopener">
           <div class="social-user">@filmska_galaksija</div>
           <div class="social-desc">Life of Chuck Clip about Cosmic Calendar</div>
-          <a class="social-link" href="https://www.instagram.com/reels/DX88LnVoWZe/" target="_blank" rel="noopener">Link &nearr;</a>
-        </div>
+        </a>
       </div>
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231567/18.mp4" controls playsinline preload="metadata"></video>
-        <div class="social-meta">
+        <a class="social-meta" href="https://www.instagram.com/reels/DeuMDi0S8p7/" target="_blank" rel="noopener">
           <div class="social-user">@jamtuna</div>
           <div class="social-desc">Photographing a Similar Subject</div>
-          <a class="social-link" href="https://www.instagram.com/reels/DeuMDi0S8p7/" target="_blank" rel="noopener">Link &nearr;</a>
-        </div>
+        </a>
       </div>
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231588/19.mp4" controls playsinline preload="metadata"></video>
-        <div class="social-meta">
+        <a class="social-meta" href="https://www.instagram.com/reels/DYmp8f3tCpk/" target="_blank" rel="noopener">
           <div class="social-user">@endritmark</div>
           <div class="social-desc">Drawing based on Perspective</div>
-          <a class="social-link" href="https://www.instagram.com/reels/DYmp8f3tCpk/" target="_blank" rel="noopener">Link &nearr;</a>
-        </div>
+        </a>
       </div>
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231583/20.mp4" controls playsinline preload="metadata"></video>
-        <div class="social-meta">
+        <a class="social-meta" href="https://www.instagram.com/reels/DXFcAL4AZH3/" target="_blank" rel="noopener">
           <div class="social-user">@upcycled_vintage_art</div>
           <div class="social-desc">Overlapping Star Wars on Nature Paintings</div>
-          <a class="social-link" href="https://www.instagram.com/reels/DXFcAL4AZH3/" target="_blank" rel="noopener">Link &nearr;</a>
-        </div>
+        </a>
       </div>
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231510/21.mp4" controls playsinline preload="metadata"></video>
-        <div class="social-meta">
+        <a class="social-meta" href="https://www.instagram.com/reels/DUq0dUqjSgl/" target="_blank" rel="noopener">
           <div class="social-user">@_.mxazz._</div>
           <div class="social-desc">Masking around a Telephone Wire</div>
-          <a class="social-link" href="https://www.instagram.com/reels/DUq0dUqjSgl/" target="_blank" rel="noopener">Link &nearr;</a>
-        </div>
+        </a>
       </div>
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231546/22.mp4" controls playsinline preload="metadata"></video>
-        <div class="social-meta">
+        <a class="social-meta" href="https://www.youtube.com/shorts/sVk0djkz7_w" target="_blank" rel="noopener">
           <div class="social-user">@wolf_gang.animation</div>
           <div class="social-desc">Jackie Chan IKEA Manual</div>
-          <a class="social-link" href="https://www.youtube.com/shorts/sVk0djkz7_w" target="_blank" rel="noopener">Link &nearr;</a>
-        </div>
+        </a>
       </div>
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231541/23.mp4" controls playsinline preload="metadata"></video>
-        <div class="social-meta">
+        <a class="social-meta" href="https://www.instagram.com/reels/DfKzIENuzTr/" target="_blank" rel="noopener">
           <div class="social-user">@yo.itsadil</div>
           <div class="social-desc">Glasses Portals to Animated Worlds</div>
-          <a class="social-link" href="https://www.instagram.com/reels/DfKzIENuzTr/" target="_blank" rel="noopener">Link &nearr;</a>
-        </div>
+        </a>
       </div>
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231604/24.mp4" controls playsinline preload="metadata"></video>
-        <div class="social-meta">
+        <a class="social-meta" href="https://www.instagram.com/reels/DdX4sZ_P35G/" target="_blank" rel="noopener">
           <div class="social-user">@istpexpat</div>
           <div class="social-desc">Exhibition on Oddly Specific Feelings</div>
-          <a class="social-link" href="https://www.instagram.com/reels/DdX4sZ_P35G/" target="_blank" rel="noopener">Link &nearr;</a>
-        </div>
+        </a>
       </div>
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231516/25.mp4" controls playsinline preload="metadata"></video>
-        <div class="social-meta">
+        <a class="social-meta" href="https://www.instagram.com/reels/DSIpom3iGDv/" target="_blank" rel="noopener">
           <div class="social-user">@mad_mapper</div>
           <div class="social-desc">Projection Mapping</div>
-          <a class="social-link" href="https://www.instagram.com/reels/DSIpom3iGDv/" target="_blank" rel="noopener">Link &nearr;</a>
-        </div>
+        </a>
       </div>
 
       <div class="social-card">
         <div class="social-link-placeholder"><a href="https://www.youtube.com/watch?v=P--GUXoDCHQ" target="_blank" rel="noopener">Open Post &nearr;</a></div>
-        <div class="social-meta">
+        <a class="social-meta" href="https://www.youtube.com/watch?v=P--GUXoDCHQ" target="_blank" rel="noopener">
           <div class="social-user">@dailydoseofinternet</div>
           <div class="social-desc">Compilation of Unlikely Recorded Events</div>
-          <a class="social-link" href="https://www.youtube.com/watch?v=P--GUXoDCHQ" target="_blank" rel="noopener">Link &nearr;</a>
-        </div>
+        </a>
       </div>
 
       <div class="social-card">
         <div class="social-link-placeholder"><a href="https://www.youtube.com/@0wnerpeace" target="_blank" rel="noopener">Open Post &nearr;</a></div>
-        <div class="social-meta">
+        <a class="social-meta" href="https://www.youtube.com/@0wnerpeace" target="_blank" rel="noopener">
           <div class="social-user">@0wnerpeace</div>
           <div class="social-desc">YouTube Channel built around Fun Facts</div>
-          <a class="social-link" href="https://www.youtube.com/@0wnerpeace" target="_blank" rel="noopener">Link &nearr;</a>
-        </div>
+        </a>
       </div>
 
       <div class="social-card">
         <div class="social-link-placeholder"><a href="https://x.com/haritaseviyoruz/status/2113691932949877059" target="_blank" rel="noopener">Open Post &nearr;</a></div>
-        <div class="social-meta">
+        <a class="social-meta" href="https://x.com/haritaseviyoruz/status/2113691932949877059" target="_blank" rel="noopener">
           <div class="social-user">@haritaseviyoruz</div>
           <div class="social-desc">World Map of Every Eiffel Tower Replica</div>
-          <a class="social-link" href="https://x.com/haritaseviyoruz/status/2113691932949877059" target="_blank" rel="noopener">Link &nearr;</a>
-        </div>
+        </a>
       </div>
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231520/29.mp4" controls playsinline preload="metadata"></video>
-        <div class="social-meta">
+        <a class="social-meta" href="https://vt.tiktok.com/ZSGSsVadb/" target="_blank" rel="noopener">
           <div class="social-user">@yespeaceyes</div>
           <div class="social-desc">Animating TTC Subway Station</div>
-          <a class="social-link" href="https://vt.tiktok.com/ZSGSsVadb/" target="_blank" rel="noopener">Link &nearr;</a>
-        </div>
+        </a>
       </div>
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231599/30.mp4" controls playsinline preload="metadata"></video>
-        <div class="social-meta">
+        <a class="social-meta" href="https://vt.tiktok.com/ZSGSG1AkY/" target="_blank" rel="noopener">
           <div class="social-user">@aguywithacamra</div>
           <div class="social-desc">Colour Isolating Photography</div>
-          <a class="social-link" href="https://vt.tiktok.com/ZSGSG1AkY/" target="_blank" rel="noopener">Link &nearr;</a>
-        </div>
+        </a>
       </div>
     </div>
 
+    <!-- about column -->
     <div class="about-column">
       <h3>About</h3>
 
-      <p>Citizen of Earth is the Workshop 1 process site for my Bachelor of Design thesis at OCAD University. It documents research, proposals, experiments, and references spanning Bhopal, Dubai, and Toronto&mdash;built directly with plain HTML, CSS, and lightweight JavaScript.</p>
+      <p>Citizen of Earth is my overarching project for 4th Year Workshop 1-Workshop 2 at OCAD University. It embodies the diaspora, anemoia, nostalgia, and multicultured experiences I feel from being born in one country, growing up in another, and standing on a third.</p>
 
       <h4 class="about-subhead">Built With</h4>
 
       <div class="code-links">
-        <a class="code-btn" href="https://demos.gsap.com/demo/rolling-text/" target="_blank" rel="noopener">GSAP Rolling Text</a>
-        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API" target="_blank" rel="noopener">HTML5 Canvas (3D Grid Globe)</a>
-        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat" target="_blank" rel="noopener">Intl.DateTimeFormat (World Clocks)</a>
-        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties" target="_blank" rel="noopener">CSS Custom Properties (Time-of-Day Theme)</a>
+        <a class="code-btn" href="https://demos.gsap.com/demo/rolling-text/" target="_blank" rel="noopener">GSAP Rolling Text (SplitText)</a>
+        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/gradient/repeating-linear-gradient" target="_blank" rel="noopener">CSS repeating-linear-gradient (Timeline Ruler)</a>
+        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Drawing_shapes" target="_blank" rel="noopener">Canvas 2D &amp; Spherical Trig (3D Wireframe Globe)</a>
+        <a class="code-btn" href="https://www.transition.style/#out:circle:hesitate" target="_blank" rel="noopener">Transition.style (Circle Hesitate Wipe)</a>
+        <a class="code-btn" href="https://departuremono.com/" target="_blank" rel="noopener">Departure Mono (Display &amp; UI Font)</a>
+        <a class="code-btn" href="https://www.fontshare.com/pairs" target="_blank" rel="noopener">Fontshare Pairs &amp; Sentient Light (Body Font)</a>
+        <a class="code-btn" href="https://thingz.christinexia.com/" target="_blank" rel="noopener">Christine Xia (Column Layout Inspiration)</a>
+        <a class="code-btn" href="https://www.lemmi.no/p/the-unbreakable-kryptos-code" target="_blank" rel="noopener">Lemmino Kryptos (Grid Layout Inspiration)</a>
+        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/overflow-y" target="_blank" rel="noopener">CSS Flexbox &amp; overflow-y (Independent Column Scroll)</a>
         <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/:checked" target="_blank" rel="noopener">CSS :checked (Collapsible Columns)</a>
+        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat" target="_blank" rel="noopener">Intl.DateTimeFormat &amp; Canvas (World Clocks)</a>
+        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties" target="_blank" rel="noopener">CSS Custom Properties (Time-of-Day Theme)</a>
         <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/::selection" target="_blank" rel="noopener">CSS ::selection (Highlight Colour)</a>
-        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe" target="_blank" rel="noopener">HTML iframe (PDF, Reels, Shorts &amp; TikTok)</a>
+        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe" target="_blank" rel="noopener">HTML iframe (Embedded PDFs)</a>
+        <a class="code-btn" href="https://www.snapgram.io/instagram-reels-downloader/" target="_blank" rel="noopener">Snapgram (Instagram Reels Downloader)</a>
+        <a class="code-btn" href="https://docs.google.com/" target="_blank" rel="noopener">Google Docs (Process Writing)</a>
+        <a class="code-btn" href="https://sheets.google.com/" target="_blank" rel="noopener">Google Sheets (Media &amp; Link Index)</a>
+        <a class="code-btn" href="https://cloudinary.com/" target="_blank" rel="noopener">Cloudinary (Image &amp; Video Hosting)</a>
+        <a class="code-btn" href="https://github.com/" target="_blank" rel="noopener">GitHub Pages (Website Hosting)</a>
       </div>
     </div>
   </div>
@@ -1691,16 +1530,7 @@
 </div>
 
 <script>
-  (function syncHeaderOffset() {
-    const header = document.querySelector(".top-bar");
-    function updateOffset() {
-      if (!header) return;
-      document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
-    }
-    updateOffset();
-    window.addEventListener("resize", updateOffset);
-  })();
-
+  // title screen
   (function initGlobeIntro() {
     const canvas = document.getElementById("globe-canvas");
     const ctx = canvas.getContext("2d");
@@ -1712,7 +1542,6 @@
     const R = 520;
     let angleY = -0.45;
     const tiltX = 0.04;
-    const lineWidth = 1.5;
 
     function project(latRad, lonRad, rotY) {
       const x = R * Math.cos(latRad) * Math.sin(lonRad + rotY);
@@ -1734,7 +1563,7 @@
     function drawGlobe() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.strokeStyle = "rgba(244, 244, 240, 0.34)";
-      ctx.lineWidth = lineWidth;
+      ctx.lineWidth = 1.5;
 
       ctx.beginPath();
       ctx.arc(cx, cy, R, 0, Math.PI * 2);
@@ -1778,7 +1607,6 @@
 
     function leaveIntro() {
       if (intro.classList.contains("is-leaving")) return;
-      intro.setAttribute("transition-style", "out:circle:hesitate");
       intro.classList.add("is-leaving");
     }
 
@@ -1793,6 +1621,7 @@
     drawGlobe();
   })();
 
+  // rolling text
   (function initIntroRoll() {
     if (typeof gsap === "undefined" || typeof SplitText === "undefined") return;
     gsap.registerPlugin(SplitText);
@@ -1848,6 +1677,7 @@
     });
   })();
 
+  // world clocks
   function drawClock(canvasId, timeZone) {
     const canvas = document.getElementById(canvasId);
     const ctx = canvas.getContext("2d");
@@ -1936,6 +1766,7 @@
     drawClock("clock-toronto", "America/Toronto");
   }
 
+  // time of day theme
   function pickClock(tz, btn) {
     const hour = Number(new Intl.DateTimeFormat("en-GB", {
       timeZone: tz,
