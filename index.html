@@ -1633,6 +1633,9 @@ This ASCII was inspired by our gdworkshop.space website :)
     function leaveIntro() {
       if (intro.classList.contains("is-leaving")) return;
       intro.classList.add("is-leaving");
+      intro.addEventListener("animationend", () => {
+        intro.style.display = "none";
+      }, { once: true });
     }
 
     enterBtn.addEventListener("click", leaveIntro);
