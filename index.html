@@ -110,7 +110,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.65rem;
+    gap: 1rem;
     text-align: center;
     padding: 1rem;
   }
@@ -129,8 +129,11 @@
   .roll-tube {
     position: relative;
     width: 100%;
-    height: clamp(5.5rem, 15vw, 11rem);
-    overflow: hidden;
+    height: clamp(7.5rem, 17vw, 13.5rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
     pointer-events: none;
   }
 
@@ -142,9 +145,9 @@
     margin: 0;
     font-family: var(--mono);
     font-weight: 700;
-    font-size: clamp(28px, 5.2vw, 56px);
+    font-size: clamp(32px, 5.4vw, 60px);
     line-height: 1;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     white-space: nowrap;
     color: var(--board-fg);
@@ -153,8 +156,8 @@
 
   .roll-line.is-earth {
     color: #ffffff;
-    font-size: clamp(54px, 11.5vw, 128px);
-    letter-spacing: 0.06em;
+    font-size: clamp(52px, 10vw, 112px);
+    letter-spacing: 0.05em;
   }
 
   .roll-line .char {
@@ -163,14 +166,16 @@
     background: #1d2022;
     border: var(--stroke) solid rgba(244, 244, 240, 0.22);
     border-radius: 4px;
-    padding: 0.12em 0.14em;
-    margin: 0 2px;
+    padding: 0.14em 0.18em;
+    margin: 0 3px;
     backface-visibility: hidden;
   }
 
   .roll-line.is-earth .char {
     background: var(--teal);
     border-color: rgba(244, 244, 240, 0.45);
+    padding: 0.12em 0.15em;
+    margin: 0 3px;
   }
 
   .roll-line .char::after {
@@ -464,7 +469,9 @@
 
   .pdf {
     width: 100%;
-    height: calc(var(--baseline) * 16);
+    max-width: 640px;
+    aspect-ratio: 16 / 9;
+    height: auto;
     border: var(--stroke) solid var(--fg);
     background-color: var(--bg);
     margin-top: var(--baseline);
@@ -827,8 +834,8 @@
       <p>I created this process site with the help of some online sources, embedding the pdf for the first entry (intro) was kind of hard because I thought I could just link it to a Cloudinary link like I am for the rest of the images on the site.</p>
       <p>We also had the research proposal binding today. It was really interesting and somewhat comedic seeing everyone try to figure out the order since there was both a system to it yet it just seemed random at the same time. There was a long wait to use Eric&rsquo;s binding machine but I got myself in to publication number 11 or 12 if I remember correctly, the final binded version looked really nice, and while it was a mental mess trying to get this thing together, it&rsquo;s nice seeing everyone&rsquo;s work binded together in a systemized book.</p>
       <div class="image-row">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797234832/IMG_0996.jpg">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797234838/IMG_0995.jpg">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797234832/IMG_0996.jpg" alt="Proposal binding">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797234838/IMG_0995.jpg" alt="Bound proposal book">
       </div>
     </div>
 
@@ -875,7 +882,7 @@
       <p>The calendar basically maps 13.8 billion years of the universe&rsquo;s history onto 365 days of the calendar year, which then calculates out to 1 month being 1.15 billion years, 1 week being 265 million years, 1 day being 37.8 million years, 1 hour being 1.58 million years, 1 minute being 26,300 years, 1 second being 438 years, and 1 millisecond being 160 days. I like the contrasting difference within these facts, and it also connected to my Finite Grids book, in which I listed out how many years (often millions) it took to get to different rows within the Finite Grids&rsquo; main grid, and I also calculated that the same grid, if started from January 1st, would take until Feb 20th to conclude. The mathematical scale also allowed for little interesting points, like we consider the Great Pyramids to be ancient, but they were only built 11 seconds before midnight on New Years, and the moon landing, quite a significant human achievement, occurred only 0.13 seconds before midnight, very recently, which is more obvious. This whole countdown to midnight on New Years also reminded me heavily of the Doomsday clock, and how recently human harm has caused the clock to jump to 85 seconds till midnight, which is quite a big jump in only the few decades since 1991 when the clock was first introduced. It shows how humans are seeing and facing huge changes in the present day. Today all I can say surrounding that is Ai. I lived my entire life without it until I was 18, then it was just bombshelled onto the world and now we live with it.</p>
       <p>Now back to the actual critique, prof Eric felt that the cosmic calendar was still a bit broad, and having a grounded idea was important, and maybe my current ideas were all over the place, probably by nature. I kept talking about things that were bizarre to others and bewildered them, but prof Eric mentioned something that completely derailed everything I had come up with so far. What did I find bizarre? It pushed me back to before the term even started, I had three main potential project topics, and the third one was shining out at me: being from many different places. I found things bizarre all the time, and maybe that was more grounded, in how I see the world around me, than how the world around me, sees bizarre.</p>
       <div class="image-row">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235480/IMG_1830.jpg">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235480/IMG_1830.jpg" alt="Cosmic calendar notes">
       </div>
     </div>
 
@@ -890,7 +897,7 @@
       <p><b>25th October 2026</b></p>
       <h2>Photographic Blending</h2>
       <p>I&rsquo;m oddly dead set on printing something on the wide laser, probably because I did so in my last project in GD4 called &lsquo;It&rsquo;s a Small World&rsquo;, and big designs tend to give a better view in presentations I suppose? I designed a few large examples on a huge wide printout, and I edited, overlapped and blended two contrasting images between Dubai where I grew up and Toronto where we are. The biggest example of the print was Burj Khalifa, and it&rsquo;s not crazy to imagine why growing up with the largest building on Earth just permanently in your general horizon isn&rsquo;t somewhat baffling, followed by comparing some slightly more grounded things: a tree-lined street in Toronto to a date palm tree from Dubai, and a falling man statue from an artificial waterfall in the Dubai Mall on the Niagara Falls.</p>
-      <p>I think the designs themselves were particularly interesting because the Burj  Khalifa itself stood out to me in a very interesting way. You&rsquo;d imagine I&rsquo;m unimpressed by the CN Tower&rsquo;s height, but personally as a human I often feel it&rsquo;s scale, especially when I&rsquo;m directly below it, or this one time when I visited University of Toronto with a relative and we went to a study lounge from where I could see both OCAD University and the CN Tower together, and while I consider OCAD to be quite a tall building as well despite it&rsquo;s only 6 floors, the image below humbled OCAD in comparison to the CN Tower. So the CN Tower is quite big, I think I felt and established that, and for some reason I never cared to directly calculate the difference between it and the Burj Khalifa, and honestly, there&rsquo;s a point in your visual eyeline where you can&rsquo;t really tell. I&rsquo;ve been directly below both the Burj Khalifa and the CN Tower, and yet I couldn&rsquo;t make out too large a difference, so when I began designing the comparison of them, I researched the height of specifically the antenna of the CN Tower, and used it as a scale to measure how much higher the Burj would be.Honestly, I assumed it fit within my existing image, so you can imagine why it shocked me that it not only cut out of the image, but cut out a couple times more than the original size of my image, making the different bewildering to myself as well. The juxtaposition of the other two examples were also interesting, the tree one was more crowded at human level, and the waterfall one had more of a story around it.</p>
+      <p>I think the designs themselves were particularly interesting because the Burj Khalifa itself stood out to me in a very interesting way. You&rsquo;d imagine I&rsquo;m unimpressed by the CN Tower&rsquo;s height, but personally as a human I often feel it&rsquo;s scale, especially when I&rsquo;m directly below it, or this one time when I visited University of Toronto with a relative and we went to a study lounge from where I could see both OCAD University and the CN Tower together, and while I consider OCAD to be quite a tall building as well despite it&rsquo;s only 6 floors, the image below humbled OCAD in comparison to the CN Tower. So the CN Tower is quite big, I think I felt and established that, and for some reason I never cared to directly calculate the difference between it and the Burj Khalifa, and honestly, there&rsquo;s a point in your visual eyeline where you can&rsquo;t really tell. I&rsquo;ve been directly below both the Burj Khalifa and the CN Tower, and yet I couldn&rsquo;t make out too large a difference, so when I began designing the comparison of them, I researched the height of specifically the antenna of the CN Tower, and used it as a scale to measure how much higher the Burj would be. Honestly, I assumed it fit within my existing image, so you can imagine why it shocked me that it not only cut out of the image, but cut out a couple times more than the original size of my image, making the different bewildering to myself as well. The juxtaposition of the other two examples were also interesting, the tree one was more crowded at human level, and the waterfall one had more of a story around it.</p>
       <div class="image-row">
         <span class="media-placeholder">[Insta story comparing OCAD &amp; CN Tower]</span>
         <span class="media-placeholder">[Wide print 3 examples]</span>
@@ -904,11 +911,11 @@
       <p>I&rsquo;d agree when I was designing these I was more or less just trying to fill out a certain size quota to get a large but not too expensive wide printout from the print shop, but otherwise, my designs being on this large print didn&rsquo;t make a lot of sense. Prof Eric, as well as some of my peers pushed me towards more of an idea of a kind of &ldquo;reveal&rdquo; of scale, in which instead of just being handed these large differences, there&rsquo;s an element of reveal to them, some interaction could do it some good. We discussed making cards of different kinds, or a book, and I myself thought of a sort of folding book. Prof Eric also mentioned that we had to create a supporting piece to our Project 1 submission, so that&rsquo;s on the back of my mind.</p>
       <p>Prof Eric also happened to bring a bunch of books to class today, and while I casually brushed through them before class started, after my critique, I intentionally went back to the spread and started going through and examining the design sense and printing thought that went into a few of the pieces. I saw books printed very large that complimented my desire to print big, and I saw some interesting binding techniques, like one book that was bound by a rubber band. I&rsquo;ve hardly crafted my own physical books before, so seeing mainstream publications with such unorthodox binding techniques was sort of relieving. Some of the books inspired me, and a few of them are photographed below.</p>
       <div class="image-row">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235100/IMG_1233.jpg">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235083/IMG_1237.jpg">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235071/IMG_1240.jpg">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235049/IMG_1242.jpg">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235043/IMG_1235.jpg">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235100/IMG_1233.jpg" alt="Class book reference 1">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235083/IMG_1237.jpg" alt="Class book reference 2">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235071/IMG_1240.jpg" alt="Class book reference 3">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235049/IMG_1242.jpg" alt="Class book reference 4">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235043/IMG_1235.jpg" alt="Class book reference 5">
       </div>
     </div>
 
@@ -919,10 +926,10 @@
       <p>I designed the book with some very crucial considerations, I wanted the book to fold, but I also didn&rsquo;t want to deal with the complexity of saddle stitch binding it from scratch, but at the same time I wanted the book to be complex and meaningful, and the key aspect of interacting with the book was key, and also something I had never done before. I was practically coming up with folding and cutting ideas while designing, and increasing page count while coming up with ideas and calculating the print shop costs on the side as they came. Eventually though, I had a 12 page book, with the ideas of cutting, folding and a large wide laser print being embedded in the centrefold.</p>
       <p>The idea of using a large wide laser printout within the centre fold was important to me in &ldquo;revealing&rdquo; a sense of scale on the largest example I had within the book, and I also saw examples of it in a book I found at Winners used in a similar way but for showing the scale of whales.</p>
       <div class="image-row">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235413/IMG_1829.jpg">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235235/IMG_1514.jpg">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235241/IMG_1515.jpg">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235247/IMG_1516.jpg">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235413/IMG_1829.jpg" alt="Book design spread 1">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235235/IMG_1514.jpg" alt="Book design spread 2">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235241/IMG_1515.jpg" alt="Book design spread 3">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235247/IMG_1516.jpg" alt="Book design spread 4">
       </div>
     </div>
 
@@ -948,7 +955,7 @@
       <p>I began the craft portion of my work. I had three foldable piece printouts, a test black version I could fold to see how the folding process felt, and two different designs of foldables. To save on printing costs, I had opted on a cheaper thinner paper type from the print shop for the test foldable, despite this, when I was reaching the final few folds in the test procedure, it was failing to completely fold, which was a big issue since the other two designs I had were printed on even thicker paper since I wanted them to be of nice quality.</p>
       <p>I folded them with great care when I started out. I had a bone folder I bought in first year that I didn&rsquo;t have many opportunities to utilize, but as I feared, in the last few folds of both the proper pieces, they simply would not fold completely. I had thought of the foldable idea too late towards the weekend and unfortunately couldn&rsquo;t print out new versions in time, I opted instead of bringing out my X-Acto knife and cutting the sheets in ways that would better help in folding, which created a few sliced openings I didn&rsquo;t intend, and opened up visible white portions of the inside of the paper which I then tried fixing and hiding with dark markers and glue. I then kept the foldables under a vent to dry, and then folded them and kept them under my cutting mat to try to get them used to staying flattened till presentation day.</p>
       <div class="image-row">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235768/IMG_1293.jpg">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235768/IMG_1293.jpg" alt="Foldable craft process">
       </div>
     </div>
 
@@ -959,8 +966,8 @@
       <p>There was one singular flaw within the design that made it more delicate than I would have preferred, and that was that a certain cut left one half of a page left bound by onto a thread of paper, and so I was left with no choice but using dark electrical tape to hold that page in place.</p>
       <p>The rest of the book came about quite nicely, I took inspiration from children&rsquo;s popup and artbooks, interesting encyclopedias, and most heavily, a thick history of Angry Birds book I bought from Dollarama a few years ago that used folding and revealing techniques in very interesting ways. I also designed my supporting piece for Project 1 tonight, I wrote down the key themes and narrative that drove the work down, and put a list of every source link I had until that point. I printed it out thin, but long on the wide laser.</p>
       <div class="image-row">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235762/IMG_1308.jpg">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235756/IMG_1309.jpg">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235762/IMG_1308.jpg" alt="Book presentation craft 1">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235756/IMG_1309.jpg" alt="Book presentation craft 2">
       </div>
     </div>
 
@@ -973,14 +980,14 @@
       <p>Some of the feedback I got after my presentation was that I could be more deliberate in what forms I was using in relation to my narrative. In things like passports and travel, or photo albums that reflected memories, measurements that linked to specific things and refined typography with precise purpose that linked back to the narrative. They also found my foldable piece distracting which is a fair critique, and looking in the future, video is a good medium for the narrative I&rsquo;m pursuing.</p>
       <p>Things I found interesting peers&rsquo; presentations: Using a lightbox to show typeface design, finding meanings in Iranian patterns, specifically seeking discomfort in binding, cards which have an image on one side and text on the other, collecting physical artifacts like business cards, collecting beach stones and capturing an experience, and finally placing an object in a public space and monitoring the reactions.</p>
       <div class="image-row">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235977/IMG_1317.jpg">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235962/copy_of_img_1313.jpg">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235965/IMG_1320.jpg">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235918/IMG_1322.jpg">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235868/IMG_1345.jpg">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235856/IMG_1344.jpg">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235896/IMG_1339.jpg">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235874/IMG_1340.jpg">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235977/IMG_1317.jpg" alt="Project 1 presentation 1">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235962/copy_of_img_1313.jpg" alt="Project 1 presentation 2">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235965/IMG_1320.jpg" alt="Project 1 presentation 3">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235918/IMG_1322.jpg" alt="Project 1 presentation 4">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235868/IMG_1345.jpg" alt="Project 1 presentation 5">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235856/IMG_1344.jpg" alt="Project 1 presentation 6">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235896/IMG_1339.jpg" alt="Project 1 presentation 7">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235874/IMG_1340.jpg" alt="Project 1 presentation 8">
       </div>
     </div>
 
@@ -1014,11 +1021,11 @@
       <h2>Swash &amp; Serif Exhibit</h2>
       <p>I joined an OCAD field trip to go see the Swash &amp; Serif exhibit today, and aside from meeting a few new students, I also saw a number of things that may have fueled me creatively. I saw some interesting ways people used simple types, and how even a few words could do so much. I also saw a book made by Thy from our class, and overall seeing some different framed works in a small gallery gave me some sort of perspective. Throughout the trip, I also took my camera with me, and randomly filmed things that I felt I could maybe use for creating my video.</p>
       <div class="image-row">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797236223/IMG_1550.jpg">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797236181/IMG_1551.jpg">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797236211/IMG_1556.jpg">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797236193/IMG_1553.jpg">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797236187/IMG_1552.jpg">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797236223/IMG_1550.jpg" alt="Swash and Serif exhibit 1">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797236181/IMG_1551.jpg" alt="Swash and Serif exhibit 2">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797236211/IMG_1556.jpg" alt="Swash and Serif exhibit 3">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797236193/IMG_1553.jpg" alt="Swash and Serif exhibit 4">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797236187/IMG_1552.jpg" alt="Swash and Serif exhibit 5">
       </div>
     </div>
 
@@ -1045,9 +1052,9 @@
         <iframe src="media/Spiel_Ayaan%20Ahmed.pdf" title="Spiel - Ayaan Ahmed"></iframe>
       </div>
       <div class="image-row">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797236217/IMG_1587.jpg">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797236335/IMG_1596.jpg">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797236329/IMG_1599.jpg">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797236217/IMG_1587.jpg" alt="Spiel and film premiere 1">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797236335/IMG_1596.jpg" alt="Spiel and film premiere 2">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797236329/IMG_1599.jpg" alt="Spiel and film premiere 3">
       </div>
     </div>
 
@@ -1056,8 +1063,8 @@
       <h2>Projection Mapping Frame/Window Search</h2>
       <p>Based on the ideas I had for projection mapping, I felt like if I was to go towards the idea of creating &ldquo;windows into my worlds&rdquo;, I had to have some sort of surface to have the projection on, just to add a small layer of frame around the actual projection, so I went to Dollarama and tried looking for cheap options, and specifically found some large 20 x 30 inch foam boards for 1.50 dollars, which for a simple frame, I think I could use to cut out an outline to use, and could paint any colour than I need to show differences in country.</p>
       <div class="image-row">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797238336/IMG_1623.jpg">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797238310/IMG_1624.jpg">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797238336/IMG_1623.jpg" alt="Foam board search 1">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797238310/IMG_1624.jpg" alt="Foam board search 2">
       </div>
     </div>
 
@@ -1066,10 +1073,10 @@
       <h2>Projection Mapping First Trial - White Box</h2>
       <p>I ordered a $70 projector from Amazon yesterday, and today I received it. I had tried and found some free to use projection mapping software during the last class, and map.club was a good source through which I attempted to learn and do my first projection mapping. I used a white box that held the projector&rsquo;s charger and drew &ldquo;surfaces&rdquo; onto each side, and changed their colours to differentiate them, and since I had the projector on my tripod, the control I had showed some pretty nice looking results, then I changed the colours to display media, and put different photos and videos on each side, which looked even more interesting.</p>
       <div class="image-row">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797238323/IMG_1670.jpg">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797238284/IMG_1662.jpg">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797238317/IMG_1664.jpg">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797238264/IMG_1671.jpg">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797238323/IMG_1670.jpg" alt="White box projection test 1">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797238284/IMG_1662.jpg" alt="White box projection test 2">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797238317/IMG_1664.jpg" alt="White box projection test 3">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797238264/IMG_1671.jpg" alt="White box projection test 4">
       </div>
     </div>
 
@@ -1182,7 +1189,7 @@
     <div class="sidebar">
       <div class="sidebar-section">
         <h3>Research Sources</h3>
-        <p class="section-intro">Foundational readings, articles, and cultural references informing the thesis themes.</p>
+        <p class="section-intro">Readings, articles, and references behind the thesis.</p>
         <div class="source-btn-list">
           <a class="source-btn" href="https://en.wikipedia.org/wiki/List_of_generic_and_genericized_trademarks" target="_blank" rel="noopener">Generic and Genericized Trademarks - Wikipedia</a>
           <a class="source-btn" href="https://www.washingtonpost.com/entertainment/books/cabinets-of-curiosities-delves-into-the-history-of-collectors-and-their-stunning-strange-acquisitions/2019/10/23/bfc15246-f0f5-11e9-8693-f487e46784aa_story.html" target="_blank" rel="noopener">Cabinets of Curiosities - Washington Post</a>
@@ -1203,7 +1210,7 @@
 
       <div class="sidebar-section">
         <h3>Inspiration</h3>
-        <p class="section-intro">Visual systems, interactive globes, spatial simulations, and artists sparking ideas.</p>
+        <p class="section-intro">Maps, simulations, and artists I looked at.</p>
         <div class="source-btn-list">
           <span class="source-item-text">Ripley's Believe It or Not Oddities</span>
           <a class="source-btn" href="https://monitor-the-situation.com/eastern-europe" target="_blank" rel="noopener">Monitor the Situation: Eastern Europe</a>
@@ -1240,7 +1247,7 @@
 
       <div class="sidebar-section">
         <h3>Professor Sources</h3>
-        <p class="section-intro">Texts, films, and documentary works recommended during critiques and office hours.</p>
+        <p class="section-intro">Books and films suggested in class and office hours.</p>
         <div class="source-btn-list">
           <span class="source-item-text">Marcel Proust: In Search of Lost Time</span>
           <span class="source-item-text">Georges Perec: Species of Spaces and Other Pieces</span>
@@ -1252,7 +1259,7 @@
 
       <div class="sidebar-section">
         <h3>Notes &amp; Ideas</h3>
-        <p class="section-intro">Working observations, scale comparisons, framing notes, and exhibition ideas.</p>
+        <p class="section-intro">Rough thoughts, scale comparisons, and project notes.</p>
         <div class="source-btn-list">
           <span class="source-item-text">Personal experience highlights surprising and unexpected connections.</span>
           <span class="source-item-text">Humans understand the world through default assumptions and categories.</span>
@@ -1350,7 +1357,7 @@
 
       <div class="sidebar-section">
         <h3>Projection Mapping</h3>
-        <p class="section-intro">Software, simulators, and guides for surface calibration and window masking.</p>
+        <p class="section-intro">Tools and guides for mapping onto frames.</p>
         <div class="source-btn-list">
           <a class="source-btn" href="https://github.com/vitalyu/ProjectorVideoMappingWeb" target="_blank" rel="noopener">ProjectorVideoMappingWeb - GitHub</a>
           <a class="source-btn" href="https://map.club/" target="_blank" rel="noopener">map.club</a>
@@ -1377,7 +1384,7 @@
 
       <div class="sidebar-section">
         <h3>Proposal &amp; Project 1 Sources</h3>
-        <p class="section-intro">Transit cards, rail identity references, and early proposal links.</p>
+        <p class="section-intro">Links from my early proposal and transit card work.</p>
         <div class="source-btn-list">
           <a class="source-btn" href="https://d23.com/this-day/the-first-newman-laugh-o-gram-premieres-at-newman-theater-in-kansas-city/" target="_blank" rel="noopener">Laugh-O-Gram Premiere - D23</a>
           <a class="source-btn" href="https://www.rta.ae/wps/portal/rta/ae/public-transport/Nol-Home" target="_blank" rel="noopener">RTA Nol Card</a>
@@ -1389,7 +1396,7 @@
 
     <div class="media-column">
       <h3>Social Media</h3>
-      <p class="section-intro">Collected clips, visual experiments, and posts indexed by creator.</p>
+      <p class="section-intro">Saved clips and posts from around the web.</p>
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231478/01.mp4" controls playsinline preload="metadata"></video>
