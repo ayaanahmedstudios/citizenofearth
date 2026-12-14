@@ -1,4 +1,22 @@
 <!DOCTYPE html>
+
+<!--                                                          
+                                                                         
+,-.----.                                                                 
+\    /  \   __  ,-.   ,---.                                              
+|   :    |,' ,'/ /|  '   ,'\                       .--.--.    .--.--.    
+|   | .\ :'  | |' | /   /   |   ,---.     ,---.   /  /    '  /  /    '   
+.   : |: ||  |   ,'.   ; ,. :  /     \   /     \ |  :  /`./ |  :  /`./   
+|   |  \ :'  :  /  '   | |: : /    / '  /    /  ||  :  ;_   |  :  ;_     
+|   : .  ||  | '   '   | .; :.    ' /  .    ' / | \  \    `. \  \    `.  
+:     |`-';  : |   |   :    |'   ; :__ '   ;   /|  `----.   \ `----.   \ 
+:   : :   |  , ;    \   \  / '   | '.'|'   |  / | /  /`--'  //  /`--'  / 
+|   | :    ---'      `----'  |   :    :|   :    |'--'.     /'--'.     /  
+`---'.|                       \   \  /  \   \  /   `--'---'   `--'---'   
+  `---`                        `----'    `----'                          
+                                                                         
+This ASCII was inspired by our gdworkshop.space website :)
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -11,7 +29,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/SplitText.min.js"></script>
 
 <style>
-  /* fonts & variables */
+  /* fonts */
   @font-face {
     font-family: "Departure Mono";
     src: url("fonts/DepartureMono-Regular.otf") format("opentype");
@@ -62,7 +80,7 @@
     flex-direction: column;
   }
 
-  /* title screen & globe */
+  /* title screen & globe animation */
   #globe-intro {
     position: fixed;
     inset: 0;
@@ -222,7 +240,7 @@
     padding-bottom: 6px;
   }
 
-  /* header & clocks */
+  /* header & world clocks */
   .col-toggle {
     display: none;
   }
@@ -407,7 +425,7 @@
     text-transform: uppercase;
   }
 
-  /* entry media */
+  /* entries media */
   .pdf {
     width: 100%;
     max-width: 640px;
@@ -448,7 +466,7 @@
     opacity: 0.85;
   }
 
-  /* right columns */
+  /* right half columns */
   .sidebar,
   .media-column,
   .about-column {
@@ -506,7 +524,7 @@
     display: block;
   }
 
-  /* social dump cards */
+  /* social dump container cards */
   .social-card {
     margin-bottom: 22px;
     border: var(--stroke) solid var(--fg);
@@ -580,7 +598,6 @@
     margin: 0 0 12px 0;
   }
 
-  /* responsive */
   @media (max-width: 1200px) {
     .roll-layout { overflow-x: auto; }
     .log { flex: 0 0 540px; min-width: 540px; }
@@ -653,11 +670,11 @@
   <!-- entries column -->
   <div class="log">
     <div class="entry">
-      <p><b>14th September 2026</b></p>
-      <h2>Introduction Presentation</h2>
-      <p>First day of Workshop 1, I gave my intro presentation which I created over the last few days. The introduction made me think about what ideas I had been listing down and thinking about over the last few months. I kept a note on my phone titled &lsquo;Project Ideas&rsquo; since at least February just because I was worried I wouldn&rsquo;t be able to pull out a candid idea if I needed one, and now I turned those ideas into a more tangible explanation in the introduction. It also gave me an opportunity to show some of my photography :P</p>
+      <p><b>14th September 2026</b></p> <!-- date -->
+      <h2>Introduction Presentation</h2> <!-- heading -->
+      <p>First day of Workshop 1, I gave my intro presentation which I created over the last few days. The introduction made me think about what ideas I had been listing down and thinking about over the last few months. I kept a note on my phone titled &lsquo;Project Ideas&rsquo; since at least February just because I was worried I wouldn&rsquo;t be able to pull out a candid idea if I needed one, and now I turned those ideas into a more tangible explanation in the introduction. It also gave me an opportunity to show some of my photography :P</p> <!-- entry paragraph -->
       <div class="pdf">
-        <iframe src="media/Introduction_Ayaan%20Ahmed.pdf" title="Introduction - Ayaan Ahmed"></iframe>
+        <iframe src="media/Introduction_Ayaan%20Ahmed.pdf" title="Introduction - Ayaan Ahmed"></iframe> <!-- pdf container -->
       </div>
     </div>
 
@@ -665,7 +682,7 @@
       <p><b>21st September 2026</b></p>
       <h2>Collective Research Proposal v1</h2>
       <p>v1 of the research proposal, I used numerous ideas I had dotted down over the months to compress them into three main ideas I felt captured the same themes I felt. In v1 I created one primary element that my peers &amp; profs said they liked: the icons. The icons came from me asking my mom and sister what those words feel like in symbols and they really worked out in a sort of system.</p>
-      <div class="image-row">
+      <div class="image-row"> <!-- image container -->
         <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1791168412/V1_1.jpg" alt="proposal image">
         <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1791168243/V1_2.jpg" alt="proposal image">
         <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1791168414/V1_3.jpg" alt="proposal image">
@@ -1064,40 +1081,40 @@
         <h3>Sources</h3>
         <p class="section-intro">Readings, articles, and references.</p>
         <div class="source-btn-list">
-          <a class="source-btn" href="https://en.wikipedia.org/wiki/List_of_generic_and_genericized_trademarks" target="_blank" rel="noopener">Generic and Genericized Trademarks - Wikipedia</a>
-          <a class="source-btn" href="https://www.washingtonpost.com/entertainment/books/cabinets-of-curiosities-delves-into-the-history-of-collectors-and-their-stunning-strange-acquisitions/2019/10/23/bfc15246-f0f5-11e9-8693-f487e46784aa_story.html" target="_blank" rel="noopener">Cabinets of Curiosities - Washington Post</a>
-          <a class="source-btn" href="https://www.goodreads.com/book/show/1114823.Heritage_of_Our_Times" target="_blank" rel="noopener">Heritage of Our Times - Goodreads</a>
-          <a class="source-btn" href="https://www.penguinrandomhouse.ca/books/408970/cabinets-of-curiosities-by-patrick-mauries/9780500515945" target="_blank" rel="noopener">Cabinets of Curiosities - Penguin Random House</a>
-          <a class="source-btn" href="https://books.google.ca/books/about/Unexplained_Happenings.html?id=isUwvgAACAAJ&amp;source=kp_book_description&amp;redir_esc=y" target="_blank" rel="noopener">Unexplained Happenings - Google Books</a>
-          <a class="source-btn" href="https://cus.ubt-uni.net/wp-content/uploads/2024/11/Kevin-Lynch-The-Image-of-the-City.pdf" target="_blank" rel="noopener">Kevin Lynch: The Image of the City</a>
-          <a class="source-btn" href="https://en.wikipedia.org/wiki/The_Scout_Mindset" target="_blank" rel="noopener">Julia Galef: The Scout Mindset</a>
-          <a class="source-btn" href="https://upload.wikimedia.org/wikipedia/commons/1/1f/Cosmic_Calendar_%28extended_by_%22The_Final_Second%22%29.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=original" target="_blank" rel="noopener">Cosmic Calendar Extended by The Final Second</a>
+          <a class="source-btn" href="https://en.wikipedia.org/wiki/List_of_generic_and_genericized_trademarks" target="_blank">Generic and Genericized Trademarks - Wikipedia</a>
+          <a class="source-btn" href="https://www.washingtonpost.com/entertainment/books/cabinets-of-curiosities-delves-into-the-history-of-collectors-and-their-stunning-strange-acquisitions/2019/10/23/bfc15246-f0f5-11e9-8693-f487e46784aa_story.html" target="_blank">Cabinets of Curiosities - Washington Post</a>
+          <a class="source-btn" href="https://www.goodreads.com/book/show/1114823.Heritage_of_Our_Times" target="_blank">Heritage of Our Times - Goodreads</a>
+          <a class="source-btn" href="https://www.penguinrandomhouse.ca/books/408970/cabinets-of-curiosities-by-patrick-mauries/9780500515945" target="_blank">Cabinets of Curiosities - Penguin Random House</a>
+          <a class="source-btn" href="https://books.google.ca/books/about/Unexplained_Happenings.html?id=isUwvgAACAAJ&amp;source=kp_book_description&amp;redir_esc=y" target="_blank">Unexplained Happenings - Google Books</a>
+          <a class="source-btn" href="https://cus.ubt-uni.net/wp-content/uploads/2024/11/Kevin-Lynch-The-Image-of-the-City.pdf" target="_blank">Kevin Lynch: The Image of the City</a>
+          <a class="source-btn" href="https://en.wikipedia.org/wiki/The_Scout_Mindset" target="_blank">Julia Galef: The Scout Mindset</a>
+          <a class="source-btn" href="https://upload.wikimedia.org/wikipedia/commons/1/1f/Cosmic_Calendar_%28extended_by_%22The_Final_Second%22%29.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=original" target="_blank">Cosmic Calendar Extended by The Final Second</a>
           <span class="source-item-text">Constructed Photography</span>
           <span class="source-item-text">Richard Koenig</span>
-          <a class="source-btn" href="https://en.wikipedia.org/wiki/Third_culture_kid" target="_blank" rel="noopener">Third Culture Kid - Wikipedia</a>
-          <a class="source-btn" href="https://www.behance.net/gallery/32885307/Home-Is-Where?tracking_source=search_projects%7Cthird+culture+kid&amp;l=0" target="_blank" rel="noopener">Home Is Where - Behance</a>
-          <a class="source-btn" href="https://www.britannica.com/place/Ottoman-Empire" target="_blank" rel="noopener">Ottoman Empire - Britannica</a>
-          <a class="source-btn" href="https://www.science.org/doi/10.1126/science.aaf170" target="_blank" rel="noopener">Science Journal Publication</a>
-          <a class="source-btn" href="https://github.com/vitalyu/ProjectorVideoMappingWeb" target="_blank" rel="noopener">ProjectorVideoMappingWeb - GitHub</a>
-          <a class="source-btn" href="https://map.club/" target="_blank" rel="noopener">map.club</a>
-          <a class="source-btn" href="https://mapmapteam.github.io/en/" target="_blank" rel="noopener">MapMap</a>
-          <a class="source-btn" href="https://www.heavym.net/free-projection-mapping-software/" target="_blank" rel="noopener">HeavyM Free Projection Mapping Software</a>
-          <a class="source-btn" href="https://lm3x.com/blog/free-projection-mapping-software/" target="_blank" rel="noopener">LM3X Free Projection Mapping Software</a>
-          <a class="source-btn" href="https://ossia.io/projection-mapping.html" target="_blank" rel="noopener">ossia score Projection Mapping</a>
-          <a class="source-btn" href="https://4mapper.com/blog/post/best-free-projection-mapping-software" target="_blank" rel="noopener">4Mapper Best Free Projection Mapping Software</a>
-          <a class="source-btn" href="https://www.digitalprojection.com/en/news/digital-projection-releases-free-projector-simulator-software/" target="_blank" rel="noopener">Digital Projection Simulator Software</a>
-          <a class="source-btn" href="https://projectionmapping.app/blog/free-projection-mapping-software.html" target="_blank" rel="noopener">ProjectionMapping.app Free Software</a>
-          <a class="source-btn" href="https://4mapper.com/browser-based-projection-mapping/" target="_blank" rel="noopener">4Mapper Browser-Based Projection Mapping</a>
-          <a class="source-btn" href="https://beautifulengine.com/phosphene/projection-mapping/" target="_blank" rel="noopener">Phosphene Projection Mapping</a>
-          <a class="source-btn" href="https://www.heavym.net/?pp=env" target="_blank" rel="noopener">HeavyM</a>
-          <a class="source-btn" href="https://projectionwizard.org/" target="_blank" rel="noopener">Projection Wizard</a>
-          <a class="source-btn" href="https://www.getvjstudio.com/use-cases/video-mapping" target="_blank" rel="noopener">VJStudio Video Mapping</a>
-          <a class="source-btn" href="https://phosphorfx.com/free-projection-mapping-software/" target="_blank" rel="noopener">PhosphorFX Free Projection Mapping Software</a>
-          <a class="source-btn" href="https://pixelmaponline.com/apps/project/" target="_blank" rel="noopener">PixelMap Online</a>
-          <a class="source-btn" href="https://www.lumabox.com/" target="_blank" rel="noopener">LumaBox</a>
-          <a class="source-btn" href="https://phosphorfx.com/guides/projection-mapping/" target="_blank" rel="noopener">PhosphorFX Projection Mapping Guide</a>
-          <a class="source-btn" href="https://freemapper.app/" target="_blank" rel="noopener">FreeMapper</a>
-          <a class="source-btn" href="https://projectorshow.com/guides/free-projection-mapping-software/" target="_blank" rel="noopener">ProjectorShow Free Projection Mapping Software</a>
+          <a class="source-btn" href="https://en.wikipedia.org/wiki/Third_culture_kid" target="_blank">Third Culture Kid - Wikipedia</a>
+          <a class="source-btn" href="https://www.behance.net/gallery/32885307/Home-Is-Where?tracking_source=search_projects%7Cthird+culture+kid&amp;l=0" target="_blank">Home Is Where - Behance</a>
+          <a class="source-btn" href="https://www.britannica.com/place/Ottoman-Empire" target="_blank">Ottoman Empire - Britannica</a>
+          <a class="source-btn" href="https://www.science.org/doi/10.1126/science.aaf170" target="_blank">Science Journal Publication</a>
+          <a class="source-btn" href="https://github.com/vitalyu/ProjectorVideoMappingWeb" target="_blank">ProjectorVideoMappingWeb - GitHub</a>
+          <a class="source-btn" href="https://map.club/" target="_blank">map.club</a>
+          <a class="source-btn" href="https://mapmapteam.github.io/en/" target="_blank">MapMap</a>
+          <a class="source-btn" href="https://www.heavym.net/free-projection-mapping-software/" target="_blank">HeavyM Free Projection Mapping Software</a>
+          <a class="source-btn" href="https://lm3x.com/blog/free-projection-mapping-software/" target="_blank">LM3X Free Projection Mapping Software</a>
+          <a class="source-btn" href="https://ossia.io/projection-mapping.html" target="_blank">ossia score Projection Mapping</a>
+          <a class="source-btn" href="https://4mapper.com/blog/post/best-free-projection-mapping-software" target="_blank">4Mapper Best Free Projection Mapping Software</a>
+          <a class="source-btn" href="https://www.digitalprojection.com/en/news/digital-projection-releases-free-projector-simulator-software/" target="_blank">Digital Projection Simulator Software</a>
+          <a class="source-btn" href="https://projectionmapping.app/blog/free-projection-mapping-software.html" target="_blank">ProjectionMapping.app Free Software</a>
+          <a class="source-btn" href="https://4mapper.com/browser-based-projection-mapping/" target="_blank">4Mapper Browser-Based Projection Mapping</a>
+          <a class="source-btn" href="https://beautifulengine.com/phosphene/projection-mapping/" target="_blank">Phosphene Projection Mapping</a>
+          <a class="source-btn" href="https://www.heavym.net/?pp=env" target="_blank">HeavyM</a>
+          <a class="source-btn" href="https://projectionwizard.org/" target="_blank">Projection Wizard</a>
+          <a class="source-btn" href="https://www.getvjstudio.com/use-cases/video-mapping" target="_blank">VJStudio Video Mapping</a>
+          <a class="source-btn" href="https://phosphorfx.com/free-projection-mapping-software/" target="_blank">PhosphorFX Free Projection Mapping Software</a>
+          <a class="source-btn" href="https://pixelmaponline.com/apps/project/" target="_blank">PixelMap Online</a>
+          <a class="source-btn" href="https://www.lumabox.com/" target="_blank">LumaBox</a>
+          <a class="source-btn" href="https://phosphorfx.com/guides/projection-mapping/" target="_blank">PhosphorFX Projection Mapping Guide</a>
+          <a class="source-btn" href="https://freemapper.app/" target="_blank">FreeMapper</a>
+          <a class="source-btn" href="https://projectorshow.com/guides/free-projection-mapping-software/" target="_blank">ProjectorShow Free Projection Mapping Software</a>
         </div>
       </div>
 
@@ -1106,35 +1123,35 @@
         <p class="section-intro">Things I came by that visually inspired me.</p>
         <div class="source-btn-list">
           <span class="source-item-text">Ripley's Believe It or Not Oddities</span>
-          <a class="source-btn" href="https://monitor-the-situation.com/eastern-europe" target="_blank" rel="noopener">Monitor the Situation: Eastern Europe</a>
-          <a class="source-btn" href="https://www.thegitcity.com/" target="_blank" rel="noopener">The Git City</a>
-          <a class="source-btn" href="https://globe.gl/example/world-population/" target="_blank" rel="noopener">Globe.gl: World Population</a>
-          <a class="source-btn" href="https://globe.gl/example/satellites/" target="_blank" rel="noopener">Globe.gl: Satellites</a>
-          <a class="source-btn" href="https://globe.gl/example/airline-routes/us-international-outbound.html" target="_blank" rel="noopener">Globe.gl: Airline Routes</a>
-          <a class="source-btn" href="https://stuffin-space.vader.zone/?intldes=1976-008G" target="_blank" rel="noopener">Stuff in Space</a>
-          <a class="source-btn" href="https://thetruesize.com/" target="_blank" rel="noopener">The True Size Of ...</a>
-          <a class="source-btn" href="https://2050.earth/" target="_blank" rel="noopener">Earth 2050</a>
-          <a class="source-btn" href="https://basetoolbox.com/geojson-globe-viewer/" target="_blank" rel="noopener">GeoJSON Globe Viewer</a>
-          <a class="source-btn" href="https://wplace.live/" target="_blank" rel="noopener">wplace.live</a>
-          <a class="source-btn" href="https://journey.world/" target="_blank" rel="noopener">Journey World</a>
-          <a class="source-btn" href="https://pgavdestinations.com/" target="_blank" rel="noopener">PGAV Destinations</a>
-          <a class="source-btn" href="https://www.indepthcine.com/videos/ozu" target="_blank" rel="noopener">In Depth Cine: Yasujiro Ozu</a>
-          <a class="source-btn" href="https://www.newyorker.com/books/page-turner/here-then-and-now-richard-mcguire" target="_blank" rel="noopener">The New Yorker: Richard McGuire's 'Here'</a>
-          <a class="source-btn" href="https://www.theguardian.com/books/2014/dec/17/chris-ware-here-richard-mcguire-review-graphic-novel" target="_blank" rel="noopener">The Guardian: 'Here' Graphic Novel Review</a>
-          <a class="source-btn" href="https://www.youtube.com/watch?v=I_id-SkGU2k" target="_blank" rel="noopener">YouTube: 'Here' Adaptation Preview</a>
-          <a class="source-btn" href="https://www.ea.com/games/simcity/simcity-buildit" target="_blank" rel="noopener">SimCity BuildIt</a>
+          <a class="source-btn" href="https://monitor-the-situation.com/eastern-europe" target="_blank">Monitor the Situation: Eastern Europe</a>
+          <a class="source-btn" href="https://www.thegitcity.com/" target="_blank">The Git City</a>
+          <a class="source-btn" href="https://globe.gl/example/world-population/" target="_blank">Globe.gl: World Population</a>
+          <a class="source-btn" href="https://globe.gl/example/satellites/" target="_blank">Globe.gl: Satellites</a>
+          <a class="source-btn" href="https://globe.gl/example/airline-routes/us-international-outbound.html" target="_blank">Globe.gl: Airline Routes</a>
+          <a class="source-btn" href="https://stuffin-space.vader.zone/?intldes=1976-008G" target="_blank">Stuff in Space</a>
+          <a class="source-btn" href="https://thetruesize.com/" target="_blank">The True Size Of ...</a>
+          <a class="source-btn" href="https://2050.earth/" target="_blank">Earth 2050</a>
+          <a class="source-btn" href="https://basetoolbox.com/geojson-globe-viewer/" target="_blank">GeoJSON Globe Viewer</a>
+          <a class="source-btn" href="https://wplace.live/" target="_blank">wplace.live</a>
+          <a class="source-btn" href="https://journey.world/" target="_blank">Journey World</a>
+          <a class="source-btn" href="https://pgavdestinations.com/" target="_blank">PGAV Destinations</a>
+          <a class="source-btn" href="https://www.indepthcine.com/videos/ozu" target="_blank">In Depth Cine: Yasujiro Ozu</a>
+          <a class="source-btn" href="https://www.newyorker.com/books/page-turner/here-then-and-now-richard-mcguire" target="_blank">The New Yorker: Richard McGuire's 'Here'</a>
+          <a class="source-btn" href="https://www.theguardian.com/books/2014/dec/17/chris-ware-here-richard-mcguire-review-graphic-novel" target="_blank">The Guardian: 'Here' Graphic Novel Review</a>
+          <a class="source-btn" href="https://www.youtube.com/watch?v=I_id-SkGU2k" target="_blank">YouTube: 'Here' Adaptation Preview</a>
+          <a class="source-btn" href="https://www.ea.com/games/simcity/simcity-buildit" target="_blank">SimCity BuildIt</a>
           <span class="source-item-text">Cities: Skylines</span>
           <span class="source-item-text">The Life of Chuck Carl Sagan Cosmic Calendar</span>
           <span class="source-item-text">John Stezaker photography</span>
           <span class="source-item-text">Jerry Uelsmann photography</span>
           <span class="source-item-text">Matthias Jung</span>
-          <a class="source-btn" href="https://the-brandidentity.com/project/the-edit-five-projects-including-sthuthi-rameshs-modular-identity-for-the-south-asia-gallery" target="_blank" rel="noopener">Multicultural Brand Identity</a>
-          <a class="source-btn" href="https://www.architecturebyari.com/diaspora-digest?currency=CAD" target="_blank" rel="noopener">Diaspora Digest</a>
+          <a class="source-btn" href="https://the-brandidentity.com/project/the-edit-five-projects-including-sthuthi-rameshs-modular-identity-for-the-south-asia-gallery" target="_blank">Multicultural Brand Identity</a>
+          <a class="source-btn" href="https://www.architecturebyari.com/diaspora-digest?currency=CAD" target="_blank">Diaspora Digest</a>
           <span class="source-item-text">Intro Sequence to Tulsa King S1</span>
           <span class="source-item-text">John Cage Mycology of Mushrooms</span>
-          <a class="source-btn" href="https://eyecannndy.com/technique/photography" target="_blank" rel="noopener">EyeCandy Photography Technique</a>
-          <a class="source-btn" href="https://www.behance.net/search/projects/third%20culture%20kid" target="_blank" rel="noopener">Behance: Third Culture Kid Projects</a>
-          <a class="source-btn" href="https://www.christinerasmussenart.com/portfolio" target="_blank" rel="noopener">Christine Rasmussen Portfolio</a>
+          <a class="source-btn" href="https://eyecannndy.com/technique/photography" target="_blank">EyeCandy Photography Technique</a>
+          <a class="source-btn" href="https://www.behance.net/search/projects/third%20culture%20kid" target="_blank">Behance: Third Culture Kid Projects</a>
+          <a class="source-btn" href="https://www.christinerasmussenart.com/portfolio" target="_blank">Christine Rasmussen Portfolio</a>
         </div>
       </div>
 
@@ -1256,7 +1273,7 @@
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231478/01.mp4" controls playsinline preload="metadata"></video>
-        <a class="social-meta" href="https://www.instagram.com/p/De1tHvRxThl/" target="_blank" rel="noopener">
+        <a class="social-meta" href="https://www.instagram.com/p/De1tHvRxThl/" target="_blank">
           <div class="social-user">@meta_arcstudio</div>
           <div class="social-desc">Window Perspectives</div>
         </a>
@@ -1264,7 +1281,7 @@
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231552/02.mp4" controls playsinline preload="metadata"></video>
-        <a class="social-meta" href="https://www.instagram.com/p/DejfWKItO4l/" target="_blank" rel="noopener">
+        <a class="social-meta" href="https://www.instagram.com/p/DejfWKItO4l/" target="_blank">
           <div class="social-user">@dfifty</div>
           <div class="social-desc">Projection Mapping</div>
         </a>
@@ -1272,7 +1289,7 @@
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231573/03.mp4" controls playsinline preload="metadata"></video>
-        <a class="social-meta" href="https://www.instagram.com/p/DgmJ5hXOgkP/" target="_blank" rel="noopener">
+        <a class="social-meta" href="https://www.instagram.com/p/DgmJ5hXOgkP/" target="_blank">
           <div class="social-user">@mkoki</div>
           <div class="social-desc">Contrasting Old Computers &amp; Nature</div>
         </a>
@@ -1280,7 +1297,7 @@
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231483/04.mp4" controls playsinline preload="metadata"></video>
-        <a class="social-meta" href="https://www.instagram.com/p/Dggi2MckdWX/" target="_blank" rel="noopener">
+        <a class="social-meta" href="https://www.instagram.com/p/Dggi2MckdWX/" target="_blank">
           <div class="social-user">@dfrobot_official</div>
           <div class="social-desc">Physical Morphing Screens</div>
         </a>
@@ -1288,15 +1305,15 @@
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231557/05.mp4" controls playsinline preload="metadata"></video>
-        <a class="social-meta" href="https://www.instagram.com/p/Dd9cJEsh5Rs/" target="_blank" rel="noopener">
+        <a class="social-meta" href="https://www.instagram.com/p/Dd9cJEsh5Rs/" target="_blank">
           <div class="social-user">@jjimmyduck</div>
           <div class="social-desc">Relating to Living Abroad</div>
         </a>
       </div>
 
       <div class="social-card">
-        <div class="social-link-placeholder"><a href="https://www.instagram.com/p/DfIf30EEeV7/?img_index=1" target="_blank" rel="noopener">Open Post &nearr;</a></div>
-        <a class="social-meta" href="https://www.instagram.com/p/DfIf30EEeV7/?img_index=1" target="_blank" rel="noopener">
+        <div class="social-link-placeholder"><a href="https://www.instagram.com/p/DfIf30EEeV7/?img_index=1" target="_blank">Open Post &nearr;</a></div>
+        <a class="social-meta" href="https://www.instagram.com/p/DfIf30EEeV7/?img_index=1" target="_blank">
           <div class="social-user">@posh.vip</div>
           <div class="social-desc">Accidental Poems on Wikipedia</div>
         </a>
@@ -1304,7 +1321,7 @@
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231490/07.mp4" controls playsinline preload="metadata"></video>
-        <a class="social-meta" href="https://www.instagram.com/p/DcBoSknNboT/" target="_blank" rel="noopener">
+        <a class="social-meta" href="https://www.instagram.com/p/DcBoSknNboT/" target="_blank">
           <div class="social-user">@adityarajee</div>
           <div class="social-desc">Masking in Everyday Spaces</div>
         </a>
@@ -1312,7 +1329,7 @@
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231495/08.mp4" controls playsinline preload="metadata"></video>
-        <a class="social-meta" href="https://www.instagram.com/p/DfYh36ThSL8/" target="_blank" rel="noopener">
+        <a class="social-meta" href="https://www.instagram.com/p/DfYh36ThSL8/" target="_blank">
           <div class="social-user">@jpgoncalvesart</div>
           <div class="social-desc">Creating Art out of Shadows</div>
         </a>
@@ -1320,7 +1337,7 @@
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231500/09.mp4" controls playsinline preload="metadata"></video>
-        <a class="social-meta" href="https://www.instagram.com/p/DdurfD7oNEW/" target="_blank" rel="noopener">
+        <a class="social-meta" href="https://www.instagram.com/p/DdurfD7oNEW/" target="_blank">
           <div class="social-user">@my_kel12</div>
           <div class="social-desc">Creating Structures out of Everyday Objects</div>
         </a>
@@ -1328,7 +1345,7 @@
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231505/10.mp4" controls playsinline preload="metadata"></video>
-        <a class="social-meta" href="https://www.instagram.com/p/DfaMbIjxO3J/" target="_blank" rel="noopener">
+        <a class="social-meta" href="https://www.instagram.com/p/DfaMbIjxO3J/" target="_blank">
           <div class="social-user">@adventure_pocket</div>
           <div class="social-desc">Mug Sculpted to Create Shapes</div>
         </a>
@@ -1336,7 +1353,7 @@
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231526/11.mp4" controls playsinline preload="metadata"></video>
-        <a class="social-meta" href="https://www.instagram.com/p/DeSMFCrCLmA/" target="_blank" rel="noopener">
+        <a class="social-meta" href="https://www.instagram.com/p/DeSMFCrCLmA/" target="_blank">
           <div class="social-user">@hannah_spector</div>
           <div class="social-desc">Subverting Expectations</div>
         </a>
@@ -1344,7 +1361,7 @@
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231562/12.mp4" controls playsinline preload="metadata"></video>
-        <a class="social-meta" href="https://www.instagram.com/p/DdRY9ucTES_/" target="_blank" rel="noopener">
+        <a class="social-meta" href="https://www.instagram.com/p/DdRY9ucTES_/" target="_blank">
           <div class="social-user">@chedilkm</div>
           <div class="social-desc">Finger Portals to Animated Worlds</div>
         </a>
@@ -1352,7 +1369,7 @@
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231531/13.mp4" controls playsinline preload="metadata"></video>
-        <a class="social-meta" href="https://www.instagram.com/p/DcQPeSANR3w/" target="_blank" rel="noopener">
+        <a class="social-meta" href="https://www.instagram.com/p/DcQPeSANR3w/" target="_blank">
           <div class="social-user">@vladsgn</div>
           <div class="social-desc">Masking Reality</div>
         </a>
@@ -1360,7 +1377,7 @@
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231594/14.mp4" controls playsinline preload="metadata"></video>
-        <a class="social-meta" href="https://www.instagram.com/p/DaStU6nJjbj/" target="_blank" rel="noopener">
+        <a class="social-meta" href="https://www.instagram.com/p/DaStU6nJjbj/" target="_blank">
           <div class="social-user">@lifeofyanqing</div>
           <div class="social-desc">Song about Numerous Relatable Topics</div>
         </a>
@@ -1368,7 +1385,7 @@
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231610/15.mp4" controls playsinline preload="metadata"></video>
-        <a class="social-meta" href="https://www.instagram.com/p/DdHQIinuzGd/" target="_blank" rel="noopener">
+        <a class="social-meta" href="https://www.instagram.com/p/DdHQIinuzGd/" target="_blank">
           <div class="social-user">@kynkmedia</div>
           <div class="social-desc">Ad Juxtaposing Multicultural Elements in NYC</div>
         </a>
@@ -1376,7 +1393,7 @@
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231536/16.mp4" controls playsinline preload="metadata"></video>
-        <a class="social-meta" href="https://www.instagram.com/p/DWoVa4iiFnl/" target="_blank" rel="noopener">
+        <a class="social-meta" href="https://www.instagram.com/p/DWoVa4iiFnl/" target="_blank">
           <div class="social-user">@cromiadesign</div>
           <div class="social-desc">Fonts created by Foods</div>
         </a>
@@ -1384,7 +1401,7 @@
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231578/17.mp4" controls playsinline preload="metadata"></video>
-        <a class="social-meta" href="https://www.instagram.com/reels/DX88LnVoWZe/" target="_blank" rel="noopener">
+        <a class="social-meta" href="https://www.instagram.com/reels/DX88LnVoWZe/" target="_blank">
           <div class="social-user">@filmska_galaksija</div>
           <div class="social-desc">Life of Chuck Clip about Cosmic Calendar</div>
         </a>
@@ -1392,7 +1409,7 @@
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231567/18.mp4" controls playsinline preload="metadata"></video>
-        <a class="social-meta" href="https://www.instagram.com/reels/DeuMDi0S8p7/" target="_blank" rel="noopener">
+        <a class="social-meta" href="https://www.instagram.com/reels/DeuMDi0S8p7/" target="_blank">
           <div class="social-user">@jamtuna</div>
           <div class="social-desc">Photographing a Similar Subject</div>
         </a>
@@ -1400,7 +1417,7 @@
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231588/19.mp4" controls playsinline preload="metadata"></video>
-        <a class="social-meta" href="https://www.instagram.com/reels/DYmp8f3tCpk/" target="_blank" rel="noopener">
+        <a class="social-meta" href="https://www.instagram.com/reels/DYmp8f3tCpk/" target="_blank">
           <div class="social-user">@endritmark</div>
           <div class="social-desc">Drawing based on Perspective</div>
         </a>
@@ -1408,7 +1425,7 @@
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231583/20.mp4" controls playsinline preload="metadata"></video>
-        <a class="social-meta" href="https://www.instagram.com/reels/DXFcAL4AZH3/" target="_blank" rel="noopener">
+        <a class="social-meta" href="https://www.instagram.com/reels/DXFcAL4AZH3/" target="_blank">
           <div class="social-user">@upcycled_vintage_art</div>
           <div class="social-desc">Overlapping Star Wars on Nature Paintings</div>
         </a>
@@ -1416,7 +1433,7 @@
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231510/21.mp4" controls playsinline preload="metadata"></video>
-        <a class="social-meta" href="https://www.instagram.com/reels/DUq0dUqjSgl/" target="_blank" rel="noopener">
+        <a class="social-meta" href="https://www.instagram.com/reels/DUq0dUqjSgl/" target="_blank">
           <div class="social-user">@_.mxazz._</div>
           <div class="social-desc">Masking around a Telephone Wire</div>
         </a>
@@ -1424,7 +1441,7 @@
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231546/22.mp4" controls playsinline preload="metadata"></video>
-        <a class="social-meta" href="https://www.youtube.com/shorts/sVk0djkz7_w" target="_blank" rel="noopener">
+        <a class="social-meta" href="https://www.youtube.com/shorts/sVk0djkz7_w" target="_blank">
           <div class="social-user">@wolf_gang.animation</div>
           <div class="social-desc">Jackie Chan IKEA Manual</div>
         </a>
@@ -1432,7 +1449,7 @@
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231541/23.mp4" controls playsinline preload="metadata"></video>
-        <a class="social-meta" href="https://www.instagram.com/reels/DfKzIENuzTr/" target="_blank" rel="noopener">
+        <a class="social-meta" href="https://www.instagram.com/reels/DfKzIENuzTr/" target="_blank">
           <div class="social-user">@yo.itsadil</div>
           <div class="social-desc">Glasses Portals to Animated Worlds</div>
         </a>
@@ -1440,7 +1457,7 @@
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231604/24.mp4" controls playsinline preload="metadata"></video>
-        <a class="social-meta" href="https://www.instagram.com/reels/DdX4sZ_P35G/" target="_blank" rel="noopener">
+        <a class="social-meta" href="https://www.instagram.com/reels/DdX4sZ_P35G/" target="_blank">
           <div class="social-user">@istpexpat</div>
           <div class="social-desc">Exhibition on Oddly Specific Feelings</div>
         </a>
@@ -1448,31 +1465,31 @@
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231516/25.mp4" controls playsinline preload="metadata"></video>
-        <a class="social-meta" href="https://www.instagram.com/reels/DSIpom3iGDv/" target="_blank" rel="noopener">
+        <a class="social-meta" href="https://www.instagram.com/reels/DSIpom3iGDv/" target="_blank">
           <div class="social-user">@mad_mapper</div>
           <div class="social-desc">Projection Mapping</div>
         </a>
       </div>
 
       <div class="social-card">
-        <div class="social-link-placeholder"><a href="https://www.youtube.com/watch?v=P--GUXoDCHQ" target="_blank" rel="noopener">Open Post &nearr;</a></div>
-        <a class="social-meta" href="https://www.youtube.com/watch?v=P--GUXoDCHQ" target="_blank" rel="noopener">
+        <div class="social-link-placeholder"><a href="https://www.youtube.com/watch?v=P--GUXoDCHQ" target="_blank">Open Post &nearr;</a></div>
+        <a class="social-meta" href="https://www.youtube.com/watch?v=P--GUXoDCHQ" target="_blank">
           <div class="social-user">@dailydoseofinternet</div>
           <div class="social-desc">Compilation of Unlikely Recorded Events</div>
         </a>
       </div>
 
       <div class="social-card">
-        <div class="social-link-placeholder"><a href="https://www.youtube.com/@0wnerpeace" target="_blank" rel="noopener">Open Post &nearr;</a></div>
-        <a class="social-meta" href="https://www.youtube.com/@0wnerpeace" target="_blank" rel="noopener">
+        <div class="social-link-placeholder"><a href="https://www.youtube.com/@0wnerpeace" target="_blank">Open Post &nearr;</a></div>
+        <a class="social-meta" href="https://www.youtube.com/@0wnerpeace" target="_blank">
           <div class="social-user">@0wnerpeace</div>
           <div class="social-desc">YouTube Channel built around Fun Facts</div>
         </a>
       </div>
 
       <div class="social-card">
-        <div class="social-link-placeholder"><a href="https://x.com/haritaseviyoruz/status/2113691932949877059" target="_blank" rel="noopener">Open Post &nearr;</a></div>
-        <a class="social-meta" href="https://x.com/haritaseviyoruz/status/2113691932949877059" target="_blank" rel="noopener">
+        <div class="social-link-placeholder"><a href="https://x.com/haritaseviyoruz/status/2113691932949877059" target="_blank">Open Post &nearr;</a></div>
+        <a class="social-meta" href="https://x.com/haritaseviyoruz/status/2113691932949877059" target="_blank">
           <div class="social-user">@haritaseviyoruz</div>
           <div class="social-desc">World Map of Every Eiffel Tower Replica</div>
         </a>
@@ -1480,7 +1497,7 @@
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231520/29.mp4" controls playsinline preload="metadata"></video>
-        <a class="social-meta" href="https://vt.tiktok.com/ZSGSsVadb/" target="_blank" rel="noopener">
+        <a class="social-meta" href="https://vt.tiktok.com/ZSGSsVadb/" target="_blank">
           <div class="social-user">@yespeaceyes</div>
           <div class="social-desc">Animating TTC Subway Station</div>
         </a>
@@ -1488,7 +1505,7 @@
 
       <div class="social-card">
         <video src="https://res.cloudinary.com/sgvlj0gl/video/upload/v1797231599/30.mp4" controls playsinline preload="metadata"></video>
-        <a class="social-meta" href="https://vt.tiktok.com/ZSGSG1AkY/" target="_blank" rel="noopener">
+        <a class="social-meta" href="https://vt.tiktok.com/ZSGSG1AkY/" target="_blank">
           <div class="social-user">@aguywithacamra</div>
           <div class="social-desc">Colour Isolating Photography</div>
         </a>
@@ -1504,25 +1521,25 @@
       <h4 class="about-subhead">Built With</h4>
 
       <div class="code-links">
-        <a class="code-btn" href="https://demos.gsap.com/demo/rolling-text/" target="_blank" rel="noopener">GSAP Rolling Text (SplitText)</a>
-        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/gradient/repeating-linear-gradient" target="_blank" rel="noopener">CSS repeating-linear-gradient (Timeline Ruler)</a>
-        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Drawing_shapes" target="_blank" rel="noopener">Canvas 2D &amp; Spherical Trig (3D Wireframe Globe)</a>
-        <a class="code-btn" href="https://www.transition.style/#out:circle:hesitate" target="_blank" rel="noopener">Transition.style (Circle Hesitate Wipe)</a>
-        <a class="code-btn" href="https://departuremono.com/" target="_blank" rel="noopener">Departure Mono (Display &amp; UI Font)</a>
-        <a class="code-btn" href="https://www.fontshare.com/pairs" target="_blank" rel="noopener">Fontshare Pairs &amp; Sentient Light (Body Font)</a>
-        <a class="code-btn" href="https://thingz.christinexia.com/" target="_blank" rel="noopener">Christine Xia (Column Layout Inspiration)</a>
-        <a class="code-btn" href="https://www.lemmi.no/p/the-unbreakable-kryptos-code" target="_blank" rel="noopener">Lemmino Kryptos (Grid Layout Inspiration)</a>
-        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/overflow-y" target="_blank" rel="noopener">CSS Flexbox &amp; overflow-y (Independent Column Scroll)</a>
-        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/:checked" target="_blank" rel="noopener">CSS :checked (Collapsible Columns)</a>
-        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat" target="_blank" rel="noopener">Intl.DateTimeFormat &amp; Canvas (World Clocks)</a>
-        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties" target="_blank" rel="noopener">CSS Custom Properties (Time-of-Day Theme)</a>
-        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/::selection" target="_blank" rel="noopener">CSS ::selection (Highlight Colour)</a>
-        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe" target="_blank" rel="noopener">HTML iframe (Embedded PDFs)</a>
-        <a class="code-btn" href="https://www.snapgram.io/instagram-reels-downloader/" target="_blank" rel="noopener">Snapgram (Instagram Reels Downloader)</a>
-        <a class="code-btn" href="https://docs.google.com/" target="_blank" rel="noopener">Google Docs (Process Writing)</a>
-        <a class="code-btn" href="https://sheets.google.com/" target="_blank" rel="noopener">Google Sheets (Media &amp; Link Index)</a>
-        <a class="code-btn" href="https://cloudinary.com/" target="_blank" rel="noopener">Cloudinary (Image &amp; Video Hosting)</a>
-        <a class="code-btn" href="https://github.com/" target="_blank" rel="noopener">GitHub Pages (Website Hosting)</a>
+        <a class="code-btn" href="https://demos.gsap.com/demo/rolling-text/" target="_blank">Split-Flap Text (GSAP)</a>
+        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/gradient/repeating-linear-gradient" target="_blank">Timeline Ruler (CSS Gradient)</a>
+        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Drawing_shapes" target="_blank">3D Wireframe Globe (HTML Canvas)</a>
+        <a class="code-btn" href="https://www.transition.style/#out:circle:hesitate" target="_blank">Circle Wipe Transition (Transition.style)</a>
+        <a class="code-btn" href="https://departuremono.com/" target="_blank">Departure Mono (Display Font)</a>
+        <a class="code-btn" href="https://www.fontshare.com/pairs" target="_blank">Sentient Light (Body Font)</a>
+        <a class="code-btn" href="https://thingz.christinexia.com/" target="_blank">Christine Xia (Column Inspiration)</a>
+        <a class="code-btn" href="https://www.lemmi.no/p/the-unbreakable-kryptos-code" target="_blank">Lemmino Kryptos (Grid Inspiration)</a>
+        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/overflow-y" target="_blank">Independent Column Scroll (CSS)</a>
+        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/:checked" target="_blank">Collapsible Columns (CSS)</a>
+        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat" target="_blank">Live World Clocks (JavaScript &amp; Canvas)</a>
+        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties" target="_blank">Time-of-Day Theme (CSS Variables)</a>
+        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/::selection" target="_blank">Text Highlight Colour (CSS)</a>
+        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe" target="_blank">Embedded PDFs (HTML iframe)</a>
+        <a class="code-btn" href="https://www.snapgram.io/instagram-reels-downloader/" target="_blank">Snapgram (Downloading Reels)</a>
+        <a class="code-btn" href="https://docs.google.com/" target="_blank">Google Docs (Writing Entries)</a>
+        <a class="code-btn" href="https://sheets.google.com/" target="_blank">Google Sheets (Organizing Media)</a>
+        <a class="code-btn" href="https://cloudinary.com/" target="_blank">Cloudinary (Image &amp; Video Hosting)</a>
+        <a class="code-btn" href="https://github.com/" target="_blank">GitHub (Website Hosting)</a>
       </div>
     </div>
   </div>
