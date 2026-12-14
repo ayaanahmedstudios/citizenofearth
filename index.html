@@ -29,7 +29,7 @@ This ASCII was inspired by our gdworkshop.space website :)
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/SplitText.min.js"></script>
 
 <style>
-  /* fonts */
+  /* fonts & variables */
   @font-face {
     font-family: "Departure Mono";
     src: url("fonts/DepartureMono-Regular.otf") format("opentype");
@@ -80,7 +80,7 @@ This ASCII was inspired by our gdworkshop.space website :)
     flex-direction: column;
   }
 
-  /* title screen & globe animation */
+  /* title screen & globe */
   #globe-intro {
     position: fixed;
     inset: 0;
@@ -250,7 +250,7 @@ This ASCII was inspired by our gdworkshop.space website :)
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 10px 28px;
+    padding: 10px 16px 10px 20px;
     background-color: var(--bg);
     color: var(--fg);
     border-bottom: var(--stroke) solid var(--fg);
@@ -351,6 +351,7 @@ This ASCII was inspired by our gdworkshop.space website :)
   }
 
   .log {
+    position: relative;
     flex: 1 1 50%;
     min-width: 0;
     height: 100%;
@@ -358,19 +359,20 @@ This ASCII was inspired by our gdworkshop.space website :)
     padding-left: 28px;
     padding-right: 32px;
     margin-left: 20px;
-    background-image:
-      linear-gradient(to right, var(--teal) var(--stroke), transparent var(--stroke)),
-      repeating-linear-gradient(
-        to bottom,
-        transparent 0px,
-        transparent calc(var(--baseline) - var(--stroke)),
-        var(--teal) calc(var(--baseline) - var(--stroke)),
-        var(--teal) var(--baseline)
-      );
-    background-position: left top, 0 0;
-    background-size: var(--stroke) 100%, 14px var(--baseline);
-    background-repeat: no-repeat, repeat-y;
-    background-attachment: scroll, local;
+  }
+
+  .timeline-ruler {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 14px;
+    border-left: var(--stroke) solid var(--teal);
+    pointer-events: none;
+  }
+
+  .timeline-tick {
+    height: var(--baseline);
+    border-bottom: var(--stroke) solid var(--teal);
   }
 
   .right-columns {
@@ -425,7 +427,7 @@ This ASCII was inspired by our gdworkshop.space website :)
     text-transform: uppercase;
   }
 
-  /* entries media */
+  /* entry media */
   .pdf {
     width: 100%;
     max-width: 640px;
@@ -466,7 +468,7 @@ This ASCII was inspired by our gdworkshop.space website :)
     opacity: 0.85;
   }
 
-  /* right half columns */
+  /* right columns */
   .sidebar,
   .media-column,
   .about-column {
@@ -506,6 +508,7 @@ This ASCII was inspired by our gdworkshop.space website :)
     padding: 6px 9px;
     border: var(--stroke) solid var(--fg);
     display: block;
+    text-wrap: pretty;
   }
 
   .source-btn:hover,
@@ -524,7 +527,7 @@ This ASCII was inspired by our gdworkshop.space website :)
     display: block;
   }
 
-  /* social dump container cards */
+  /* social dump cards */
   .social-card {
     margin-bottom: 22px;
     border: var(--stroke) solid var(--fg);
@@ -598,6 +601,7 @@ This ASCII was inspired by our gdworkshop.space website :)
     margin: 0 0 12px 0;
   }
 
+  /* responsive */
   @media (max-width: 1200px) {
     .roll-layout { overflow-x: auto; }
     .log { flex: 0 0 540px; min-width: 540px; }
@@ -606,7 +610,7 @@ This ASCII was inspired by our gdworkshop.space website :)
   }
 
   @media (max-width: 900px) {
-    .top-bar { padding: 10px 16px; }
+    .top-bar { padding: 10px 16px 10px 12px; }
     .log { flex: 0 0 360px; min-width: 360px; margin-left: 12px; padding-left: 24px; padding-right: 20px; }
     .semester-cut { margin-left: -24px; padding-left: 24px; }
     .sidebar, .media-column, .about-column { flex: 0 0 260px; min-width: 260px; }
@@ -669,12 +673,16 @@ This ASCII was inspired by our gdworkshop.space website :)
 
   <!-- entries column -->
   <div class="log">
+    <!-- timeline ruler -->
+    <div class="timeline-ruler" id="timeline-ruler" aria-hidden="true"></div>
+    <!-- end timeline ruler -->
+
     <div class="entry">
-      <p><b>14th September 2026</b></p> <!-- date -->
-      <h2>Introduction Presentation</h2> <!-- heading -->
-      <p>First day of Workshop 1, I gave my intro presentation which I created over the last few days. The introduction made me think about what ideas I had been listing down and thinking about over the last few months. I kept a note on my phone titled &lsquo;Project Ideas&rsquo; since at least February just because I was worried I wouldn&rsquo;t be able to pull out a candid idea if I needed one, and now I turned those ideas into a more tangible explanation in the introduction. It also gave me an opportunity to show some of my photography :P</p> <!-- entry paragraph -->
+      <p><b>14th September 2026</b></p>
+      <h2>Introduction Presentation</h2>
+      <p>First day of Workshop 1, I gave my intro presentation which I created over the last few days. The introduction made me think about what ideas I had been listing down and thinking about over the last few months. I kept a note on my phone titled &lsquo;Project Ideas&rsquo; since at least February just because I was worried I wouldn&rsquo;t be able to pull out a candid idea if I needed one, and now I turned those ideas into a more tangible explanation in the introduction. It also gave me an opportunity to show some of my photography :P</p>
       <div class="pdf">
-        <iframe src="media/Introduction_Ayaan%20Ahmed.pdf" title="Introduction - Ayaan Ahmed"></iframe> <!-- pdf container -->
+        <iframe src="media/Introduction_Ayaan%20Ahmed.pdf" title="Introduction - Ayaan Ahmed"></iframe>
       </div>
     </div>
 
@@ -682,7 +690,7 @@ This ASCII was inspired by our gdworkshop.space website :)
       <p><b>21st September 2026</b></p>
       <h2>Collective Research Proposal v1</h2>
       <p>v1 of the research proposal, I used numerous ideas I had dotted down over the months to compress them into three main ideas I felt captured the same themes I felt. In v1 I created one primary element that my peers &amp; profs said they liked: the icons. The icons came from me asking my mom and sister what those words feel like in symbols and they really worked out in a sort of system.</p>
-      <div class="image-row"> <!-- image container -->
+      <div class="image-row">
         <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1791168412/V1_1.jpg" alt="proposal image">
         <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1791168243/V1_2.jpg" alt="proposal image">
         <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1791168414/V1_3.jpg" alt="proposal image">
@@ -1081,13 +1089,13 @@ This ASCII was inspired by our gdworkshop.space website :)
         <h3>Sources</h3>
         <p class="section-intro">Readings, articles, and references.</p>
         <div class="source-btn-list">
-          <a class="source-btn" href="https://en.wikipedia.org/wiki/List_of_generic_and_genericized_trademarks" target="_blank">Generic and Genericized Trademarks - Wikipedia</a>
           <a class="source-btn" href="https://www.washingtonpost.com/entertainment/books/cabinets-of-curiosities-delves-into-the-history-of-collectors-and-their-stunning-strange-acquisitions/2019/10/23/bfc15246-f0f5-11e9-8693-f487e46784aa_story.html" target="_blank">Cabinets of Curiosities - Washington Post</a>
           <a class="source-btn" href="https://www.goodreads.com/book/show/1114823.Heritage_of_Our_Times" target="_blank">Heritage of Our Times - Goodreads</a>
           <a class="source-btn" href="https://www.penguinrandomhouse.ca/books/408970/cabinets-of-curiosities-by-patrick-mauries/9780500515945" target="_blank">Cabinets of Curiosities - Penguin Random House</a>
           <a class="source-btn" href="https://books.google.ca/books/about/Unexplained_Happenings.html?id=isUwvgAACAAJ&amp;source=kp_book_description&amp;redir_esc=y" target="_blank">Unexplained Happenings - Google Books</a>
           <a class="source-btn" href="https://cus.ubt-uni.net/wp-content/uploads/2024/11/Kevin-Lynch-The-Image-of-the-City.pdf" target="_blank">Kevin Lynch: The Image of the City</a>
           <a class="source-btn" href="https://en.wikipedia.org/wiki/The_Scout_Mindset" target="_blank">Julia Galef: The Scout Mindset</a>
+          <a class="source-btn" href="https://en.wikipedia.org/wiki/List_of_generic_and_genericized_trademarks" target="_blank">Generic and Genericized Trademarks - Wikipedia</a>
           <a class="source-btn" href="https://upload.wikimedia.org/wikipedia/commons/1/1f/Cosmic_Calendar_%28extended_by_%22The_Final_Second%22%29.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=original" target="_blank">Cosmic Calendar Extended by The Final Second</a>
           <span class="source-item-text">Constructed Photography</span>
           <span class="source-item-text">Richard Koenig</span>
@@ -1522,18 +1530,18 @@ This ASCII was inspired by our gdworkshop.space website :)
 
       <div class="code-links">
         <a class="code-btn" href="https://demos.gsap.com/demo/rolling-text/" target="_blank">Split-Flap Text (GSAP)</a>
-        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/gradient/repeating-linear-gradient" target="_blank">Timeline Ruler (CSS Gradient)</a>
-        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Drawing_shapes" target="_blank">3D Wireframe Globe (HTML Canvas)</a>
+        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement" target="_blank">Timeline Ruler (JavaScript &amp; CSS Borders)</a>
+        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Drawing_shapes" target="_blank">3D Wireframe Globe (HTML Canvas &amp; JavaScript)</a>
         <a class="code-btn" href="https://www.transition.style/#out:circle:hesitate" target="_blank">Circle Wipe Transition (Transition.style)</a>
         <a class="code-btn" href="https://departuremono.com/" target="_blank">Departure Mono (Display Font)</a>
         <a class="code-btn" href="https://www.fontshare.com/pairs" target="_blank">Sentient Light (Body Font)</a>
         <a class="code-btn" href="https://thingz.christinexia.com/" target="_blank">Christine Xia (Column Inspiration)</a>
         <a class="code-btn" href="https://www.lemmi.no/p/the-unbreakable-kryptos-code" target="_blank">Lemmino Kryptos (Grid Inspiration)</a>
-        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/overflow-y" target="_blank">Independent Column Scroll (CSS)</a>
-        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/:checked" target="_blank">Collapsible Columns (CSS)</a>
-        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat" target="_blank">Live World Clocks (JavaScript &amp; Canvas)</a>
-        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties" target="_blank">Time-of-Day Theme (CSS Variables)</a>
-        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/::selection" target="_blank">Text Highlight Colour (CSS)</a>
+        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/overflow-y" target="_blank">Independent Column Scroll (CSS Flexbox)</a>
+        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/:checked" target="_blank">Collapsible Columns (CSS :checked)</a>
+        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat" target="_blank">Live World Clocks (HTML Canvas &amp; JavaScript)</a>
+        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties" target="_blank">Time-of-Day Theme (JavaScript &amp; CSS Variables)</a>
+        <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/::selection" target="_blank">Text Highlight Colour (CSS ::selection)</a>
         <a class="code-btn" href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe" target="_blank">Embedded PDFs (HTML iframe)</a>
         <a class="code-btn" href="https://www.snapgram.io/instagram-reels-downloader/" target="_blank">Snapgram (Downloading Reels)</a>
         <a class="code-btn" href="https://docs.google.com/" target="_blank">Google Docs (Writing Entries)</a>
@@ -1819,6 +1827,22 @@ This ASCII was inspired by our gdworkshop.space website :)
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(refreshClocks);
   }
+
+  // timeline ruler
+  function buildTimelineRuler() {
+    const log = document.querySelector(".log");
+    const ruler = document.getElementById("timeline-ruler");
+    const tickCount = Math.ceil(log.scrollHeight / 22);
+    ruler.innerHTML = "";
+    for (let i = 0; i < tickCount; i++) {
+      const tick = document.createElement("div");
+      tick.className = "timeline-tick";
+      ruler.appendChild(tick);
+    }
+  }
+
+  buildTimelineRuler();
+  window.addEventListener("resize", buildTimelineRuler);
 </script>
 
 </body>
