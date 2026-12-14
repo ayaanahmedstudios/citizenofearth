@@ -428,7 +428,8 @@ This ASCII was inspired by our gdworkshop.space website :)
   }
 
   /* entry media */
-  .pdf {
+  .pdf,
+  .video-embed {
     width: 100%;
     max-width: 640px;
     aspect-ratio: 16 / 9;
@@ -436,11 +437,30 @@ This ASCII was inspired by our gdworkshop.space website :)
     margin-top: var(--baseline);
   }
 
-  .pdf iframe {
+  .pdf iframe,
+  .video-embed iframe {
     display: block;
     width: 100%;
     height: 100%;
     border: none;
+  }
+
+  .entry-link {
+    display: inline-block;
+    margin-top: var(--baseline);
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    letter-spacing: -0.4px;
+    color: var(--fg);
+    text-decoration: none;
+    padding: 6px 10px;
+    border: var(--stroke) solid var(--fg);
+  }
+
+  .entry-link:hover {
+    background-color: var(--teal);
+    border-color: var(--teal);
+    color: #f4f4f0;
   }
 
   .image-row {
@@ -741,24 +761,30 @@ This ASCII was inspired by our gdworkshop.space website :)
       <h2>Location Time Perception</h2>
       <p>I was researching and recalling examples of an angle I perceived from the profs feedback, honing in on something specific, and I felt like a specific place might be a good place to start since it allows ordinary viewers to grasp something from the grounded reality of a singular place. A couple of my examples were all based around the Toronto Metro Convention Centre, but I'm conflicted whether having such widely unlikely artifacts and occurrences in something like a convention centre, built for a variety of things is really surprising or not? Maybe it's just uncanny to me?</p>
       <p>I also thought of some media examples, two main ones came to mind, simulators, and the 2024 movie &ldquo;Here&rdquo;, so what do I mean by simulators? Specifically, there's certain games which allow you to customize details within your own set environment, a very mainstream example being The Sims, or SimCity which revolves less on the individual people and more on the city, and I think SimCity is a much closer example to what I'm talking about, you can place buildings and utilities, factories, roads etc in pretty much any space around the city you've unlocked, and then you watch the city run itself day and night, the small factors you change change an entire virtual city's ecosystem, if you cut off a road to a sewage plant, those buildings start vacating after a while, it's surprisingly realistic in the way they've designed it.</p>
+      <div class="video-embed">
+        <iframe src="https://www.youtube.com/embed/I_id-SkGU2k" title="Here Trailer" allowfullscreen></iframe>
+      </div>
     </div>
 
     <div class="entry">
       <p><b>10th October 2026</b></p>
       <h2>Location Time Perception</h2>
       <p>I found another example similar to SimCity which had a very intriguing example, Cities: Skylines is a game in which the city road simulations were found to be so realistic that city planners in Stockholm used the game to create efficient road systems in the new Norra Djurg&aring;rdstaden district they were designing, and it's reported that researchers at the Lancaster University imported real world data into the game to simulate solutions and trials based on the real world.</p>
+      <a class="entry-link" href="https://www.bbc.com/news/av/39200838" target="_blank">BBC News: Cities: Skylines in Stockholm Urban Planning &nearr;</a>
     </div>
 
     <div class="entry">
       <p><b>12th October 2026</b></p>
       <h2>Reading Week - Reflection</h2>
       <p>Looking back at my Finite Grids project, its strength was the system. It forced incomprehensible math into a human-scaled constraint, and I think that's what a big part of my topic was alluding to, the 'unlikeliness' and 'bizarreness' comes from the fact that the information at hand is difficult to grasp unless it's shown to you in a way I gave.</p>
+      <a class="entry-link" href="https://ayaanahmedstudios.github.io/finite-grids/" target="_blank">Finite Grids Project &nearr;</a>
     </div>
 
     <div class="entry">
       <p><b>15th October 2026</b></p>
       <h2>Reading Week - Universal Comprehension</h2>
       <p>Connecting to what I said in the last entry, I felt like the solution to what exactly I had to create lied within the same sort of thing Finite Grids solved, and probably why prof Christine said she liked it. The content I have in my hands is a vast amount of universal information, related to the things across the globe, outside in space, and across time, and if all that information can be catalogued into something people can quickly get and be bewildered by would be interesting.</p>
+      <a class="entry-link" href="https://ayaanahmedstudios.github.io/finite-grids/" target="_blank">Finite Grids Project &nearr;</a>
     </div>
 
     <div class="entry">
@@ -767,7 +793,8 @@ This ASCII was inspired by our gdworkshop.space website :)
       <p>I was still struggling to find the content to bewilder people by, especially when the profs keep saying that the content I'm listing is very broad, and personal examples should be removed like my meeting Yuri Lowenthal the voice of Ben 10 irony fact (which was very sad it was one of my main examples close to me), but I found a strong example of something that displayed more the outer universal time perception could be shown through: a cosmic calendar. The idea seems to be linked back to Carl Sagan, and involved taking the entire known history of the universe and mapping it onto a humanized 12 month calendar.</p>
       <p>I think making a cosmic calendar is exactly in line with something I was thinking of, instead of trying to just &ldquo;tell&rdquo; people facts on how old the universe is and things related to that fact, it instead maps the facts in a human way anyone can understand, since humans can more easily perceive a calendar than just random facts thrown at them. Sagan's original Cosmic Calendar was a bit flawed design wise, and I think it's more owing to how many different visual representations I've seen of it, but basically, they usually spend half the calendar to display the first 11 months, and then the next entire half of the calendar was just December, more specifically the last week of it. In contrast, I wanted to make my calendar exactly how real calendars are, 12 months all the same size, and then the facts can just be shrunk into the slots, which obviously raised the problem of why Sagan's version was designed the way it was, so the last day of December ended up taking the entire last row, still I think, a better representation of a human calendar, to display the entire history of the universe.</p>
       <div class="image-row">
-        <span class="media-placeholder">media coming within 24 hours</span>
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Cosmic_Calendar_%28extended_by_%22The_Final_Second%22%29.png/1920px-Cosmic_Calendar_%28extended_by_%22The_Final_Second%22%29.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797288623/Spiel_Ayaan_Ahmed.jpg">
       </div>
     </div>
 
@@ -795,7 +822,9 @@ This ASCII was inspired by our gdworkshop.space website :)
       <p>I'm oddly dead set on printing something on the wide laser, probably because I did so in my last project in GD4 called 'It's a Small World', and big designs tend to give a better view in presentations I suppose? I designed a few large examples on a huge wide printout, and I edited, overlapped and blended two contrasting images between Dubai where I grew up and Toronto where we are. The biggest example of the print was Burj Khalifa, and it's not crazy to imagine why growing up with the largest building on Earth just permanently in your general horizon isn't somewhat baffling, followed by comparing some slightly more grounded things: a tree-lined street in Toronto to a date palm tree from Dubai, and a falling man statue from an artificial waterfall in the Dubai Mall on the Niagara Falls.</p>
       <p>I think the designs themselves were particularly interesting because the Burj Khalifa itself stood out to me in a very interesting way. You'd imagine I'm unimpressed by the CN Tower's height, but personally as a human I often feel it's scale, especially when I'm directly below it, or this one time when I visited University of Toronto with a relative and we went to a study lounge from where I could see both OCAD University and the CN Tower together, and while I consider OCAD to be quite a tall building as well despite it's only 6 floors, the image below humbled OCAD in comparison to the CN Tower. So the CN Tower is quite big, I think I felt and established that, and for some reason I never cared to directly calculate the difference between it and the Burj Khalifa, and honestly, there's a point in your visual eyeline where you can't really tell. I've been directly below both the Burj Khalifa and the CN Tower, and yet I couldn't make out too large a difference, so when I began designing the comparison of them, I researched the height of specifically the antenna of the CN Tower, and used it as a scale to measure how much higher the Burj would be. Honestly, I assumed it fit within my existing image, so you can imagine why it shocked me that it not only cut out of the image, but cut out a couple times more than the original size of my image, making the different bewildering to myself as well. The juxtaposition of the other two examples were also interesting, the tree one was more crowded at human level, and the waterfall one had more of a story around it.</p>
       <div class="image-row">
-        <span class="media-placeholder">media coming within 24 hours</span>
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797288084/6BD3FF39-76DD-4E18-8C61-DCAB48058EA5.jpg">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797288135/Screenshot_2026-10-25_at_9.48.01_PM.png">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797288654/3_examples.jpg">
       </div>
     </div>
 
@@ -835,7 +864,6 @@ This ASCII was inspired by our gdworkshop.space website :)
       <p>Additionally, I felt like my personal side, despite being heavily present since I had taken a bunch of the photographs within the first foldable piece, didn't necessarily directly come through in the first one? So I created a secondary foldable piece built entirely out of my childhood photos, which is honestly a very impressive feat because I am the only person in my family who managed to have access to a few very important hard drives with decades of old media, so simply finding images that linked to them was important. In the end, I had a test foldable just to see how the folding process would feel before folding the others, and the two different designs.</p>
       <div class="image-row">
         <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797238213/IMG_1542.jpg">
-        <span class="media-placeholder">media coming within 24 hours</span>
       </div>
     </div>
 
@@ -843,15 +871,8 @@ This ASCII was inspired by our gdworkshop.space website :)
       <p><b>30th October 2026</b></p>
       <h2>Printing Designs</h2>
       <p>I had in the past printed pieces to show in class just on Monday to show immediately after in class, but in the immense lack of time I had with the Project 1 presentations being on Monday, I printed out all that I could on Friday, which left me to the dealing with the craft-based things later on in the weekend. I met Austin Lee in the print shop when I was getting my prints and we discussed each other's work.</p>
-    </div>
-
-    <div class="entry">
-      <p><b>31st October 2026</b></p>
-      <h2>Foldable Craft - Issues</h2>
-      <p>I began the craft portion of my work. I had three foldable piece printouts, a test black version I could fold to see how the folding process felt, and two different designs of foldables. To save on printing costs, I had opted on a cheaper thinner paper type from the print shop for the test foldable, despite this, when I was reaching the final few folds in the test procedure, it was failing to completely fold, which was a big issue since the other two designs I had were printed on even thicker paper since I wanted them to be of nice quality.</p>
-      <p>I folded them with great care when I started out. I had a bone folder I bought in first year that I didn't have many opportunities to utilize, but as I feared, in the last few folds of both the proper pieces, they simply would not fold completely. I had thought of the foldable idea too late towards the weekend and unfortunately couldn't print out new versions in time, I opted instead of bringing out my X-Acto knife and cutting the sheets in ways that would better help in folding, which created a few sliced openings I didn't intend, and opened up visible white portions of the inside of the paper which I then tried fixing and hiding with dark markers and glue. I then kept the foldables under a vent to dry, and then folded them and kept them under my cutting mat to try to get them used to staying flattened till presentation day.</p>
       <div class="image-row">
-        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797235768/IMG_1293.jpg">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797288625/project_1.jpg">
       </div>
     </div>
 
@@ -891,6 +912,7 @@ This ASCII was inspired by our gdworkshop.space website :)
       <p><b>6th November 2026</b></p>
       <h2>Video Inspiration - Tabby Gyde</h2>
       <p>For project 2, everyone agreed during my presentation critique that video was a good medium for my next project, so I started looking for some inspiration on videos that had the same narrative as me, in doing so, I found a video on Behance called &ldquo;Home Is Where?&rdquo; by Tabby Gyde. I think the video is very nicely paced, she narrates her multiculturalism of being from Australia but having grown up in a number of Asian countries, and having an American accent on top of all of that, and I think it's a good example of the kind of individuals I relate to. The video also brought to my attention the term &ldquo;third culture kid&rdquo;, which is defined as &ldquo;someone who spent a big part of their childhood and adolescence growing up in a culture different from their parents' homeland&rdquo;, which is just one layer to what I the multiculturalism I embody.</p>
+      <a class="entry-link" href="https://www.behance.net/gallery/32885307/Home-Is-Where?tracking_source=search_projects|third+culture+kid&l=0" target="_blank">Home Is Where? by Tabby Gyde &nearr;</a>
     </div>
 
     <div class="entry">
@@ -898,12 +920,16 @@ This ASCII was inspired by our gdworkshop.space website :)
       <h2>Group Peer Critiques</h2>
       <p>Today we tried something a little more different in class, we were put into groups we didn't normally sit with, and spoke to each other about our projects, and I think it opened up some new conversations. I came up with this idea of letting the audience in on how I see the world through &ldquo;Windows into my worlds&rdquo;, we talked about maybe focusing on smaller scale items, and specifically about how I find a bunch of things cartoonish.</p>
       <p>An interesting idea that was spoken about was physical comparison, in which real items that I'm comparing outside in public spaces, could be physically compared with an installation right beside it. For example, making a printout that's to the scale of a Dubai bus stop, and then installing it next to a Toronto one. One thing that prof Christine mentioned to me stuck with me: how would someone from Dubai react to seeing a piece of Dubai in Toronto, it's an interesting notion. Celine told me about the works of an artist named Richard Koenig, whose work aligned with some perspective, overlapping and contrast ideas, as well as an artwork that showcased distortion by having a fan blow wind to reveal one beneath it.</p>
+      <a class="entry-link" href="https://richardkoenig.portfoliobox.net/fine-art-production" target="_blank">Richard Koenig Photography &nearr;</a>
     </div>
 
     <div class="entry">
       <p><b>10th November 2026</b></p>
       <h2>Video Inspiration - Tulsa King</h2>
       <p>I happened to be rewatching Tulsa King (2022) in the background while doing my work. I watched it when it first came out, and when I was rewatching it, I realized something very interesting about the opening sequence of the show. The entire intro is a duality comparison between Tulsa, which is more rural and farm based to New York, because in the show, the main character Dwight is forced to move to Tulsa from New York. The sequence has some very interesting visual overlaps and comparisons, like overlapping a large statue from Tulsa onto the statue of liberty and overlapping a farm harvester onto a New York street, among others. I think it's a very well done sequence to show both parallels and differences between these two places.</p>
+      <div class="video-embed"> 
+        <iframe src="https://www.youtube.com/embed/-iK7nT14bC0" title="Tulsa King Intro Remixed" allowfullscreen></iframe> 
+      </div>
     </div>
 
     <div class="entry">
@@ -913,6 +939,8 @@ This ASCII was inspired by our gdworkshop.space website :)
       <div class="image-row">
         <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797240085/IMG_1390.jpg">
         <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797240084/IMG_1391.jpg">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797238219/IMG_1547.jpg">
+        <img src="https://res.cloudinary.com/sgvlj0gl/image/upload/v1797238226/IMG_1545.jpg">
       </div>
     </div>
 
