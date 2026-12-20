@@ -1279,7 +1279,7 @@ This ASCII was inspired by our gdworkshop.space website :)
           <span class="source-item-text">Constructed Photography</span>
           <span class="source-item-text">Richard Koenig</span>
           <a class="source-btn" href="https://en.wikipedia.org/wiki/Third_culture_kid" target="_blank">Third Culture Kid - Wikipedia</a>
-          <a class="source-btn" href="https://www.behance.net/gallery/32885307/Home-Is-Where?tracking_source=search_projects%7Cthird+culture+kid&amp;l=0" target="_blank">Home Is Where - Behance</a>
+          <a class="source-btn" href="https://www.behance.net/gallery/32885307/Home-Is-Where?tracking_source=search_projects|third+culture+kid&amp;l=0" target="_blank">Home Is Where - Behance</a>
           <a class="source-btn" href="https://www.britannica.com/place/Ottoman-Empire" target="_blank">Ottoman Empire - Britannica</a>
           <a class="source-btn" href="https://www.science.org/doi/10.1126/science.aaf170" target="_blank">Science Journal Publication</a>
           <a class="source-btn" href="https://github.com/vitalyu/ProjectorVideoMappingWeb" target="_blank">ProjectorVideoMappingWeb - GitHub</a>
@@ -2018,15 +2018,24 @@ This ASCII was inspired by our gdworkshop.space website :)
     const ruler = document.getElementById("timeline-ruler");
     const tickCount = Math.ceil(log.scrollHeight / 22);
     ruler.innerHTML = "";
+    const fragment = document.createDocumentFragment();
     for (let i = 0; i < tickCount; i++) {
       const tick = document.createElement("div");
       tick.className = "timeline-tick";
-      ruler.appendChild(tick);
+      fragment.appendChild(tick);
     }
+    ruler.appendChild(fragment);
   }
 
   buildTimelineRuler();
+  window.addEventListener("load", buildTimelineRuler);
   window.addEventListener("resize", buildTimelineRuler);
+  if (typeof ResizeObserver !== "undefined") {
+    const logEl = document.querySelector(".log");
+    if (logEl) {
+      new ResizeObserver(buildTimelineRuler).observe(logEl);
+    }
+  }
 </script>
 
 </body>
